@@ -844,7 +844,7 @@
       ],
       "createdAt": "2026-11-06T12:45:52.485Z",
       "updatedAt": "2026-11-06T12:45:52.485Z",
-      "lastAccessedAt": "2026-11-19T08:44:50.738Z",
+      "lastAccessedAt": "2026-11-30T07:11:07.489Z",
       "revision": 1,
       "contentHash": "e44c08b0ee05cf575a370bce93f1f243dd7c7acd96c9182783e418b2cc05068c",
       "sizeBytes": 6781,
@@ -1571,7 +1571,7 @@
       ],
       "createdAt": "2026-11-10T11:25:59.436Z",
       "updatedAt": "2026-11-10T11:25:59.436Z",
-      "lastAccessedAt": "2026-11-26T12:12:53.812Z",
+      "lastAccessedAt": "2026-11-30T07:11:07.489Z",
       "revision": 1,
       "contentHash": "ee62b6ea56475d26df5531bbeff2fbedcd56a5d207f123f20ec0aee22e54fb49",
       "sizeBytes": 6727,
@@ -2227,7 +2227,7 @@
       ],
       "createdAt": "2026-11-20T04:42:50.064Z",
       "updatedAt": "2026-11-20T04:42:50.064Z",
-      "lastAccessedAt": "2026-11-24T03:06:13.183Z",
+      "lastAccessedAt": "2026-11-30T07:11:07.489Z",
       "revision": 1,
       "contentHash": "2792e2098a80282b00184d666e899c8390dba69ce12c823cb925f9735b71e0be",
       "sizeBytes": 7280,
@@ -2253,7 +2253,7 @@
       ],
       "createdAt": "2026-11-20T05:54:19.278Z",
       "updatedAt": "2026-11-20T05:54:19.278Z",
-      "lastAccessedAt": "2026-11-27T06:31:56.281Z",
+      "lastAccessedAt": "2026-11-30T07:11:07.489Z",
       "revision": 1,
       "contentHash": "5f5d6cd105c3abdb0d271723e40fe0acb175a89c05b0bc46977e2b5601586d16",
       "sizeBytes": 7107,
@@ -2613,6 +2613,33 @@
       "revision": 1,
       "contentHash": "23c4aa4d10a4cc1803ed74ca6317e992cf4e2c199034b6bd34d9962427c41390",
       "sizeBytes": 5256,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "c0aeb552-bb96-4a1a-aec7-4e308510f81c",
+      "title": "FTE 心跳与定时器机制参考：tcp_endpoint 双定时器、周期来源与七条边界风险（2026-11-30）",
+      "description": "gt_trunk FTE/DYS-FRAMEWORK 心跳机制参考：send_timer_ 自续期与 detect_timer_ 2× 看门狗的分工、三方周期来源（服务端被客户端登录报文覆盖）、网关 10s vs 5s 差异，以及无 SO_KEEPALIVE、超时回调 sleep(1)、write_lock_ 共用等边界风险与代码地图。",
+      "status": "active",
+      "filename": "fte-tcp-endpoint-2026-11-30-c0aeb552.md",
+      "relativePath": "documents/active/fte-tcp-endpoint-2026-11-30-c0aeb552.md",
+      "sourcePaths": [
+        "svn_work/01-环境与部署/257_FTE心跳与定时器机制_20261130.md",
+        "DYS-FRAMEWORK/fte/include/tech/network/tcp_endpoint.h",
+        "DYS-FRAMEWORK/fte/fte/src/business/ccu_trade_impl.cpp",
+        "DYS-FRAMEWORK/fte/fte/src/exch/uplink_biz_processor.cpp",
+        "DYS-FRAMEWORK/fte/fte/src/exch/sh_handler.cpp",
+        "svn_work/02-API侧性能优化/136_热路径日志与心跳剥离性能复测_20261117.md",
+        "svn_work/03-柜台时延与优化/167_API侧定时器优化收益复现与归因纠正_20261121.md"
+      ],
+      "sessionIds": [
+        "c00f10fa-152e-43e0-b488-e57cc3971c23"
+      ],
+      "createdAt": "2026-11-30T07:11:33.556Z",
+      "updatedAt": "2026-11-30T07:11:33.556Z",
+      "lastAccessedAt": "2026-11-30T07:11:33.556Z",
+      "revision": 1,
+      "contentHash": "d4923a4bac2d2f0c84794851388e36c4176762a060e2933da4e8add82c3f3e71",
+      "sizeBytes": 6481,
       "memoryBodyIds": []
     }
   ]

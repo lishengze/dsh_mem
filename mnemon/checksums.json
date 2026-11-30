@@ -4,7 +4,7 @@
     "payload/runtime/memories.json": "3ee21dbc9ac306ba5977aa73c06d1dfb90d6f62533342e9c49604ef17f487ff7",
     "payload/runtime/USER.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "payload/runtime/MEMORY.md": "6e9f3497f08ade4372e1e863c077cecdb600b81b9685dbadff72ba3861a2093e",
-    "payload/documents/index.json": "84949832c4019735eaa13868c88c99a775e88939a64d27502284cef7a048d954",
+    "payload/documents/index.json": "62ae2f385bf0be7245e6e40e5a338a747f6f59820bbff38d4c4bc0dba7b2da50",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
@@ -105,6 +105,7 @@
     "payload/documents/active/49-121-122-42-2026-11-28-b5c59cb5.md": "3dcf6ee5da6d3b97cefb39eb6754a5e8b935f75dbd7a262c9986f2add7db959f",
     "payload/documents/active/agw-client-impl-cpp-svn-r88502-test-ute-api-boos-752247ff.md": "4fa11823d99daf188b6fdfdddb306208d704fc41772e9ad5f2c088268be98f0b",
     "payload/documents/active/ute-test-ute-api-cmake-svn-jamfile-v2-2026-11-30-82342215.md": "ae3e50a6b5d439cd3168d0f60bca115b3c5d41ae7f96c7f8fb722e6b6e6f0bb4",
+    "payload/documents/active/fte-tcp-endpoint-2026-11-30-c0aeb552.md": "d25c0a08d8839dc71cd763f52490b0823be6e4426e7e92c2b7c11e80a67af051",
     "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
   }
 }
