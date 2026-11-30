@@ -1888,7 +1888,7 @@
       ],
       "createdAt": "2026-11-12T09:52:25.359Z",
       "updatedAt": "2026-11-12T09:52:25.359Z",
-      "lastAccessedAt": "2026-11-12T09:52:25.359Z",
+      "lastAccessedAt": "2026-11-30T06:17:22.920Z",
       "revision": 1,
       "contentHash": "5fe6069b053d04435efcd60d5a8cb6ca80a6f3f232727323bb5bbac580fa91de",
       "sizeBytes": 5778,
@@ -2331,7 +2331,7 @@
       ],
       "createdAt": "2026-11-24T02:36:20.646Z",
       "updatedAt": "2026-11-24T02:36:20.646Z",
-      "lastAccessedAt": "2026-11-27T06:31:56.281Z",
+      "lastAccessedAt": "2026-11-30T06:17:22.920Z",
       "revision": 1,
       "contentHash": "f7347b296bcb3bfc06515451b1ddfa8f95a33a2746e853dd8f342f3ff8198c40",
       "sizeBytes": 5301,
@@ -2357,7 +2357,7 @@
       ],
       "createdAt": "2026-11-24T03:06:35.671Z",
       "updatedAt": "2026-11-24T03:06:35.671Z",
-      "lastAccessedAt": "2026-11-26T05:28:31.752Z",
+      "lastAccessedAt": "2026-11-30T06:01:04.308Z",
       "revision": 1,
       "contentHash": "649434f3ec0c354b17aa26bc0ef46e80d46fcf4d90c93556029c0d8258681f98",
       "sizeBytes": 6914,
@@ -2448,7 +2448,7 @@
       ],
       "createdAt": "2026-11-27T06:32:45.414Z",
       "updatedAt": "2026-11-27T06:32:45.414Z",
-      "lastAccessedAt": "2026-11-27T10:25:19.928Z",
+      "lastAccessedAt": "2026-11-30T06:17:22.920Z",
       "revision": 1,
       "contentHash": "715d4e4413aad15a039daac863209e357da73c8f9280d7b87355ff8c3241c634",
       "sizeBytes": 6680,
@@ -2561,6 +2561,58 @@
       "revision": 1,
       "contentHash": "eecacbe1db8110675882a83e68b86b4271b069581019df7a3b82431215e4ff27",
       "sizeBytes": 4966,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "752247ff-59f6-4db8-8104-ca5f92d4c9db",
+      "title": "agw_client_impl.cpp 相对线上 SVN r88502 的差异审计：TEST_UTE_API 守卫使 boost 树丢失 UTE 直连（2026-11-30）",
+      "description": "gt_trunk 中 gw_api_boost/api/src/agw_client_impl.cpp 工作副本与线上 SVN HEAD 的差异（仅 4 行 / 2 处，全是 #ifdef TEST_UTE_API 守卫）审计：宏只由 no_boost 的 ute_api/CMakeLists.txt 无条件定义，故对 no_boost 冗余、对 boost 树会编掉 UTE 直连块造成与上游行为分叉；含比对命令口径、证据链、修改建议与验证清单。",
+      "status": "active",
+      "filename": "agw-client-impl-cpp-svn-r88502-test-ute-api-boos-752247ff.md",
+      "relativePath": "documents/active/agw-client-impl-cpp-svn-r88502-test-ute-api-boos-752247ff.md",
+      "sourcePaths": [
+        "DYS-FRAMEWORK/api/gw_api_boost/api/src/agw_client_impl.cpp",
+        "DYS-FRAMEWORK/api/gw_api_no_boost/api/src/agw_client_impl.cpp",
+        "DYS-FRAMEWORK/api/gw_api_no_boost/ute_api/CMakeLists.txt",
+        "DYS-FRAMEWORK/api/gw_api_boost/ute_api/CMakeLists.txt",
+        "DYS-FRAMEWORK/api/gw_api_boost/CMakeLists.txt",
+        "work_log/20261130.md"
+      ],
+      "sessionIds": [
+        "7428f50d-0c4b-485f-98ae-9108c8f99514"
+      ],
+      "createdAt": "2026-11-30T06:01:35.058Z",
+      "updatedAt": "2026-11-30T06:01:35.058Z",
+      "lastAccessedAt": "2026-11-30T06:17:22.920Z",
+      "revision": 1,
+      "contentHash": "9f6554b2e3da38b4cbf90148a57d786ab5bd6075c3423c02dcb8047051fadb45",
+      "sizeBytes": 5431,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "82342215-ab6e-48e8-b9c1-89db2bf72ef4",
+      "title": "UTE 直连块 TEST_UTE_API 开关收尾：宏只进本地 CMake、SVN 版本化构建文件是 Jamfile.v2（2026-11-30）",
+      "description": "gw_api_boost/ute_api 加 -DTEST_UTE_API 后的本地编译验证证据、SVN 侧不对称（CMakeLists.txt 未版本化、Jamfile.v2 无该宏）导致的提交红线、用户决策（CMake 仅本地、改动全量提交远程 git）、git 提交 4a625a794/7f1653593 与三仓 0/0 同步结论。",
+      "status": "active",
+      "filename": "ute-test-ute-api-cmake-svn-jamfile-v2-2026-11-30-82342215.md",
+      "relativePath": "documents/active/ute-test-ute-api-cmake-svn-jamfile-v2-2026-11-30-82342215.md",
+      "sourcePaths": [
+        "DYS-FRAMEWORK/api/gw_api_boost/ute_api/CMakeLists.txt",
+        "DYS-FRAMEWORK/api/gw_api_boost/api/src/agw_client_impl.cpp",
+        "DYS-FRAMEWORK/api/gw_api_boost/ute_api/Jamfile.v2",
+        "DYS-FRAMEWORK/api/gw_api_no_boost/ute_api/Jamfile.v2",
+        "work_log/20261130.md",
+        "task/review/daily_2026-11-28_report.md"
+      ],
+      "sessionIds": [
+        "0b0de170-b672-4df9-9ebf-74cadc019130"
+      ],
+      "createdAt": "2026-11-30T06:18:23.978Z",
+      "updatedAt": "2026-11-30T06:18:23.978Z",
+      "lastAccessedAt": "2026-11-30T06:18:23.978Z",
+      "revision": 1,
+      "contentHash": "23c4aa4d10a4cc1803ed74ca6317e992cf4e2c199034b6bd34d9962427c41390",
+      "sizeBytes": 5256,
       "memoryBodyIds": []
     }
   ]
