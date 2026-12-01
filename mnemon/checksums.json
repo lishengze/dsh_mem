@@ -4,7 +4,7 @@
     "payload/runtime/memories.json": "0ce636dad4d6bada0331105a25ebd7aa9e09177be98ea45fa99f8c5843fe3ff1",
     "payload/runtime/USER.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "payload/runtime/MEMORY.md": "6efcb47e14b65c3cf1ba4489e7994a002a5cb93f718964343ccc7e8062c97cff",
-    "payload/documents/index.json": "69b5f25eb062e160a7bada5cf18809b35dd76b8fd7aaa7082715dce5b7bf88dd",
+    "payload/documents/index.json": "d37031f4fc935a15a0fcea3d49fdfa21bfe9e8c220679befeea1ac2e15539e5c",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
@@ -116,6 +116,8 @@
     "payload/documents/active/fte-exact-clock-timeslice-2026-12-01-5624f6d5.md": "af98998ccfc09552eef001e06b4439260abda3bd35af5e124847e601549f577f",
     "payload/documents/active/clock-urc-epoch-2026-12-01-59ff06a2.md": "a51abe6b9aa32a40a67420bd821726122ba1339dab46f2bc5da5e42a13077b1f",
     "payload/documents/active/urc-fail-open-2026-12-01-4058777f.md": "34a4a695403ab7da1a234ee04e3da9c261928521a31253690065702ad5d57dd0",
+    "payload/documents/active/urc-0-2026-12-01-82ac9c80.md": "353f555a1338270236ff39bac868ef588f2b92c8ba607385578fc4d98213a38c",
+    "payload/documents/active/fte-svn-r88505-r88644-etf-shm-3001-2026-12-01-cb36202d.md": "a606bca74ab43944932dab72d356186448b4a650046d44626256c5b2c9ec3237",
     "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
   }
 }
