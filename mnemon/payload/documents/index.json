@@ -293,7 +293,7 @@
       ],
       "createdAt": "2026-11-04T12:38:01.628Z",
       "updatedAt": "2026-11-04T12:38:01.628Z",
-      "lastAccessedAt": "2026-11-10T09:50:35.494Z",
+      "lastAccessedAt": "2026-12-01T14:31:11.850Z",
       "revision": 1,
       "contentHash": "70070a09ca95095f56d68368b1c431c60f404ebdaa66f4558f2a2487fc1a4345",
       "sizeBytes": 5772,
@@ -411,7 +411,7 @@
       ],
       "createdAt": "2026-11-05T00:54:42.583Z",
       "updatedAt": "2026-11-05T00:54:42.583Z",
-      "lastAccessedAt": "2026-11-12T06:06:21.009Z",
+      "lastAccessedAt": "2026-12-01T14:31:11.850Z",
       "revision": 1,
       "contentHash": "bd8d39fba52772335835cad83d0936d44202c3decc6e5dd26ee40f7bea273d22",
       "sizeBytes": 7171,
@@ -971,7 +971,7 @@
       ],
       "createdAt": "2026-11-08T02:58:31.042Z",
       "updatedAt": "2026-11-08T02:58:31.042Z",
-      "lastAccessedAt": "2026-12-01T07:47:32.940Z",
+      "lastAccessedAt": "2026-12-01T14:31:11.850Z",
       "revision": 1,
       "contentHash": "5e1b14633acf2762234b4fc0cb7267930950147d49655c1ab87c5d3c51c95ad6",
       "sizeBytes": 8502,
@@ -2007,7 +2007,7 @@
       ],
       "createdAt": "2026-11-17T03:28:48.070Z",
       "updatedAt": "2026-11-17T03:28:48.070Z",
-      "lastAccessedAt": "2026-12-01T04:10:57.238Z",
+      "lastAccessedAt": "2026-12-01T14:31:11.850Z",
       "revision": 1,
       "contentHash": "39991a4c1bcdb0a492019f970bfb0b37c8fcbd1eb9dca99cc06b11356698cc2f",
       "sizeBytes": 9699,
@@ -3040,6 +3040,27 @@
       "revision": 1,
       "contentHash": "606af93bf08cb3ff074648b0b2b5b679ef8a813e815dd4f502c9fa0cec644a52",
       "sizeBytes": 5993,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "e14790dc-92f6-48cc-8337-5b335d114e64",
+      "title": "gt_svn 同步 r88703 与撤单用例改造（2026-12-01）：rsync --delete 误删恢复、wire ABI 106/108 卡点",
+      "description": "2026-12-01 复测轮：mock_client 撤单用例用 setup 前置自包含改造后深 14/14、沪 13/13 通过；49 上 gt_svn 由 r87736 更新到 r88703 的纯净 export+rsync 路径与 --delete 误删 398 文件事故恢复法；编译被 check_wire_abi.sh 拦（TradeOrderReqLayout 106 vs 期望 108）的 A/B 岔口；gt_sit 仍无来源（无 .svn/.git，账号无 SIT_NGTP 权限）。",
+      "status": "active",
+      "filename": "gt-svn-r88703-2026-12-01-rsync-delete-wire-abi-1-e14790dc.md",
+      "relativePath": "documents/active/gt-svn-r88703-2026-12-01-rsync-delete-wire-abi-1-e14790dc.md",
+      "sourcePaths": [
+        "DYS-FRAMEWORK/fte/test_all/check_wire_abi.sh"
+      ],
+      "sessionIds": [
+        "efb69a8d-c29d-4ab8-a2c1-94362c3502cb"
+      ],
+      "createdAt": "2026-12-01T14:31:42.382Z",
+      "updatedAt": "2026-12-01T14:31:42.382Z",
+      "lastAccessedAt": "2026-12-01T14:31:42.382Z",
+      "revision": 1,
+      "contentHash": "3a4e0ac1e90844dce736ba2b62df7fc15e5bbd08c8b79b97bbb66530c2169db3",
+      "sizeBytes": 7295,
       "memoryBodyIds": []
     }
   ]
