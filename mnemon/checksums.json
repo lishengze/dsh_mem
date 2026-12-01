@@ -4,7 +4,7 @@
     "payload/runtime/memories.json": "3ee21dbc9ac306ba5977aa73c06d1dfb90d6f62533342e9c49604ef17f487ff7",
     "payload/runtime/USER.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "payload/runtime/MEMORY.md": "6e9f3497f08ade4372e1e863c077cecdb600b81b9685dbadff72ba3861a2093e",
-    "payload/documents/index.json": "d113417fddae603e204597bf3463c8efd4c964a7fff3b48eaf6a9ea168362996",
+    "payload/documents/index.json": "7db92ba0107d52904d91181d3920f8bfb62495a9b6a7c55b535b85bb3c5bedaa",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
@@ -110,6 +110,9 @@
     "payload/documents/active/urc-2026-12-01-259-dba83d80.md": "30a9056c0b3e7ba04684ca4a98766ceabeda229c963d8e1cbe50dc912704a740",
     "payload/documents/active/urc-v3-t0-t9-2026-12-01-259-49ff14ec.md": "df0b63971b75518173730640b53acd9e838bcf1a44fefe0450180c1bb605b06b",
     "payload/documents/active/pack-for-src-2026-12-01-readme-3b0bf2d5.md": "3ba78ee948da75ff674f8c4e5799a5719ad9ed3d7f6ddcb1aec8938d175687ca",
+    "payload/documents/active/pack-for-src-version-v4-20261201-95393559.md": "4b80cee4ef8c4fbf603a01c2f400c360ddf258fa8ab08a63035c77109ab4fb97",
+    "payload/documents/active/urc-io-service-work-guard-reset-2026-12-01-260-6d9a8523.md": "c7121f45b00dbb17175f788349f7d3de4c528bf6b16cf17c5516293cb195aec8",
+    "payload/documents/active/clock-cmake-121-grc-trunk-2026-12-01-de384aac.md": "66a20dbcae495fe2a9e9f209987de9a66dd3170761f1c1e2698fb10cec1b3fa0",
     "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
   }
 }
