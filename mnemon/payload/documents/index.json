@@ -44,7 +44,7 @@
       ],
       "createdAt": "2026-11-03T14:50:49.670Z",
       "updatedAt": "2026-11-03T14:50:49.670Z",
-      "lastAccessedAt": "2026-11-20T04:42:09.350Z",
+      "lastAccessedAt": "2026-11-30T23:18:54.470Z",
       "revision": 1,
       "contentHash": "b5919f75832af65af73d7edfb307f2b83807fc5e63b5b6a842712201576ff77c",
       "sizeBytes": 6623,
@@ -2480,7 +2480,7 @@
       ],
       "createdAt": "2026-11-27T09:47:40.244Z",
       "updatedAt": "2026-11-27T09:47:40.244Z",
-      "lastAccessedAt": "2026-11-30T22:38:43.498Z",
+      "lastAccessedAt": "2026-11-30T23:18:54.470Z",
       "revision": 1,
       "contentHash": "cea691a7d1627d3a3803a95e4f78d9cf544242435a6738a4509b7724e8ff1019",
       "sizeBytes": 7863,
@@ -2507,7 +2507,7 @@
       ],
       "createdAt": "2026-11-27T10:25:41.610Z",
       "updatedAt": "2026-11-27T10:25:41.610Z",
-      "lastAccessedAt": "2026-11-27T10:25:41.610Z",
+      "lastAccessedAt": "2026-11-30T23:18:54.470Z",
       "revision": 1,
       "contentHash": "f913eecaeea290357f53b3b8ac1699c456ed53733446c163ebd33ed7693688df",
       "sizeBytes": 7044,
@@ -2659,10 +2659,34 @@
       ],
       "createdAt": "2026-11-30T22:39:15.852Z",
       "updatedAt": "2026-11-30T22:39:15.852Z",
-      "lastAccessedAt": "2026-11-30T22:39:15.852Z",
+      "lastAccessedAt": "2026-11-30T23:18:54.470Z",
       "revision": 1,
       "contentHash": "a3b8917dc6f8956ddc8ff245ebab965d23b1c4eebee8e2fc439dbf10b3f57c5e",
       "sizeBytes": 7076,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "dba83d80-57e8-4fd0-bb74-6abcb3c2ff93",
+      "title": "URC 三代优化归因与「链接不通」源码缺陷复盘（2026-12-01，259 号）",
+      "description": "URC v1/v2/v3 三代优化归因（解耦 vs 不 park）、poll() 置 stopped 缺陷的症状指纹与最快诊断法、拆帧 SIGSEGV 区分、49 上 ute 无可复现构建源的环境缺口与上线检查清单。",
+      "status": "active",
+      "filename": "urc-2026-12-01-259-dba83d80.md",
+      "relativePath": "documents/active/urc-2026-12-01-259-dba83d80.md",
+      "sourcePaths": [
+        "svn_work/07-URC组件专题/259_URC优化效果详细分析与链接不通缺陷复盘_20261201.md",
+        "svn_work/07-URC组件专题/192_URC拆帧完整消费未复位续读口径导致SIGSEGV_20261124.md",
+        "DYS-FRAMEWORK/fte/fte/CMakeLists.txt",
+        "work_log/20261201.md"
+      ],
+      "sessionIds": [
+        "10e6d986-8572-4752-926a-8261b9f0f7e5"
+      ],
+      "createdAt": "2026-11-30T23:19:13.267Z",
+      "updatedAt": "2026-11-30T23:19:13.267Z",
+      "lastAccessedAt": "2026-11-30T23:19:13.267Z",
+      "revision": 1,
+      "contentHash": "b73e803c22d4f6b6d4c3f5f963b524a15b75b8a92c8d01f99be26611d0bcfb65",
+      "sizeBytes": 7430,
       "memoryBodyIds": []
     }
   ]
