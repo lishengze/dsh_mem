@@ -4,7 +4,7 @@
     "payload/runtime/memories.json": "3ee21dbc9ac306ba5977aa73c06d1dfb90d6f62533342e9c49604ef17f487ff7",
     "payload/runtime/USER.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "payload/runtime/MEMORY.md": "6e9f3497f08ade4372e1e863c077cecdb600b81b9685dbadff72ba3861a2093e",
-    "payload/documents/index.json": "047099ddfa732a8a941dcdb89deaad119a8ade2e6eea99362b76df5332ad6650",
+    "payload/documents/index.json": "d113417fddae603e204597bf3463c8efd4c964a7fff3b48eaf6a9ea168362996",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
@@ -108,6 +108,8 @@
     "payload/documents/active/fte-tcp-endpoint-2026-11-30-c0aeb552.md": "d25c0a08d8839dc71cd763f52490b0823be6e4426e7e92c2b7c11e80a67af051",
     "payload/documents/active/urc-fte-api-2026-12-01-258-v3-instanta-7ac70097.md": "e17332a53265618103a60184e42f9157df8f07e0d3412ae030c6351de0f924ab",
     "payload/documents/active/urc-2026-12-01-259-dba83d80.md": "30a9056c0b3e7ba04684ca4a98766ceabeda229c963d8e1cbe50dc912704a740",
+    "payload/documents/active/urc-v3-t0-t9-2026-12-01-259-49ff14ec.md": "df0b63971b75518173730640b53acd9e838bcf1a44fefe0450180c1bb605b06b",
+    "payload/documents/active/pack-for-src-2026-12-01-readme-3b0bf2d5.md": "3ba78ee948da75ff674f8c4e5799a5719ad9ed3d7f6ddcb1aec8938d175687ca",
     "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
   }
 }
