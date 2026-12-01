@@ -33,3 +33,5 @@ git-lfs 的代理坑（2026-11-26 在 gt_trunk 实测）：git-lfs **不读** `~
 gt_trunk 体系门禁（2026-11-27 落地，仅主仓；gt_svn/gt_sit 无 study/ 不同步 KB）：pre-commit 四道 = check_doc_placement / check_doc_guide / auto_review_gate / check_doc_refs（仅提示）；cron */20 1-6 跑 auto_review_daemon.sh --once 写 pending。一键 `bash task/review/install_gates_linux.sh --with-cron`，逃生 `SKIP_GATES=1 git commit` 或 `--no-verify`。工作日志标题必须用 `## 任务：`，否则 review_prepare.sh 抓取静默为 0（11-25 全丢、11-26 丢 3/4 实例）。
 §
 四台测试机免密登录（2026-11-28 落地）：本机公钥 `~/.ssh/id_ed25519.pub`（备注 lsz-dev-20261128）已加入 **49(10.189.111.49)/121(10.189.65.121)/122(10.189.65.122)/42(10.189.111.42)** 的 root，统一 `ssh -p 2201 root@<ip>` 免密；authorized_keys 必须 600、.ssh 700、属主 root（StrictModes 过宽会静默拒绝）。42 原本 22 只对同网段开放、2201 缺 firewalld 端口，已 `--permanent --add-port=2201/tcp` 打通；本机到 42 仍只能用 2201。教训：`firewall-cmd --reload` 会用 permanent 覆盖 runtime，42 上 38140/38141/39143/39144 四个 runtime-only 端口曾被清掉（已补），reload 前先 diff permanent 与 runtime。
+§
+用户要求：所有测试改动、上场数据修改前必须先做备份，再进入下一步；验证结论不被"看似通过"的压测结果替代（如规则未真正加载时拒单为 0 只是假象）。
