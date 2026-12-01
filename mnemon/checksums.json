@@ -4,7 +4,7 @@
     "payload/runtime/memories.json": "3ee21dbc9ac306ba5977aa73c06d1dfb90d6f62533342e9c49604ef17f487ff7",
     "payload/runtime/USER.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "payload/runtime/MEMORY.md": "6e9f3497f08ade4372e1e863c077cecdb600b81b9685dbadff72ba3861a2093e",
-    "payload/documents/index.json": "7db92ba0107d52904d91181d3920f8bfb62495a9b6a7c55b535b85bb3c5bedaa",
+    "payload/documents/index.json": "e8f68803b51424b865c1f35ab867ebe9466f6303f7804775900c6607541efe22",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
@@ -113,6 +113,8 @@
     "payload/documents/active/pack-for-src-version-v4-20261201-95393559.md": "4b80cee4ef8c4fbf603a01c2f400c360ddf258fa8ab08a63035c77109ab4fb97",
     "payload/documents/active/urc-io-service-work-guard-reset-2026-12-01-260-6d9a8523.md": "c7121f45b00dbb17175f788349f7d3de4c528bf6b16cf17c5516293cb195aec8",
     "payload/documents/active/clock-cmake-121-grc-trunk-2026-12-01-de384aac.md": "66a20dbcae495fe2a9e9f209987de9a66dd3170761f1c1e2698fb10cec1b3fa0",
+    "payload/documents/active/fte-exact-clock-timeslice-2026-12-01-5624f6d5.md": "af98998ccfc09552eef001e06b4439260abda3bd35af5e124847e601549f577f",
+    "payload/documents/active/clock-urc-epoch-2026-12-01-59ff06a2.md": "a51abe6b9aa32a40a67420bd821726122ba1339dab46f2bc5da5e42a13077b1f",
     "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
   }
 }

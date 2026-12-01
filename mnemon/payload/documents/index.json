@@ -1605,7 +1605,7 @@
       ],
       "createdAt": "2026-11-11T01:35:43.571Z",
       "updatedAt": "2026-11-11T01:35:43.571Z",
-      "lastAccessedAt": "2026-12-01T04:42:16.665Z",
+      "lastAccessedAt": "2026-12-01T05:55:32.740Z",
       "revision": 1,
       "contentHash": "030a19505e8494dbceeb767711e574258fb58a043c0f5718d2e4f527646de7ee",
       "sizeBytes": 7132,
@@ -2480,7 +2480,7 @@
       ],
       "createdAt": "2026-11-27T09:47:40.244Z",
       "updatedAt": "2026-11-27T09:47:40.244Z",
-      "lastAccessedAt": "2026-12-01T04:42:16.665Z",
+      "lastAccessedAt": "2026-12-01T05:55:32.740Z",
       "revision": 1,
       "contentHash": "cea691a7d1627d3a3803a95e4f78d9cf544242435a6738a4509b7724e8ff1019",
       "sizeBytes": 7863,
@@ -2659,7 +2659,7 @@
       ],
       "createdAt": "2026-11-30T22:39:15.852Z",
       "updatedAt": "2026-11-30T22:39:15.852Z",
-      "lastAccessedAt": "2026-12-01T04:42:16.665Z",
+      "lastAccessedAt": "2026-12-01T05:55:32.740Z",
       "revision": 1,
       "contentHash": "a3b8917dc6f8956ddc8ff245ebab965d23b1c4eebee8e2fc439dbf10b3f57c5e",
       "sizeBytes": 7076,
@@ -2683,7 +2683,7 @@
       ],
       "createdAt": "2026-11-30T23:19:13.267Z",
       "updatedAt": "2026-11-30T23:19:13.267Z",
-      "lastAccessedAt": "2026-12-01T04:42:16.665Z",
+      "lastAccessedAt": "2026-12-01T05:58:53.340Z",
       "revision": 1,
       "contentHash": "b73e803c22d4f6b6d4c3f5f963b524a15b75b8a92c8d01f99be26611d0bcfb65",
       "sizeBytes": 7430,
@@ -2704,7 +2704,7 @@
       ],
       "createdAt": "2026-12-01T02:12:24.971Z",
       "updatedAt": "2026-12-01T02:12:24.971Z",
-      "lastAccessedAt": "2026-12-01T04:15:30.513Z",
+      "lastAccessedAt": "2026-12-01T05:58:53.340Z",
       "revision": 1,
       "contentHash": "d0f52f8715ff6f02bf85e5e6284941bcfe084353980c8ea6159760d8adc89e9c",
       "sizeBytes": 7132,
@@ -2805,10 +2805,58 @@
       ],
       "createdAt": "2026-12-01T04:42:34.577Z",
       "updatedAt": "2026-12-01T04:42:34.577Z",
-      "lastAccessedAt": "2026-12-01T04:42:34.577Z",
+      "lastAccessedAt": "2026-12-01T05:58:53.340Z",
       "revision": 1,
       "contentHash": "5406045252c4cbf9e15ee9583f572139f90ae3a7f2179d4dadb1d0267080a3d8",
       "sizeBytes": 6191,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "5624f6d5-6c86-431a-a0de-57964b4088bf",
+      "title": "FTE 抓包 exact 配对不可行与 CLOCK TimeSlice 组播口径（2026-12-01 源码级校核）",
+      "description": "源码级两处校正：深圳 FillOrderFieldsSZ 的 client_seq_id 挂在 FTE_LATENCY（默认 OFF）而上海挂在 FTE_NETCARD_TEST，故 19143 现货 exact 配对必然 0 匹配、重编 ute 无效；CLOCK TimeSlice 走组播 239.0.0.106，此前用 TCP 计数器判「未收到」是错口径。",
+      "status": "active",
+      "filename": "fte-exact-clock-timeslice-2026-12-01-5624f6d5.md",
+      "relativePath": "documents/active/fte-exact-clock-timeslice-2026-12-01-5624f6d5.md",
+      "sourcePaths": [
+        "DYS-FRAMEWORK/fte/fte/src/business/uplink_biz_processor.cpp",
+        "DYS-FRAMEWORK/fte/fte/CMakeLists.txt",
+        "DYS-FRAMEWORK/fte/fte/include/tech/sample_timepoints.h"
+      ],
+      "sessionIds": [
+        "c2e9d55c-6b32-453d-883f-113ce020885c"
+      ],
+      "createdAt": "2026-12-01T05:55:51.525Z",
+      "updatedAt": "2026-12-01T05:55:51.525Z",
+      "lastAccessedAt": "2026-12-01T05:58:53.340Z",
+      "revision": 1,
+      "contentHash": "291b8fb7825df8d1e12b711fd0e9cc282fd4df4037f4c5a9d219b7b5cadd236d",
+      "sizeBytes": 5101,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "59ff06a2-5bc9-41ec-883b-c3af4d8a950c",
+      "title": "CLOCK→URC 时间片联调打通：组播路由修法、epoch 字节序缺陷与验证判据（2026-12-01）",
+      "description": "URC 侧 TimeSlice 从「端点已建但不推进」到「CurrentTime 每 10ms 推进」的完整排查与修法：组播 239.0.0.106 需要显式路由才能入组、CLOCK 的 PktTimeSlice 与 URC 解码字节序不一致导致的 9.15e18 错值及其兼容修法、以及每层可独立验证的证据链与后续风险规则前置条件。",
+      "status": "active",
+      "filename": "clock-urc-epoch-2026-12-01-59ff06a2.md",
+      "relativePath": "documents/active/clock-urc-epoch-2026-12-01-59ff06a2.md",
+      "sourcePaths": [
+        "urc/src/exch_business_manager.cpp",
+        "urc/src/ami_application.cpp",
+        "urc/src/cum_risk_info_mgr.cpp",
+        "DYS-FRAMEWORK/common_grc/util/include/messages_atp_grc.h",
+        "svn_work/07-URC组件专题/261_CLOCK时间片组件_架构与数据流转_20261201.md"
+      ],
+      "sessionIds": [
+        "14305dfa-826c-431c-9ab5-cb4912f8c185"
+      ],
+      "createdAt": "2026-12-01T05:59:09.842Z",
+      "updatedAt": "2026-12-01T05:59:09.842Z",
+      "lastAccessedAt": "2026-12-01T05:59:09.842Z",
+      "revision": 1,
+      "contentHash": "5ec7fa139d94bacbc71312862f2abc4ec3460786c7de4ca8192385b17f3092d7",
+      "sizeBytes": 5795,
       "memoryBodyIds": []
     }
   ]
