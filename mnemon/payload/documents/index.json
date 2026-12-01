@@ -2683,7 +2683,7 @@
       ],
       "createdAt": "2026-11-30T23:19:13.267Z",
       "updatedAt": "2026-11-30T23:19:13.267Z",
-      "lastAccessedAt": "2026-12-01T05:58:53.340Z",
+      "lastAccessedAt": "2026-12-01T06:41:53.988Z",
       "revision": 1,
       "contentHash": "b73e803c22d4f6b6d4c3f5f963b524a15b75b8a92c8d01f99be26611d0bcfb65",
       "sizeBytes": 7430,
@@ -2704,7 +2704,7 @@
       ],
       "createdAt": "2026-12-01T02:12:24.971Z",
       "updatedAt": "2026-12-01T02:12:24.971Z",
-      "lastAccessedAt": "2026-12-01T05:58:53.340Z",
+      "lastAccessedAt": "2026-12-01T06:41:53.988Z",
       "revision": 1,
       "contentHash": "d0f52f8715ff6f02bf85e5e6284941bcfe084353980c8ea6159760d8adc89e9c",
       "sizeBytes": 7132,
@@ -2805,7 +2805,7 @@
       ],
       "createdAt": "2026-12-01T04:42:34.577Z",
       "updatedAt": "2026-12-01T04:42:34.577Z",
-      "lastAccessedAt": "2026-12-01T05:58:53.340Z",
+      "lastAccessedAt": "2026-12-01T06:41:53.988Z",
       "revision": 1,
       "contentHash": "5406045252c4cbf9e15ee9583f572139f90ae3a7f2179d4dadb1d0267080a3d8",
       "sizeBytes": 6191,
@@ -2853,10 +2853,34 @@
       ],
       "createdAt": "2026-12-01T05:59:09.842Z",
       "updatedAt": "2026-12-01T05:59:09.842Z",
-      "lastAccessedAt": "2026-12-01T05:59:09.842Z",
+      "lastAccessedAt": "2026-12-01T06:41:53.988Z",
       "revision": 1,
       "contentHash": "5ec7fa139d94bacbc71312862f2abc4ec3460786c7de4ca8192385b17f3092d7",
       "sizeBytes": 5795,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "4058777f-9d14-4791-85db-f62ac348f5ac",
+      "title": "URC 时间片错误处理口径定为 fail-open：断流拒单方案的反例与实测证据（2026-12-01）",
+      "description": "URC 时间片（urc::CurrentTime）断流时的错误处理策略决策：先实现 fail-closed 闸门并压测，再按用户口径整体复原为 fail-open（时间片只作参数）；含被否决方案的设计、20000 笔三场景实测数据、客户端匹配率不可作判据的陷阱、include/ 与 src/ 双份 current_time.h 导致链接失败的坑。",
+      "status": "active",
+      "filename": "urc-fail-open-2026-12-01-4058777f.md",
+      "relativePath": "documents/active/urc-fail-open-2026-12-01-4058777f.md",
+      "sourcePaths": [
+        "DYS-FRAMEWORK/urc/urc/include/current_time.h",
+        "DYS-FRAMEWORK/urc/urc/src/current_time.cpp",
+        "DYS-FRAMEWORK/urc/urc/src/exch_business_manager.cpp",
+        "svn_work/07-URC组件专题/262_时间片错误处理策略_fail_open_与拒单方案的反例_20261201.md"
+      ],
+      "sessionIds": [
+        "e36ce0cf-45a1-4967-8eda-7712a0244ef8"
+      ],
+      "createdAt": "2026-12-01T06:42:51.692Z",
+      "updatedAt": "2026-12-01T06:42:51.692Z",
+      "lastAccessedAt": "2026-12-01T06:42:51.692Z",
+      "revision": 1,
+      "contentHash": "595f60082325190bb9e16c2947b8944cf4bf30600b2d02f64fe5c1d26dd6fb0d",
+      "sizeBytes": 7197,
       "memoryBodyIds": []
     }
   ]
