@@ -3112,6 +3112,37 @@
       "contentHash": "d766860e465e483b8daf79032313ec2a47cdd0a0f9a129a4b38e65f637e8eae0",
       "sizeBytes": 8121,
       "memoryBodyIds": []
+    },
+    {
+      "id": "c3125ca9-664e-4b68-91cd-7f85e0fcf768",
+      "title": "OTC 现金宝(XJB) vs 现金管家(XJGJ) 定位与实现差异梳理（基于 otc_src 静态阅读，2026-12-02）",
+      "description": "现金宝与现金管家在场外基金业务中的定位及 OTC 系统内实现差异（快取链路、单据类型、签约互斥、限额、扫单特例、根因与耦合点）的静态代码阅读结论。",
+      "status": "active",
+      "filename": "otc-xjb-vs-xjgj-otc-src-2026-12-02-c3125ca9.md",
+      "relativePath": "documents/active/otc-xjb-vs-xjgj-otc-src-2026-12-02-c3125ca9.md",
+      "sourcePaths": [
+        "otcsrc/kgbp_arm/conf/function.xml",
+        "otcsrc/core/atom_trade/include/busi_trade_const.h",
+        "otcsrc/core/atom_trade/src/business/trading/super_trans_convert_processor.cpp",
+        "otcsrc/core/atom_trade/include/business/trading/xjb_cash_order_rpt_prepare_processor.h",
+        "otcsrc/core/atom_trade/include/business/trading/xjgj_cash_order_rpt_prepare_processor.h",
+        "otcsrc/core/atom_trade/include/business/trading/xjb_fast_out_processor.h",
+        "otcsrc/core/atom_trade/src/business/trading/xjb_fast_out_processor.cpp",
+        "otcsrc/core/atom_trade/src/business/trading/zgzr_order_processor.cpp",
+        "otcsrc/core/atom_counter/include/business/trading/otcacc_business_ofcash_acc_set_xjb.h",
+        "otcsrc/core/atom_counter/include/business/trading/otcacc_business_ofcash_acc_set_xjgj.h",
+        "otcsrc/public/util/include/cash_sign_sync_helper.h"
+      ],
+      "sessionIds": [
+        "83169637-b43f-4812-a7e8-7d0a7ed5b75a"
+      ],
+      "createdAt": "2026-12-02T14:10:18.948Z",
+      "updatedAt": "2026-12-02T14:10:18.948Z",
+      "lastAccessedAt": "2026-12-02T14:10:18.948Z",
+      "revision": 1,
+      "contentHash": "ee17f378203c353d01c1c7b8b47c67456f5a328b173df46cad90cffc4565b027",
+      "sizeBytes": 10999,
+      "memoryBodyIds": []
     }
   ]
 }
