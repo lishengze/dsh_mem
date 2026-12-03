@@ -2,7 +2,7 @@
   "format": "mnemonpack",
   "version": 1,
   "scope": "full",
-  "exportedAt": "2026-12-03T05:43:48.466Z",
+  "exportedAt": "2026-12-03T05:49:13.455Z",
   "source": {
     "plugin": "dsh-mnemon",
     "pluginVersion": "0.5.39"
@@ -36,11 +36,11 @@
     "channel": "git",
     "branch": "mnemon-sync",
     "subdir": "mnemon/",
-    "pushedAt": "2026-12-03T05:43:48.466Z",
+    "pushedAt": "2026-12-03T05:49:13.455Z",
     "machine": {
-      "id": "ba6cbb35-83cb-43ff-8342-3df6b993791f",
-      "label": "DESKTOP-K13DRCB",
-      "createdAt": "2026-11-03T04:40:15.741Z"
+      "id": "f7b9a25f-f408-4252-8631-7dd633082547",
+      "label": "lsz-utu",
+      "createdAt": "2026-11-03T04:52:14.040Z"
     },
     "tombstones": []
   }
