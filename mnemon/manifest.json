@@ -2,7 +2,7 @@
   "format": "mnemonpack",
   "version": 1,
   "scope": "full",
-  "exportedAt": "2026-12-03T05:06:56.329Z",
+  "exportedAt": "2026-12-03T05:43:48.466Z",
   "source": {
     "plugin": "dsh-mnemon",
     "pluginVersion": "0.5.39"
@@ -16,14 +16,14 @@
     {
       "component": "runtime",
       "files": 3,
-      "bytes": 28160,
-      "items": 21
+      "bytes": 29804,
+      "items": 18
     },
     {
       "component": "documents",
-      "files": 124,
-      "bytes": 999239,
-      "items": 123
+      "files": 135,
+      "bytes": 1087850,
+      "items": 134
     },
     {
       "component": "memory-spaces",
@@ -36,11 +36,11 @@
     "channel": "git",
     "branch": "mnemon-sync",
     "subdir": "mnemon/",
-    "pushedAt": "2026-12-03T05:06:56.329Z",
+    "pushedAt": "2026-12-03T05:43:48.466Z",
     "machine": {
-      "id": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-      "label": "lsz-nuc",
-      "createdAt": "2026-11-03T05:22:55.603Z"
+      "id": "ba6cbb35-83cb-43ff-8342-3df6b993791f",
+      "label": "DESKTOP-K13DRCB",
+      "createdAt": "2026-11-03T04:40:15.741Z"
     },
     "tombstones": []
   }

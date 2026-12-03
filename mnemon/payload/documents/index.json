@@ -2,6 +2,264 @@
   "version": 1,
   "documents": [
     {
+      "id": "f1c31622-0a35-47d3-84d0-6a39c7ce8ee4",
+      "title": "深市 FTE 5000 TPS 延迟拐点定位与双峰分析",
+      "description": "UTE/FTE 深市链路 TPS 阶梯压测：4000→4500 断崖、8000 反比 5000 快，排除绑核/NUMA/风控/对象池，判定周期性停顿双峰；含代码线索 poll_one 与验证方案。",
+      "status": "active",
+      "filename": "fte-5000-tps-f1c31622.md",
+      "relativePath": "documents/active/fte-5000-tps-f1c31622.md",
+      "sourcePaths": [
+        "svn_work/19_深市5000TPS拐点定位_20261103.md",
+        "svn_work/17_远程复测结果_20261103.md"
+      ],
+      "sessionIds": [
+        "1b1e7f83-7766-4519-a388-48e21504012c"
+      ],
+      "createdAt": "2026-11-03T02:28:10.822Z",
+      "updatedAt": "2026-11-03T02:28:10.822Z",
+      "lastAccessedAt": "2026-11-16T08:43:52.396Z",
+      "revision": 1,
+      "contentHash": "687157b408c84f19a42eea9d7075ebf27087339d6c43aa93bcba23deddc56161",
+      "sizeBytes": 4594,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "59488077-febd-4cb2-a03a-502637e6cb23",
+      "title": "Yusur SWIFT-2200NX10 极速网卡现场核查与丢包定位（2026-11-04）",
+      "description": "两台服务器国产10G网卡核查：驱动/链路/光模块/PCIe正常，但仅1口启用、RX环1/32、单队列、固件不一致；推翻“环太小丢包”，定向打流1000包零丢失，含测量陷阱与厂商11问。",
+      "status": "active",
+      "filename": "yusur-swift-2200nx10-2026-11-04-59488077.md",
+      "relativePath": "documents/active/yusur-swift-2200nx10-2026-11-04-59488077.md",
+      "sourcePaths": [
+        "svn_work/34_极速网卡配置核查_20261104.md",
+        "svn_work/35_极速网卡安装验收清单_交付安装方_20261104.md",
+        "svn_work/36_极速网卡待确认事项_交付厂商_20261104.md",
+        "study/knowledge_base_system/18_别把测量误差当成缺陷.md"
+      ],
+      "sessionIds": [
+        "bc27d55f-6d57-493c-95f2-c7b4a004fdf4"
+      ],
+      "createdAt": "2026-11-04T01:59:51.017Z",
+      "updatedAt": "2026-11-04T01:59:51.017Z",
+      "lastAccessedAt": "2026-11-09T08:53:25.302Z",
+      "revision": 1,
+      "contentHash": "4516f170f7ac5e7bda3a342d288d1ffb5aec31924d84cc1d51d595552acfccb6",
+      "sizeBytes": 7088,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "add09c42-c4b3-48f7-b3f1-50987fdb524b",
+      "title": "驭数极速网卡对 FTE 性能测试的影响评估（2026-11-04）",
+      "description": "现有 FTE 环回基线不受驭数网卡影响；该卡测真实链路受四重阻碍：两口跨 /20 二层不通（0x88B5 裸帧 5000 发 0 收，tx 正常）、端口不成对、RX/TX 环 1/32、单队列无 RSS 无 pause；硬件时间戳可用但需先验证裸帧接受度，含光纤直连验证方案与 E1~E3 判据。",
+      "status": "active",
+      "filename": "fte-2026-11-04-add09c42.md",
+      "relativePath": "documents/active/fte-2026-11-04-add09c42.md",
+      "sourcePaths": [
+        "svn_work/36_极速网卡待确认事项_交付厂商_20261104.md",
+        "svn_work/35_极速网卡安装验收清单_交付安装方_20261104.md",
+        "svn_work/34_极速网卡配置核查_20261104.md",
+        "svn_work/18_极速网卡安装核查.md"
+      ],
+      "sessionIds": [
+        "47791c06-a6c0-4ddc-b369-5f2e57027b61"
+      ],
+      "createdAt": "2026-11-04T02:28:15.784Z",
+      "updatedAt": "2026-11-04T02:28:15.784Z",
+      "lastAccessedAt": "2026-11-16T08:43:52.396Z",
+      "revision": 1,
+      "contentHash": "9162c27261529a9c2b8cdeb42ccce4c072e922784c4bb58f0f0e9118e57cface",
+      "sizeBytes": 6853,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "2fd7d579-9858-40f7-9e70-2c3fca90669d",
+      "title": "用驭数网卡测真实链路时延：时间戳/硬件失真/单机双口直连改造路线（2026-11-04）",
+      "description": "FTE 目标改用驭数 SWIFT-2200NX10 测真实链路时延：现有抓包仅 SO_TIMESTAMPNS 软件戳、AF_PACKET 取不到 FTE 的 TX 硬件戳；TX 环 1/RX 环 32/单队列/无 pause 逐项导致时延高估或样本错配；两口跨 /20 二层不通；推荐 .49 的 swift171f0↔f1 同卡同 PHC 直连，含 Phase 0~4 与生死关卡判据。",
+      "status": "active",
+      "filename": "2026-11-04-2fd7d579.md",
+      "relativePath": "documents/active/2026-11-04-2fd7d579.md",
+      "sourcePaths": [
+        "svn_work/37_驭数网卡测真实链路时延的影响分析_20261104.md",
+        "svn_work/36_极速网卡待确认事项_交付厂商_20261104.md"
+      ],
+      "sessionIds": [
+        "9bf1c103-345f-4b2a-aae5-399d790fac49"
+      ],
+      "createdAt": "2026-11-04T02:51:09.573Z",
+      "updatedAt": "2026-11-04T02:51:09.573Z",
+      "lastAccessedAt": "2026-11-09T06:56:55.802Z",
+      "revision": 1,
+      "contentHash": "f772c0f1ff4808325346dcb820685e5adfbcfc0c6069e01c9ecd1564da0a9d23",
+      "sizeBytes": 7282,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "41a6721e-2ac5-43be-99b1-02059e6000a6",
+      "title": "驭数网卡性能测试的门槛分级与厂商问题优先级（2026-11-04）",
+      "description": "增量结论：两台机器 6 项共有/3 项不对称（空闲口 3vs1、固件 1.10.1vs1.11.4、PCIe Gen3vsGen4）支持 .49 同卡自环；把'不丢包+硬件戳+环深512+多队列+固件统一'拆为 5 项最低门槛与降级项，给出优先级(直连>裸帧不丢>环深>抓包不丢>硬件戳>多队列>固件)与量级依据；厂商清单重排为 P0/P1/P2(Q1-Q13)。",
+      "status": "active",
+      "filename": "2026-11-04-41a6721e.md",
+      "relativePath": "documents/active/2026-11-04-41a6721e.md",
+      "sourcePaths": [
+        "svn_work/36_极速网卡待确认事项_交付厂商_20261104.md",
+        "svn_work/37_驭数网卡测真实链路时延的影响分析_20261104.md"
+      ],
+      "sessionIds": [
+        "4c92801f-b63e-42cc-af17-d31f6557c84b"
+      ],
+      "createdAt": "2026-11-04T03:09:23.878Z",
+      "updatedAt": "2026-11-04T03:09:23.878Z",
+      "lastAccessedAt": "2026-11-16T08:43:52.396Z",
+      "revision": 1,
+      "contentHash": "b458a040e787642802068eaedaa355f43003f6247c75482a58623c118678d8b4",
+      "sizeBytes": 6742,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "011fffe7-c6dc-4bf5-9bfd-d9a812ac709f",
+      "title": "gt_svn 远程复测：功能/性能结果、5461 硬上限与 FTE 停读机制、推送同步流程（2026-11-04）",
+      "description": "10.189.111.49 上 gt_svn 复测：深 8/8、沪 12/13；性能六档 P50（深 10.41~10.44 µs、沪 13.58~13.66 µs），每轮恒定 5461 笔硬上限导致 5000 TPS 超时；压测后 FTE 停读（Recv-Q 积压+CLOSE-WAIT）故每档须重启链路；含 mtime 重编/属主 chown、GitHub pushurl 被配成 SSH 导致推送失败、服务器按文件内容同步与 work_log 冲突处理、控制台模块职责与两条硬约束。",
+      "status": "active",
+      "filename": "gt-svn-5461-fte-2026-11-04-011fffe7.md",
+      "relativePath": "documents/active/gt-svn-5461-fte-2026-11-04-011fffe7.md",
+      "sourcePaths": [
+        "svn_work/42_gt_svn远程复测报告_20261104.md",
+        "work_log/20261104.md",
+        "svn_work/README.md",
+        "DYS-FRAMEWORK/fte/test_all/webui/MANUAL.md"
+      ],
+      "sessionIds": [
+        "5e11288a-6e15-4d29-9f5e-ca0001d11733"
+      ],
+      "createdAt": "2026-11-04T05:37:16.027Z",
+      "updatedAt": "2026-11-04T05:37:16.027Z",
+      "lastAccessedAt": "2026-11-04T08:05:47.856Z",
+      "revision": 1,
+      "contentHash": "5a33c6554e60645be3269f95a504fc0fe57051022c8b338561dc02773ffc33cb",
+      "sizeBytes": 7794,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "08197561-a714-40fd-88c1-1888c30fefec",
+      "title": "驭数网卡 rx_dropped 第二轮对证：60秒增量口径与「ethtool -g 的 1 = 4MB 静态环」修正（2026-11-04）",
+      "description": "增量修正既有网卡评估：60秒增量只统计唯一在用口的 sysfs rx_packets/rx_dropped；厂商称 ethtool -g 的 1 是 4MB 用户态静态映射环，据此撤回「环深1=描述符耗尽」并下调原P0调环深诉求；含60秒抓包对照(2148帧/仅179帧给本机/rx_dropped增量0)证伪「内核不认就丢」、驱动无drop计数暴露、AF_PACKET时戳路径待答复等5个厂商问题。",
+      "status": "active",
+      "filename": "rx-dropped-60-ethtool-g-1-4mb-2026-11-04-08197561.md",
+      "relativePath": "documents/active/rx-dropped-60-ethtool-g-1-4mb-2026-11-04-08197561.md",
+      "sourcePaths": [
+        "svn_work/34_极速网卡配置核查_20261104.md",
+        "svn_work/35_极速网卡安装验收清单_交付安装方_20261104.md",
+        "svn_work/36_极速网卡待确认事项_交付厂商_20261104.md",
+        "svn_work/37_驭数网卡测真实链路时延的影响分析_20261104.md"
+      ],
+      "sessionIds": [
+        "e1bf90df-7c9d-43fb-a484-373652c080c5"
+      ],
+      "createdAt": "2026-11-04T06:35:51.309Z",
+      "updatedAt": "2026-11-04T06:35:51.309Z",
+      "lastAccessedAt": "2026-11-04T08:05:47.856Z",
+      "revision": 1,
+      "contentHash": "b7d1de6bfd4005c91e7c7f5469e13c7df697177af347a6a11980f09e0fa3b34b",
+      "sizeBytes": 7367,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "51efb827-9f8b-46f2-a622-052e13c4e3a8",
+      "title": "gt_svn 5461 卡死根因（FTE→DSE 队列 16384/3）与修复复测、mock_client SIGBUS 脚本兜底",
+      "description": "推翻「5461 为环境硬上限」的旧结论：NO_DSE 下 FTE→DSE spsc 队列 16384 槽无消费者、push 纯自旋，16384/3=5461 为容量常数；加丢弃线程补丁后沪深 1000/2000/5000 TPS 六档全量有效、零卡死，并给出全量 P50 口径；含 mock_client 无法重建（API 头不匹配）故在 run_test.sh 按本次报告归一退出码、报告目录与 CRLF 陷阱。",
+      "status": "active",
+      "filename": "gt-svn-5461-fte-dse-16384-3-mock-client-sigbus-51efb827.md",
+      "relativePath": "documents/active/gt-svn-5461-fte-dse-16384-3-mock-client-sigbus-51efb827.md",
+      "sourcePaths": [
+        "svn_work/42_gt_svn远程复测报告_20261104.md",
+        "work_log/20261104.md",
+        "patch/patch_03_no_dse_drop_thread.patch",
+        "patch/patch_04_mock_client_exit.patch",
+        "DYS-FRAMEWORK/fte/test_all/run/run_test.sh"
+      ],
+      "sessionIds": [
+        "fb7d7a08-cf60-48d4-b1e3-a03e9482e20f"
+      ],
+      "createdAt": "2026-11-04T07:23:02.667Z",
+      "updatedAt": "2026-11-04T07:23:02.667Z",
+      "lastAccessedAt": "2026-11-16T08:43:52.396Z",
+      "revision": 1,
+      "contentHash": "ee588fd8b595928964ff41a763415c98773b9d4e2d7a2c4e1f9107da4553489a",
+      "sizeBytes": 7048,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "837f9d40-25ad-41ec-b344-181fceaca43b",
+      "title": "第43号厂商交付文档核对：HWTSTAMP_FILTER_ALL 双端差异与修订清单（SWIFT-2200NX10，2026-11-04）",
+      "description": "核对发给驭数的43号文档时发现：同型号卡 B 机（固件1.11.4）两个端口均不支持 HWTSTAMP_FILTER_ALL，A 机4口全部支持，已改文并新增Q13；含11处修订清单、数据复算与对外文档自检清单。",
+      "status": "active",
+      "filename": "43-hwtstamp-filter-all-swift-2200nx10-2026-11-04-837f9d40.md",
+      "relativePath": "documents/active/43-hwtstamp-filter-all-swift-2200nx10-2026-11-04-837f9d40.md",
+      "sourcePaths": [
+        "svn_work/43_极速网卡内核丢弃与抓包路径_交付厂商_20261104.md",
+        "svn_work/36_极速网卡待确认事项_交付厂商_20261104.md",
+        "svn_work/README.md"
+      ],
+      "sessionIds": [
+        "d636531b-c046-4b67-81fe-22d706b5d4d7"
+      ],
+      "createdAt": "2026-11-04T07:44:55.736Z",
+      "updatedAt": "2026-11-04T07:44:55.736Z",
+      "lastAccessedAt": "2026-11-04T07:44:55.736Z",
+      "revision": 1,
+      "contentHash": "d13887da92bce864f4a01135d8598cc46831aacc8d9c91d35cfceba2ccd10ed7",
+      "sizeBytes": 5574,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "f77fac20-03e4-4732-b6cf-fb91f7744cc3",
+      "title": "gt_svn 复测收口：沪市用例断言修复、控制台先停再起、21 个问题总账",
+      "description": "沪市买入/撤单两条用例的真实失败机理（期望口径 + 跨用例尾随回报污染）与 JSON 层解法；控制台 func/capture 补「停止链路（重置会话）」；从本机 docker 首测到远程收口的 21 个问题总账与换机复测检查清单（svn_work/44）。",
+      "status": "active",
+      "filename": "gt-svn-21-f77fac20.md",
+      "relativePath": "documents/active/gt-svn-21-f77fac20.md",
+      "sourcePaths": [
+        "svn_work/44_gt_svn复测问题总账_20261104.md",
+        "svn_work/42_gt_svn远程复测报告_20261104.md",
+        "DYS-FRAMEWORK/fte/test_all/webui/actions.py",
+        "DYS-FRAMEWORK/api/gw_api_boost/ute_mock_client/config/test_cases/sh/fte_combo.json",
+        "DYS-FRAMEWORK/api/gw_api_boost/ute_mock_client/config/expected/sh/order_rtn_buy.json"
+      ],
+      "sessionIds": [
+        "session-247cfb95-61bf-4361-b066-84120e55ea5a"
+      ],
+      "createdAt": "2026-11-04T08:06:11.299Z",
+      "updatedAt": "2026-11-04T08:06:11.299Z",
+      "lastAccessedAt": "2026-11-04T08:06:11.299Z",
+      "revision": 1,
+      "contentHash": "a1d85e1afba0c7fb13b72e1fd4a0b1b36b84f692ba1b9de80827cd8321e47f4b",
+      "sizeBytes": 4353,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "49ff4925-4e55-4b13-8246-037717ce38bd",
+      "title": "驭数 SWIFT-2200NX10 硬件时间戳实测与单机双口环回测量方案（2026-11-09）",
+      "description": "厂商 13 条答复判读 + 两台机实测：rx_dropped 3.45% 定性为共享网段协议栈丢弃、TX/RX 硬件时间戳均可用（errqueue 双消息配对）、PHC 自由走表、4MB 固定环影响边界、swift171f0↔f1 同卡同 PHC 光纤环回测量方案与分阶段路线、对厂商 4 条追问。",
+      "status": "active",
+      "filename": "swift-2200nx10-2026-11-09-49ff4925.md",
+      "relativePath": "documents/active/swift-2200nx10-2026-11-09-49ff4925.md",
+      "sourcePaths": [
+        "svn_work/56_驭数网卡厂商答复分析与实测结论_20261109.md",
+        "svn_work/57_光纤与测量拓扑确认_交付厂商_20261109.md",
+        "DYS-FRAMEWORK/fte/fte_perf_test/tools/nicprobe/README.md"
+      ],
+      "sessionIds": [
+        "1205b87a-ec1d-4452-a7ac-c448713b141e"
+      ],
+      "createdAt": "2026-11-09T06:57:32.680Z",
+      "updatedAt": "2026-11-09T06:57:32.680Z",
+      "lastAccessedAt": "2026-11-09T08:53:25.302Z",
+      "revision": 1,
+      "contentHash": "ca65c3bc8883b21123da45176de5486f9898e7bd4f218bfb852ab9bc9e02e2c1",
+      "sizeBytes": 9220,
+      "memoryBodyIds": []
+    },
+    {
       "id": "27e439e6-262d-4c7b-82ee-669d9e65375a",
       "title": "otcsrc SVN 改动审阅与提交基线（2026-11 实战沉淀）",
       "description": "审阅 otcsrc 未提交改动、做提交前判定时复用的基线：环境命令、关键路径、已确认缺陷模式（分页 offset / 411830 qryflag / 411535 表不存在 / Kafka 转发时机）、提交前四查、旧系统回源位置。",
