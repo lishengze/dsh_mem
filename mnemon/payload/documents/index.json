@@ -1571,7 +1571,7 @@
       ],
       "createdAt": "2026-11-10T11:25:59.436Z",
       "updatedAt": "2026-11-10T11:25:59.436Z",
-      "lastAccessedAt": "2026-12-04T03:18:54.232Z",
+      "lastAccessedAt": "2026-12-04T23:02:16.202Z",
       "revision": 1,
       "contentHash": "ee62b6ea56475d26df5531bbeff2fbedcd56a5d207f123f20ec0aee22e54fb49",
       "sizeBytes": 6727,
@@ -2062,7 +2062,7 @@
       ],
       "createdAt": "2026-11-18T02:48:36.392Z",
       "updatedAt": "2026-11-18T02:48:36.392Z",
-      "lastAccessedAt": "2026-12-02T05:38:02.209Z",
+      "lastAccessedAt": "2026-12-04T23:02:16.202Z",
       "revision": 1,
       "contentHash": "e226861705d3e663bf235bb3554022e0c5d5f00b1c73afac4ac56bc8be6e2922",
       "sizeBytes": 6888,
@@ -3009,7 +3009,7 @@
       ],
       "createdAt": "2026-12-01T12:53:23.554Z",
       "updatedAt": "2026-12-01T12:53:23.554Z",
-      "lastAccessedAt": "2026-12-01T12:53:23.554Z",
+      "lastAccessedAt": "2026-12-04T23:02:16.202Z",
       "revision": 1,
       "contentHash": "4e83028224ced2aed7015962896ce1c9732e0bda896e002488d47bd86ae0c9c1",
       "sizeBytes": 7488,
@@ -3873,7 +3873,7 @@
       ],
       "createdAt": "2026-12-04T08:05:27.472Z",
       "updatedAt": "2026-12-04T08:05:27.472Z",
-      "lastAccessedAt": "2026-12-04T08:10:20.563Z",
+      "lastAccessedAt": "2026-12-04T23:02:16.202Z",
       "revision": 1,
       "contentHash": "66bbcf89cd03d4ac99535a43d4477f1315711c45840cfd82d0c28908ec8d7c02",
       "sizeBytes": 5915,
@@ -3970,6 +3970,33 @@
       "revision": 1,
       "contentHash": "16510afc684891d10f15e47facd5aad59976f35b61e343978dc2656b33fc4ed3",
       "sizeBytes": 5662,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "d1357232-920c-4b4b-99e1-24fcb5e72e32",
+      "title": "深圳 FTE 复测「委托不出门」定因：ute.xml 指向已重装 121、旧二进制未生效、必须以 lsz 运行（2026-12-05）",
+      "description": "2026-12-05 深圳 ETF 功能复测排查：ute.xml 交易所地址仍指向已重装的 10.189.65.121（改为 10.189.111.42:39142/39143 并修正 19143 笔误）、run_trunk/ute 未随 --deploy-only 更新仍为旧二进制、ute 以 root 启动因锁文件 Permission denied 立即退出、start_all.sh 深圳段必须 cd 回 RUN_DIR 才能找到 mock_exch_server、run_test.sh 不清理旧报告导致 mtime 误判；当前遗留阻塞为 mock_client 登录超时且 ute 日志显示 IO service thread 已停止的「假活」状态。",
+      "status": "active",
+      "filename": "fte-ute-xml-121-lsz-2026-12-05-d1357232.md",
+      "relativePath": "documents/active/fte-ute-xml-121-lsz-2026-12-05-d1357232.md",
+      "sourcePaths": [
+        "run_trunk/etf_test_sz/cfg/ute.xml",
+        "run_trunk/etf_test_sh/cfg/ute.xml",
+        "run_trunk/start_all.sh",
+        "run_trunk/run_test.sh",
+        "run_trunk/ute",
+        "mockexch/mock_exch_server/mock_exch_sz_39143.xml",
+        "work_log/20261205.md"
+      ],
+      "sessionIds": [
+        "371c94d8-6b13-49fa-b62e-b88408eee201"
+      ],
+      "createdAt": "2026-12-04T23:02:38.475Z",
+      "updatedAt": "2026-12-04T23:02:38.475Z",
+      "lastAccessedAt": "2026-12-04T23:02:38.475Z",
+      "revision": 1,
+      "contentHash": "e11921072de986a9567d27b6e184f45f9be34e9d3d285810003aea6b4de903b2",
+      "sizeBytes": 5637,
       "memoryBodyIds": []
     }
   ]

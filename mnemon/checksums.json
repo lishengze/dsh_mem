@@ -4,7 +4,7 @@
     "payload/runtime/memories.json": "20823f562c68cc33b48e8a95c46b0e014134471fafe017f7a1b6684d66525ef0",
     "payload/runtime/USER.md": "d13590c9be3463e97f44e86ae747d4dcc2622037015e82386c0715c2d9ac2095",
     "payload/runtime/MEMORY.md": "0ce604be30f0f97d5a687ee06c7cc125a91b2de74d6ab8a5beead56e068fbd0b",
-    "payload/documents/index.json": "38da79bff89915bb367cbbb4fc49a67b5164b97ce1618f9804842d1a2a2a1452",
+    "payload/documents/index.json": "9c1e7f6d927342a4b4bee55c57bd0018861e5a823a3baf95a0023ca69b4c3952",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
@@ -160,6 +160,7 @@
     "payload/documents/active/kgbp-32006-net-core-rmem-max-2026-12-04-168-8mb-d656496a.md": "2ccbc1d16f9ac4303387c8fe972732c9993c4af8be696cd8da7ff275103db4d8",
     "payload/documents/active/49-42-fte-gt-trunk-2026-12-04-6f401c57.md": "51b3d38a0f6c80569dbc8f3cdc8afbabaef5bb8ffe10aa1afae0e794b6d3a485",
     "payload/documents/active/gt-trunk-2-4-9-1-0-tgw-offerway-2026-12-05-413c1469.md": "3df5fdae24cd7f1964ebfd0ece13d2bb22e8eac6707c829d6c892acd6b723b58",
+    "payload/documents/active/fte-ute-xml-121-lsz-2026-12-05-d1357232.md": "af85b547ac56a90b8a4f56e140816d3b77fc9842c1a69f802d268ea6cfba4e16",
     "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
   }
 }
