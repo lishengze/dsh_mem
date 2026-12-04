@@ -23,3 +23,5 @@ GT 压测数据可信度判据：回报数/委托数 恰为 1.0 = 全部被拒�
 工作规范（2026-11-17 用户明确要求，跨会话长期遵守）：每次任务完成都必须写工作日志（追加到 work_log/YYYYMMDD.md，只追加不覆盖，日期以系统 date 为准）；若本次总结了经验教训类内容，必须融合进对应知识库（otc_src 走 study/knowledge_base_system/ + study/knowledge_base/ + memory/*.md + Prompt.md；gt_trunk 走 study/knowledge_base_system/ + svn_work/ + Prompt.md + MEMORY.md 索引），不能只写在对话或临时文档里。
 §
 otc_src 推送口径：本地 master 的 upstream 是 origin/dev（branch.master.merge=refs/heads/dev），origin/master 是一条无共同祖先的废弃线（停在 S:2026_5_3）。向主线提交必须用 `git push origin HEAD:dev`，直接 `git push`/推 master 会被 non-fast-forward 拒绝或推错目标；禁止 force。推完核 `git rev-list --left-right --count HEAD...origin/dev` = 0 0。
+§
+task_svn.txt 写法（用户 2026-12-04 明确要求，长期遵守）：task_svn.txt **只放待执行的 SVN 提交命令**；新的提交命令一律**追加到文件末尾**，不要整篇重写、也不要混入说明性文字。每次提交的背景/方案/改动点/验证证据/边界/遗留等**详细说明另写独立文档**，不得塞进 task_svn.txt。当前落点：otc_src/task/svn_conflict/task_svn.txt（SVN 客户端在 docker 容器 otc 内，容器路径 /mnt/work/otc_src）。
