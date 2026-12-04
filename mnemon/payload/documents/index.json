@@ -126,7 +126,7 @@
       ],
       "createdAt": "2026-11-04T02:23:55.552Z",
       "updatedAt": "2026-11-04T02:23:55.552Z",
-      "lastAccessedAt": "2026-12-04T14:01:52.063Z",
+      "lastAccessedAt": "2026-12-04T14:43:26.768Z",
       "revision": 1,
       "contentHash": "9657351e13f13e5fcb89daddc1607c7f05f3163070ed084f4452c9fd59e455ea",
       "sizeBytes": 7354,
@@ -1021,7 +1021,7 @@
       ],
       "createdAt": "2026-11-08T07:58:23.416Z",
       "updatedAt": "2026-11-08T07:58:23.416Z",
-      "lastAccessedAt": "2026-12-04T14:01:52.063Z",
+      "lastAccessedAt": "2026-12-04T14:43:26.768Z",
       "revision": 1,
       "contentHash": "fc2da4ac3ab1530542b6be1d2acccbdeda09b7ee276eacac5c928b0c7489afe9",
       "sizeBytes": 6120,
@@ -2659,7 +2659,7 @@
       ],
       "createdAt": "2026-11-30T22:39:15.852Z",
       "updatedAt": "2026-11-30T22:39:15.852Z",
-      "lastAccessedAt": "2026-12-04T05:45:27.148Z",
+      "lastAccessedAt": "2026-12-04T14:43:26.768Z",
       "revision": 1,
       "contentHash": "a3b8917dc6f8956ddc8ff245ebab965d23b1c4eebee8e2fc439dbf10b3f57c5e",
       "sizeBytes": 7076,
@@ -3036,7 +3036,7 @@
       ],
       "createdAt": "2026-12-01T11:53:31.022Z",
       "updatedAt": "2026-12-01T11:53:31.022Z",
-      "lastAccessedAt": "2026-12-04T14:01:52.063Z",
+      "lastAccessedAt": "2026-12-04T14:43:26.768Z",
       "revision": 1,
       "contentHash": "606af93bf08cb3ff074648b0b2b5b679ef8a813e815dd4f502c9fa0cec644a52",
       "sizeBytes": 5993,
@@ -3927,6 +3927,30 @@
       "revision": 1,
       "contentHash": "18ec98f39e1ed15e305d5b6e03dec7b0cf509386f764294357072a5c52baf4f9",
       "sizeBytes": 7158,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "6f401c57-8d12-4362-b3c3-fc200ded16a2",
+      "title": "49/42 服务器 FTE 复测环境与 gt_trunk 编译部署口径（2026-12-04）",
+      "description": "339 号复测前的 server 侧环境勘查：49（FTE/DSE/domain_server）+42（客户端+仿真交易所）实际状态、49 无法访问 git 远程改用 rsync、trunk HEAD 编译失败的具体错误与回退提交、BUILD_ARM/WORK_ROOT 两个编译环境点。",
+      "status": "active",
+      "filename": "49-42-fte-gt-trunk-2026-12-04-6f401c57.md",
+      "relativePath": "documents/active/49-42-fte-gt-trunk-2026-12-04-6f401c57.md",
+      "sourcePaths": [
+        "svn_work/01-环境与部署/339_交互网站控制系统复测_环境勘查与执行计划_20261204.md",
+        "DYS-FRAMEWORK/fte_all/compile_fte_only.sh",
+        "DYS-FRAMEWORK/fte/src/business/quant_risk_ctrl_manager.cpp",
+        "DYS-FRAMEWORK/fte/include/message/ins_message.h"
+      ],
+      "sessionIds": [
+        "f868d2d5-6a94-4183-a049-869edb7c6ec0"
+      ],
+      "createdAt": "2026-12-04T14:44:29.317Z",
+      "updatedAt": "2026-12-04T14:44:29.317Z",
+      "lastAccessedAt": "2026-12-04T14:44:29.317Z",
+      "revision": 1,
+      "contentHash": "1fa729a07505afd133d150e785d5cebad43c65f31fce5f79bf6052c1daba95aa",
+      "sizeBytes": 6695,
       "memoryBodyIds": []
     }
   ]

@@ -4,7 +4,7 @@
     "payload/runtime/memories.json": "c03e4ddc7f5a73b350e977ad5972976a98b3922181842831203f5b05cf133284",
     "payload/runtime/USER.md": "cd6e00adb1e669f67f0e0209df0e6af5c855395ff7faa144771ae85ef112ef04",
     "payload/runtime/MEMORY.md": "0ce604be30f0f97d5a687ee06c7cc125a91b2de74d6ab8a5beead56e068fbd0b",
-    "payload/documents/index.json": "fbb2a773d1c1515356b14ce9c95244fc9848af501a911021135ddc16091fbdc4",
+    "payload/documents/index.json": "b3f07aeebbbc28ea3a480179472f953b9e8696b5cfc886ac96671cd4eac299a4",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
@@ -158,6 +158,7 @@
     "payload/documents/active/urc-121-49-2026-12-04-d9485d86.md": "9951273583b6456eef7dc12cc54745dac08e3a9df7b974a7c6508d04f0a72caf",
     "payload/documents/active/arm-oceanbase-odbc-otc-168-sit-43eee027.md": "d082afda80896fc79b5982f290621ff81cf9b12619a716abbd0e520539eaea59",
     "payload/documents/active/kgbp-32006-net-core-rmem-max-2026-12-04-168-8mb-d656496a.md": "2ccbc1d16f9ac4303387c8fe972732c9993c4af8be696cd8da7ff275103db4d8",
+    "payload/documents/active/49-42-fte-gt-trunk-2026-12-04-6f401c57.md": "51b3d38a0f6c80569dbc8f3cdc8afbabaef5bb8ffe10aa1afae0e794b6d3a485",
     "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
   }
 }
