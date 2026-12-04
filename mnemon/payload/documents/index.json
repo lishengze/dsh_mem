@@ -126,7 +126,7 @@
       ],
       "createdAt": "2026-11-04T02:23:55.552Z",
       "updatedAt": "2026-11-04T02:23:55.552Z",
-      "lastAccessedAt": "2026-11-30T22:38:43.498Z",
+      "lastAccessedAt": "2026-12-04T10:45:24.759Z",
       "revision": 1,
       "contentHash": "9657351e13f13e5fcb89daddc1607c7f05f3163070ed084f4452c9fd59e455ea",
       "sizeBytes": 7354,
@@ -523,7 +523,7 @@
       ],
       "createdAt": "2026-11-05T07:30:53.506Z",
       "updatedAt": "2026-11-05T07:30:53.506Z",
-      "lastAccessedAt": "2026-12-04T09:25:37.150Z",
+      "lastAccessedAt": "2026-12-04T10:45:24.759Z",
       "revision": 1,
       "contentHash": "8af17cb587908e4f07ed324671f2f73faa4314ce9b188cd3090992c53423012d",
       "sizeBytes": 6130,
@@ -1758,7 +1758,7 @@
       ],
       "createdAt": "2026-11-11T10:30:56.081Z",
       "updatedAt": "2026-11-11T10:30:56.081Z",
-      "lastAccessedAt": "2026-11-19T05:48:12.874Z",
+      "lastAccessedAt": "2026-12-04T10:45:24.759Z",
       "revision": 1,
       "contentHash": "94cca9eb277e5a0d048b233a7a09ecde143e07e66a02a03bf20160946fbda883",
       "sizeBytes": 5905,
@@ -2397,7 +2397,7 @@
       ],
       "createdAt": "2026-11-26T10:29:30.175Z",
       "updatedAt": "2026-11-26T10:29:30.175Z",
-      "lastAccessedAt": "2026-12-03T07:09:24.749Z",
+      "lastAccessedAt": "2026-12-04T10:45:24.759Z",
       "revision": 1,
       "contentHash": "b9147d125da942eff2d789c396e9ee2e2437a6f04730033f21d75cda71b7e692",
       "sizeBytes": 7130,
@@ -3901,6 +3901,32 @@
       "revision": 1,
       "contentHash": "bfe2f2f3ede759a8dcc9a8236d83544b29a06b1e3707f7fbd8716cdee19001c5",
       "sizeBytes": 7241,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "d656496a-d1d0-45de-a23d-7bccb9499ef1",
+      "title": "KGBP 32006 启动失败分诊表 + net.core.rmem_max 持久化（2026-12-04，168 实测 8MB 口径）",
+      "description": "KGBP 报 32006 Module [trade_access] open failed 时的根因排序与日志判据、三步取证命令，以及 rmem_max 在裸机与 Docker 容器下的持久化差异（168 实测 /etc/sysctl.conf 8MB，KB 旧记 64MB 为 docker 开发环境口径）。",
+      "status": "active",
+      "filename": "kgbp-32006-net-core-rmem-max-2026-12-04-168-8mb-d656496a.md",
+      "relativePath": "documents/active/kgbp-32006-net-core-rmem-max-2026-12-04-168-8mb-d656496a.md",
+      "sourcePaths": [
+        "study/knowledge_base_system/07_环境与排障.md",
+        "study/knowledge_base_system/16_ARM离线ODBC与全局节点部署.md",
+        "study/knowledge_base_system/06_测试.md",
+        "study/knowledge_base_system/05_部署.md",
+        "study/knowledge_base_system/MEMORY.md",
+        "study/knowledge_base_system/03_全局节点开发.md"
+      ],
+      "sessionIds": [
+        "34a72add-16bc-4c80-8df0-31ccce31c9c8"
+      ],
+      "createdAt": "2026-12-04T10:45:59.937Z",
+      "updatedAt": "2026-12-04T10:45:59.937Z",
+      "lastAccessedAt": "2026-12-04T10:45:59.937Z",
+      "revision": 1,
+      "contentHash": "18ec98f39e1ed15e305d5b6e03dec7b0cf509386f764294357072a5c52baf4f9",
+      "sizeBytes": 7158,
       "memoryBodyIds": []
     }
   ]
