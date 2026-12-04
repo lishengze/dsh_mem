@@ -126,7 +126,7 @@
       ],
       "createdAt": "2026-11-04T02:23:55.552Z",
       "updatedAt": "2026-11-04T02:23:55.552Z",
-      "lastAccessedAt": "2026-12-04T14:43:26.768Z",
+      "lastAccessedAt": "2026-12-04T15:34:35.431Z",
       "revision": 1,
       "contentHash": "9657351e13f13e5fcb89daddc1607c7f05f3163070ed084f4452c9fd59e455ea",
       "sizeBytes": 7354,
@@ -411,7 +411,7 @@
       ],
       "createdAt": "2026-11-05T00:54:42.583Z",
       "updatedAt": "2026-11-05T00:54:42.583Z",
-      "lastAccessedAt": "2026-12-01T14:31:11.850Z",
+      "lastAccessedAt": "2026-12-04T15:34:35.431Z",
       "revision": 1,
       "contentHash": "bd8d39fba52772335835cad83d0936d44202c3decc6e5dd26ee40f7bea273d22",
       "sizeBytes": 7171,
@@ -3329,7 +3329,7 @@
       ],
       "createdAt": "2026-11-04T05:37:16.027Z",
       "updatedAt": "2026-11-04T05:37:16.027Z",
-      "lastAccessedAt": "2026-12-04T03:18:54.232Z",
+      "lastAccessedAt": "2026-12-04T15:34:35.431Z",
       "revision": 1,
       "contentHash": "5a33c6554e60645be3269f95a504fc0fe57051022c8b338561dc02773ffc33cb",
       "sizeBytes": 7794,
@@ -3947,10 +3947,29 @@
       ],
       "createdAt": "2026-12-04T14:44:29.317Z",
       "updatedAt": "2026-12-04T14:44:29.317Z",
-      "lastAccessedAt": "2026-12-04T14:44:29.317Z",
+      "lastAccessedAt": "2026-12-04T15:34:35.431Z",
       "revision": 1,
       "contentHash": "1fa729a07505afd133d150e785d5cebad43c65f31fce5f79bf6052c1daba95aa",
       "sizeBytes": 6695,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "413c1469-2766-467a-990d-6fdb163c0e11",
+      "title": "gt_trunk 复测轮 2：深市功能 4/9/1 与抓包 0 匹配样本的同一根因（TGW/offerWay 未就绪，2026-12-05）",
+      "description": "gt_trunk（回退 89e6af781 产物）在 49 上的深市功能测试逐用例结果、capture 性能测试数据，以及「委托被拒 50042/28 + 入口包 10000/出口包 0」指向 FTE 网关(TGW/offerWay)配置未就绪的取证与判定。",
+      "status": "active",
+      "filename": "gt-trunk-2-4-9-1-0-tgw-offerway-2026-12-05-413c1469.md",
+      "relativePath": "documents/active/gt-trunk-2-4-9-1-0-tgw-offerway-2026-12-05-413c1469.md",
+      "sourcePaths": [],
+      "sessionIds": [
+        "65f85882-2b4b-4da2-97d9-c7dfc06f6d6f"
+      ],
+      "createdAt": "2026-12-04T15:35:46.299Z",
+      "updatedAt": "2026-12-04T15:35:46.299Z",
+      "lastAccessedAt": "2026-12-04T15:35:46.299Z",
+      "revision": 1,
+      "contentHash": "16510afc684891d10f15e47facd5aad59976f35b61e343978dc2656b33fc4ed3",
+      "sizeBytes": 5662,
       "memoryBodyIds": []
     }
   ]
