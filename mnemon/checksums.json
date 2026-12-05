@@ -1,10 +1,10 @@
 {
   "algorithm": "sha256",
   "files": {
-    "payload/runtime/memories.json": "8278a93e2727ff17540438c88f8c248db21a61aaefb71868aa9983ae43d0f1c6",
+    "payload/runtime/memories.json": "f63be8e1d4b2fe9d8cd16f956d6c05eccd280b72192d16e71975f252ae2f1144",
     "payload/runtime/USER.md": "688acfc3c6e71e7554563e47bcc621cef363d561f9c19b4d46ff4245a9e5a0ce",
-    "payload/runtime/MEMORY.md": "0ce604be30f0f97d5a687ee06c7cc125a91b2de74d6ab8a5beead56e068fbd0b",
-    "payload/documents/index.json": "a1284206911870d050572186175490a40c4de68cc727744f50a1499b12403eea",
+    "payload/runtime/MEMORY.md": "27bd61c25b0171b532e9f0f60b3d0b59b57aa7f58336c9bb5e934718146bdccd",
+    "payload/documents/index.json": "60a29300b57edac1a847032a66b325a49fc3099e7c261789c454197981c695a5",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
@@ -164,6 +164,8 @@
     "payload/documents/active/ute-sigbus-2026-12-05-ute-xml-39143-ute-core-suc-e68ddd57.md": "b42a4cb3628f2742093c459788b6a5c8421a1930c4638e711a8860be2103a143",
     "payload/documents/active/ute-fte-sigbus-expected-response-policy-id-5-9-1-8edee016.md": "fee2071085326938f9b4d274b180396014a4070a97d091728cafe5a2e0509b59",
     "payload/documents/active/etf-13-13-tps-1000-1-1-4-s-dse-stack-2026-12-05-83db5ed7.md": "69e5d628660ca61dd6925cd06fc731c797970fefa111d71fa6dbe9e36a74e4a6",
+    "payload/documents/active/shm-webui-2026-12-05-d6b90f86.md": "4f671296e6bcd1d0c78b2048420ea61a2baeddd1f48ad5475d2fd82c72e3d00a",
+    "payload/documents/active/shm-2026-12-05-analyze-perf-py-3d6f1b36.md": "cc37ba705caa3abf7bb0e4e52cbfa826afc1f5277ff8fe62637b8398981c66bd",
     "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
   }
 }

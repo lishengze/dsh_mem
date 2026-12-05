@@ -1918,7 +1918,7 @@
       ],
       "createdAt": "2026-11-12T10:24:33.708Z",
       "updatedAt": "2026-11-12T10:24:33.708Z",
-      "lastAccessedAt": "2026-11-27T10:25:19.928Z",
+      "lastAccessedAt": "2026-12-05T02:14:29.964Z",
       "revision": 1,
       "contentHash": "ca6874369ce92975b56a16b73b7c7d379a6edbbb16bdc59a3602b6941369c7c2",
       "sizeBytes": 10886,
@@ -2062,7 +2062,7 @@
       ],
       "createdAt": "2026-11-18T02:48:36.392Z",
       "updatedAt": "2026-11-18T02:48:36.392Z",
-      "lastAccessedAt": "2026-12-05T01:26:13.801Z",
+      "lastAccessedAt": "2026-12-05T02:53:38.004Z",
       "revision": 1,
       "contentHash": "e226861705d3e663bf235bb3554022e0c5d5f00b1c73afac4ac56bc8be6e2922",
       "sizeBytes": 6888,
@@ -2089,7 +2089,7 @@
       ],
       "createdAt": "2026-11-19T01:36:18.395Z",
       "updatedAt": "2026-11-19T01:36:18.395Z",
-      "lastAccessedAt": "2026-12-01T03:10:13.504Z",
+      "lastAccessedAt": "2026-12-05T02:53:38.004Z",
       "revision": 1,
       "contentHash": "b4fe541fa59e013ba5f5f64e0d9cbac189509831e74ebd6ee05c0a13d5b0136c",
       "sizeBytes": 6366,
@@ -3009,7 +3009,7 @@
       ],
       "createdAt": "2026-12-01T12:53:23.554Z",
       "updatedAt": "2026-12-01T12:53:23.554Z",
-      "lastAccessedAt": "2026-12-05T01:26:13.801Z",
+      "lastAccessedAt": "2026-12-05T02:53:38.004Z",
       "revision": 1,
       "contentHash": "4e83028224ced2aed7015962896ce1c9732e0bda896e002488d47bd86ae0c9c1",
       "sizeBytes": 7488,
@@ -4074,10 +4074,60 @@
       ],
       "createdAt": "2026-12-05T01:26:35.204Z",
       "updatedAt": "2026-12-05T01:26:35.204Z",
-      "lastAccessedAt": "2026-12-05T01:26:35.204Z",
+      "lastAccessedAt": "2026-12-05T02:14:29.964Z",
       "revision": 1,
       "contentHash": "1b324bbe2e688008f22366886f23a74eafeeba2bea641def1720c7ae15591a62",
       "sizeBytes": 9013,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "d6b90f86-ba47-4e99-b78a-9887cc77d16f",
+      "title": "共享内存（SHM）通道路径与 webui 控制台能力边界（2026-12-05 复测补充）",
+      "description": "补充 83db5ed7 之外的复测新证据：SHM 测试通道入口 run_shm_test.sh / shm_test_client / analyze_perf.py 用法与参数、SHM func 通过（rc=0）、SHM perf 未产生业务流量的判据（运行前后 DSE TimeTest 行数不变）、webui 控制台 server 形态的能力矩阵（health/state/build/deploy 可用，func/capture 被 gate 拦）。",
+      "status": "active",
+      "filename": "shm-webui-2026-12-05-d6b90f86.md",
+      "relativePath": "documents/active/shm-webui-2026-12-05-d6b90f86.md",
+      "sourcePaths": [
+        "run_trunk/run_shm_test.sh",
+        "run_trunk/shm_test_client/shm_test_client",
+        "run_trunk/shm_test_client/analyze_perf.py",
+        "run_trunk/run_test.sh",
+        "svn_work/01-环境与部署/342_交互网站复测总报告_API与SHM双通道_20261205.md"
+      ],
+      "sessionIds": [
+        "dcbeb159-fca1-4fa0-96d0-cf8acd17e34c"
+      ],
+      "createdAt": "2026-12-05T02:14:55.572Z",
+      "updatedAt": "2026-12-05T02:14:55.572Z",
+      "lastAccessedAt": "2026-12-05T02:53:38.004Z",
+      "revision": 1,
+      "contentHash": "dfa4acd88515f93c0e00b0a2213e324fabfaa1b9347b15c14f5ad6cd05438056",
+      "sizeBytes": 5419,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "3d6f1b36-1427-4059-97df-d2670920a7ec",
+      "title": "SHM 通道性能闭环（2026-12-05）：单会话限制根因与 analyze_perf.py 窗口口径修正",
+      "description": "SHM 通道性能闭环记录：ute 单会话（error_code=3）根因与重启即跑规则、analyze_perf.py 旧版缺 --from-line 导致统计窗口混入历史批次从而虚造毫秒长尾、修复后深圳 1000TPS/5000 笔的 P50/P99 基线（排队 1.18µs、出队发送 31.8µs）与「识别样本数==发送笔数」口径判据；是对 d6b90f86 未闭环项的收口。",
+      "status": "active",
+      "filename": "shm-2026-12-05-analyze-perf-py-3d6f1b36.md",
+      "relativePath": "documents/active/shm-2026-12-05-analyze-perf-py-3d6f1b36.md",
+      "sourcePaths": [
+        "run_trunk/run_shm_test.sh",
+        "run_trunk/shm_test_client/analyze_perf.py",
+        "DYS-FRAMEWORK/fte/test_all/strategy_test/analyze_perf.py",
+        "run_trunk/log_dse_sz/log_DSE_84_842_21_2026-12-05.log",
+        "svn_work/01-环境与部署/342_交互网站复测总报告_API与SHM双通道_20261205.md"
+      ],
+      "sessionIds": [
+        "53236d33-6a3a-4dd4-a64c-0c8489346e62"
+      ],
+      "createdAt": "2026-12-05T02:53:55.631Z",
+      "updatedAt": "2026-12-05T02:53:55.631Z",
+      "lastAccessedAt": "2026-12-05T02:53:55.631Z",
+      "revision": 1,
+      "contentHash": "b33ff062ae143f2a511aea7a72e7e49548d6af5b411e2c61b5ad387e06917fa9",
+      "sizeBytes": 6041,
       "memoryBodyIds": []
     }
   ]

@@ -264,6 +264,30 @@
         "label": "lsz-nuc",
         "at": "2026-12-05T01:12:56.641Z"
       }
+    },
+    {
+      "content": "GT/FTE 复测环境铁律（2026-12-05 实测，49(FTE+DSE+DS) + 42(客户端+仿真交易所)）：① **ute 必须以 lsz 用户启动**，root 启动会因 `ute_dse_producer.lock` / `UTE_84_842_21.lck` Permission denied 而 `UteMessageManager init failed` 静默退出（无日志无端口）；② **`dse_stack/start_dse_stack.sh <sz|sh>` 是市场互斥的**，启动一个市场会停掉另一市场的 dse，切市场必须整链重建、不能只重启 ute；③ **端口在听 ≠ 服务可用**（ute 33002 持续 LISTEN 但日志出现 `IO service thread has been stoped` 后不再处理请求，需靠日志尾部判定）；④ **`run_test.sh` 失败时保留旧报告**，判读前必须 `rm -f` 旧报告并核 mtime（两次运行各用例耗时完全一致即为读到旧报告的破绽）；⑤ 案例补字段（如 `policy_id`）**只能加在 `request`，绝不能加到 `expected_response`**，否则全部误报\"字段未在回报中找到\"；⑥ `run_shm_test.sh --market sh|sz --mode func|perf|all [--tps N]` 是 SHM 通道入口；**一个 ute 只接受一个登录会话**——API 通道（mock_client）跑完后直接跑 SHM 会 `error_code=3` 登录失败，必须**重启 ute 后立刻跑 SHM**（SHM 排队延时实测 P50 1.45µs/P99 1.9µs；出队到发送 P50 29.6µs 但均值 570µs 长尾严重，疑 TimeTest 同步写日志自耗）；⑦ webui 控制台在 server 形态下只驱动 FTE 节点，`func`/`capture` 会被 gate 拦（需在客户端节点 42 执行），`build`/`deploy` 可用。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-05T02:13:29.834Z",
+      "updated_at": "2026-12-05T02:31:33.184Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-05T02:31:33.184Z"
+      }
+    },
+    {
+      "content": "SHM 性能分析口径铁律（2026-12-05 实测）：`analyze_perf.py` 必须带 `--from-line <本次运行起始行>`，否则会把当天历史批次的样本一并统计，「批次之间的空闲时间」被算进延迟、凭空造出毫秒级长尾（实测误判：场景②均值 570~910µs/P90 0.8~4.4ms；加窗口后 P50 31.8µs、均值 32µs、P99 37µs、Max 83µs，无长尾）。**判据：报告\"识别样本数\"必须等于本次发送笔数**（如 5000 对 5000），否则窗口错。另：49 上部署的 analyze_perf.py 旧版不支持 `--from-line`，需从仓库 `DYS-FRAMEWORK/fte/test_all/strategy_test/analyze_perf.py` 同步。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-05T02:52:41.641Z",
+      "updated_at": "2026-12-05T02:52:41.641Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-05T02:52:41.641Z"
+      }
     }
   ]
 }
