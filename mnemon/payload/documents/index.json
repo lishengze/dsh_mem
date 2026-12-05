@@ -1571,7 +1571,7 @@
       ],
       "createdAt": "2026-11-10T11:25:59.436Z",
       "updatedAt": "2026-11-10T11:25:59.436Z",
-      "lastAccessedAt": "2026-12-04T23:02:16.202Z",
+      "lastAccessedAt": "2026-12-05T01:26:13.801Z",
       "revision": 1,
       "contentHash": "ee62b6ea56475d26df5531bbeff2fbedcd56a5d207f123f20ec0aee22e54fb49",
       "sizeBytes": 6727,
@@ -2062,7 +2062,7 @@
       ],
       "createdAt": "2026-11-18T02:48:36.392Z",
       "updatedAt": "2026-11-18T02:48:36.392Z",
-      "lastAccessedAt": "2026-12-05T00:16:14.615Z",
+      "lastAccessedAt": "2026-12-05T01:26:13.801Z",
       "revision": 1,
       "contentHash": "e226861705d3e663bf235bb3554022e0c5d5f00b1c73afac4ac56bc8be6e2922",
       "sizeBytes": 6888,
@@ -3009,7 +3009,7 @@
       ],
       "createdAt": "2026-12-01T12:53:23.554Z",
       "updatedAt": "2026-12-01T12:53:23.554Z",
-      "lastAccessedAt": "2026-12-05T00:49:54.434Z",
+      "lastAccessedAt": "2026-12-05T01:26:13.801Z",
       "revision": 1,
       "contentHash": "4e83028224ced2aed7015962896ce1c9732e0bda896e002488d47bd86ae0c9c1",
       "sizeBytes": 7488,
@@ -3993,7 +3993,7 @@
       ],
       "createdAt": "2026-12-04T23:02:38.475Z",
       "updatedAt": "2026-12-04T23:02:38.475Z",
-      "lastAccessedAt": "2026-12-05T00:49:54.434Z",
+      "lastAccessedAt": "2026-12-05T01:26:13.801Z",
       "revision": 1,
       "contentHash": "e11921072de986a9567d27b6e184f45f9be34e9d3d285810003aea6b4de903b2",
       "sizeBytes": 5637,
@@ -4049,6 +4049,35 @@
       "revision": 1,
       "contentHash": "8e5ec0ef324716ffc0db6f6937b59c326f1d5a369bdfc7b220132b7c3d50278c",
       "sizeBytes": 8546,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "83db5ed7-5c21-4741-82a3-20f22eda819d",
+      "title": "深圳 ETF 功能 13/13 全通过的期望值语义对齐、性能基线（TPS 1000.1 / 框架 1.4µs）与 dse_stack 市场互斥（2026-12-05）",
+      "description": "深圳 FTE 交互网站复测收尾：从 4/13 到 13/13 的四步修正（ute.xml 指向 42、request 子树补 policy_id、本地为源双端同步、expected/*.json 按现网语义对齐 order_status 10→0 / exec_type '1'→'0' / 撤单 setup side 1→2）、撤单 order_qty=2e8 疑似哨兵值未填的取证线索、性能基线（1000.1 TPS，框架 1.4µs、::send() 15.9µs 占 92%）与抓包配对模型不匹配、start_dse_stack.sh 市场互斥导致必须整链重建、上海 UTE_61_611_11 启动即退的阻塞现状、本地 vs 49 内容零差异的核对方法。",
+      "status": "active",
+      "filename": "etf-13-13-tps-1000-1-1-4-s-dse-stack-2026-12-05-83db5ed7.md",
+      "relativePath": "documents/active/etf-13-13-tps-1000-1-1-4-s-dse-stack-2026-12-05-83db5ed7.md",
+      "sourcePaths": [
+        "run_trunk/ute_mock_client/config/expected/sz/order_rtn_buy.json",
+        "run_trunk/ute_mock_client/config/expected/sz/order_rtn_sell.json",
+        "run_trunk/ute_mock_client/config/expected/sz/cancel_rsp_buy_setup.json",
+        "run_trunk/ute_mock_client/config/test_cases/sz/cases/FTE_深圳撤单测试.json",
+        "run_trunk/recover_sz.sh",
+        "run_trunk/etf_test_sh/cfg/ute.xml",
+        "DYS-FRAMEWORK/fte/test_all/dse_stack/start_dse_stack.sh",
+        "svn_work/01-环境与部署/341_交互网站复测_深圳13例全通过_20261205.md",
+        "work_log/20261205.md"
+      ],
+      "sessionIds": [
+        "6efe24b3-7b3b-4157-8e48-c2f916e8b1c7"
+      ],
+      "createdAt": "2026-12-05T01:26:35.204Z",
+      "updatedAt": "2026-12-05T01:26:35.204Z",
+      "lastAccessedAt": "2026-12-05T01:26:35.204Z",
+      "revision": 1,
+      "contentHash": "1b324bbe2e688008f22366886f23a74eafeeba2bea641def1720c7ae15591a62",
+      "sizeBytes": 9013,
       "memoryBodyIds": []
     }
   ]
