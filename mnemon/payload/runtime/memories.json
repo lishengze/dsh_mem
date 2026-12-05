@@ -50,6 +50,54 @@
       }
     },
     {
+      "content": "做长链路的迭代任务时，希望助手一路做到完成、少做阶段性确认（明确说过“不用一直问我”）；关键节点用自查结论汇报即可。",
+      "target": "user",
+      "importance": "normal",
+      "created_at": "2026-12-03T15:23:50.930Z",
+      "updated_at": "2026-12-03T15:23:50.930Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-03T15:23:50.930Z"
+      }
+    },
+    {
+      "content": "图表/流程图配色偏好：不要高饱和、刺眼的亮色，一律用柔和暖色（低饱和米黄/浅褐系）；图表库默认主题也要显式覆盖为暖色。",
+      "target": "user",
+      "importance": "normal",
+      "created_at": "2026-12-04T08:00:13.116Z",
+      "updated_at": "2026-12-04T08:00:13.116Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-04T08:00:13.116Z"
+      }
+    },
+    {
+      "content": "偏好自主推进：明确说了「继续按规划工作、不要问是否需要下一步」。除非同一问题尝试十次以上仍无解且确实无其他可做的工作，否则不要中途征求确认。",
+      "target": "user",
+      "importance": "critical",
+      "created_at": "2026-12-04T15:35:56.749Z",
+      "updated_at": "2026-12-04T15:35:56.749Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-04T15:35:56.749Z"
+      }
+    },
+    {
+      "content": "自主推进铁律（2026-12-05 用户明确要求，长期遵守）：**除\"必须客户做选择\"或\"各种方法尝试超过 5 次仍无解\"两种情况外，一律不得中断任务去问客户是否继续**；始终按总体规划与要求持续推进直至完成，不要在阶段末停下来征求确认。",
+      "target": "user",
+      "importance": "critical",
+      "created_at": "2026-12-05T01:12:56.641Z",
+      "updated_at": "2026-12-05T01:12:56.641Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-05T01:12:56.641Z"
+      }
+    },
+    {
       "content": "环境铁律：dse、domain_server 等所有组件的编译、部署、运行、测试一律在 docker 容器（otc）内进行；domain_server 是 AMI 预编译二进制，不需要编译。",
       "target": "memory",
       "importance": "critical",
@@ -182,111 +230,27 @@
       }
     },
     {
-      "content": "工作规范（2026-11-17 用户明确要求，跨会话长期遵守）：每次任务完成都必须写工作日志（追加到 work_log/YYYYMMDD.md，只追加不覆盖，日期以系统 date 为准）；若本次总结了经验教训类内容，必须融合进对应知识库（otc_src 走 study/knowledge_base_system/ + study/knowledge_base/ + memory/*.md + Prompt.md；gt_trunk 走 study/knowledge_base_system/ + svn_work/ + Prompt.md + MEMORY.md 索引），不能只写在对话或临时文档里。",
+      "content": "磁盘清理规则（2026-11-10 定，2026-12-05 三轮实操后更新）：可清理项＝「编译中间产物（.o/.make/.gch/.pch/.ipch）」「过期测试日志」「缓存（pip/npm/pnpm/vscode-cpptools/回收站）」「陈旧构建树（如 gt_trunk/build/build_cmake|build_ninja，gitignore 内、git 未跟踪）」。**redolog 例外（2026-12-05 用户授权可删）**：`memory_database/data/*redolog*.log` 原定\"严禁删\"，用户已授权清理；删除前必须三查（`fuser` 无占用、无内存库进程、`git ls-files` 未跟踪），且删前确认配置里有 `<redolog size=... number=.../>`（`conf/kgbp.xml` 为 256M×3）——该环由配置在启动时自动重建；`.jdb` 库数据文件**仍严禁删**。硬禁区不变：`.svn-base`/`.pack`、`online_data/`、`test/data`、`.jdb`、`gt_test` 上场资产。**踩坑**：按 mtime 批量删 .log 误删 21 个 git 跟踪日志（otc_src 15/grc_trunk 5/gt_svn 1），用 `git ls-files -d -z | xargs -0 git checkout --` 恢复；删前必须预览 `git ls-files -d`。参考量级：/home 238G，三轮共回收 66G（226G→160G）。",
       "target": "memory",
       "importance": "critical",
-      "created_at": "2026-11-17T08:47:30.889Z",
-      "updated_at": "2026-11-17T08:47:30.889Z",
+      "created_at": "2026-12-05T03:43:24.286Z",
+      "updated_at": "2026-12-05T03:50:18.611Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-11-17T08:47:30.889Z"
+        "at": "2026-12-05T03:50:18.611Z"
       }
     },
     {
-      "content": "otc_src 推送口径：本地 master 的 upstream 是 origin/dev（branch.master.merge=refs/heads/dev），origin/master 是一条无共同祖先的废弃线（停在 S:2026_5_3）。向主线提交必须用 `git push origin HEAD:dev`，直接 `git push`/推 master 会被 non-fast-forward 拒绝或推错目标；禁止 force。推完核 `git rev-list --left-right --count HEAD...origin/dev` = 0 0。",
-      "target": "memory",
-      "importance": "normal",
-      "created_at": "2026-12-03T07:09:44.640Z",
-      "updated_at": "2026-12-03T07:09:44.640Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-03T07:09:44.640Z"
-      }
-    },
-    {
-      "content": "做长链路的迭代任务时，希望助手一路做到完成、少做阶段性确认（明确说过“不用一直问我”）；关键节点用自查结论汇报即可。",
-      "target": "user",
-      "importance": "normal",
-      "created_at": "2026-12-03T15:23:50.930Z",
-      "updated_at": "2026-12-03T15:23:50.930Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-03T15:23:50.930Z"
-      }
-    },
-    {
-      "content": "task_svn.txt 写法（用户 2026-12-04 明确要求，长期遵守）：task_svn.txt **只放待执行的 SVN 提交命令**；新的提交命令一律**追加到文件末尾**，不要整篇重写、也不要混入说明性文字。每次提交的背景/方案/改动点/验证证据/边界/遗留等**详细说明另写独立文档**，不得塞进 task_svn.txt。当前落点：otc_src/task/svn_conflict/task_svn.txt（SVN 客户端在 docker 容器 otc 内，容器路径 /mnt/work/otc_src）。",
+      "content": "工具教训（2026-12-05 实测两次踩坑）：`pkill -f <pattern>` **会匹配当前命令行自身**——若同一条命令里出现目标字面串（哪怕只是后面要 `rm -rf` 的路径），pkill 会把执行它的 shell 一起杀掉（表现为工具返回 `[killed by signal: SIGTERM/SIGKILL]`）。正确做法：① 模式用字符类规避自身匹配，如 `pkill -f 'marsc[o]de'`；② **同一条命令里不得出现目标的字面路径**，杀进程与删目录必须分成两条命令执行。另：删除 VS Code 扩展的数据目录前，须先用 `code --uninstall-extension <id>` 正规卸载，否则运行中的扩展会把目录重建。",
       "target": "memory",
       "importance": "critical",
-      "created_at": "2026-12-04T07:23:32.695Z",
-      "updated_at": "2026-12-04T07:23:32.695Z",
+      "created_at": "2026-12-05T04:04:51.206Z",
+      "updated_at": "2026-12-05T04:04:51.206Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-04T07:23:32.695Z"
-      }
-    },
-    {
-      "content": "图表/流程图配色偏好：不要高饱和、刺眼的亮色，一律用柔和暖色（低饱和米黄/浅褐系）；图表库默认主题也要显式覆盖为暖色。",
-      "target": "user",
-      "importance": "normal",
-      "created_at": "2026-12-04T08:00:13.116Z",
-      "updated_at": "2026-12-04T08:00:13.116Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-04T08:00:13.116Z"
-      }
-    },
-    {
-      "content": "偏好自主推进：明确说了「继续按规划工作、不要问是否需要下一步」。除非同一问题尝试十次以上仍无解且确实无其他可做的工作，否则不要中途征求确认。",
-      "target": "user",
-      "importance": "critical",
-      "created_at": "2026-12-04T15:35:56.749Z",
-      "updated_at": "2026-12-04T15:35:56.749Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-04T15:35:56.749Z"
-      }
-    },
-    {
-      "content": "自主推进铁律（2026-12-05 用户明确要求，长期遵守）：**除\"必须客户做选择\"或\"各种方法尝试超过 5 次仍无解\"两种情况外，一律不得中断任务去问客户是否继续**；始终按总体规划与要求持续推进直至完成，不要在阶段末停下来征求确认。",
-      "target": "user",
-      "importance": "critical",
-      "created_at": "2026-12-05T01:12:56.641Z",
-      "updated_at": "2026-12-05T01:12:56.641Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-05T01:12:56.641Z"
-      }
-    },
-    {
-      "content": "GT/FTE 复测环境铁律（2026-12-05 实测，49(FTE+DSE+DS) + 42(客户端+仿真交易所)）：① **ute 必须以 lsz 用户启动**，root 启动会因 `ute_dse_producer.lock` / `UTE_84_842_21.lck` Permission denied 而 `UteMessageManager init failed` 静默退出（无日志无端口）；② **`dse_stack/start_dse_stack.sh <sz|sh>` 是市场互斥的**，启动一个市场会停掉另一市场的 dse，切市场必须整链重建、不能只重启 ute；③ **端口在听 ≠ 服务可用**（ute 33002 持续 LISTEN 但日志出现 `IO service thread has been stoped` 后不再处理请求，需靠日志尾部判定）；④ **`run_test.sh` 失败时保留旧报告**，判读前必须 `rm -f` 旧报告并核 mtime（两次运行各用例耗时完全一致即为读到旧报告的破绽）；⑤ 案例补字段（如 `policy_id`）**只能加在 `request`，绝不能加到 `expected_response`**，否则全部误报\"字段未在回报中找到\"；⑥ `run_shm_test.sh --market sh|sz --mode func|perf|all [--tps N]` 是 SHM 通道入口；**一个 ute 只接受一个登录会话**——API 通道（mock_client）跑完后直接跑 SHM 会 `error_code=3` 登录失败，必须**重启 ute 后立刻跑 SHM**（SHM 排队延时实测 P50 1.45µs/P99 1.9µs；出队到发送 P50 29.6µs 但均值 570µs 长尾严重，疑 TimeTest 同步写日志自耗）；⑦ webui 控制台在 server 形态下只驱动 FTE 节点，`func`/`capture` 会被 gate 拦（需在客户端节点 42 执行），`build`/`deploy` 可用。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-05T02:13:29.834Z",
-      "updated_at": "2026-12-05T02:31:33.184Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-05T02:31:33.184Z"
-      }
-    },
-    {
-      "content": "SHM 性能分析口径铁律（2026-12-05 实测）：`analyze_perf.py` 必须带 `--from-line <本次运行起始行>`，否则会把当天历史批次的样本一并统计，「批次之间的空闲时间」被算进延迟、凭空造出毫秒级长尾（实测误判：场景②均值 570~910µs/P90 0.8~4.4ms；加窗口后 P50 31.8µs、均值 32µs、P99 37µs、Max 83µs，无长尾）。**判据：报告\"识别样本数\"必须等于本次发送笔数**（如 5000 对 5000），否则窗口错。另：49 上部署的 analyze_perf.py 旧版不支持 `--from-line`，需从仓库 `DYS-FRAMEWORK/fte/test_all/strategy_test/analyze_perf.py` 同步。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-05T02:52:41.641Z",
-      "updated_at": "2026-12-05T02:52:41.641Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-05T02:52:41.641Z"
+        "at": "2026-12-05T04:04:51.206Z"
       }
     }
   ]
