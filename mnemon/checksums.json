@@ -4,7 +4,7 @@
     "payload/runtime/memories.json": "41ddd711f755ca2baa74ff8504bb9d4b725bddd5ee644cc979d4836123fc132f",
     "payload/runtime/USER.md": "688acfc3c6e71e7554563e47bcc621cef363d561f9c19b4d46ff4245a9e5a0ce",
     "payload/runtime/MEMORY.md": "9f29b6d226b114154fb32d392459177079fb04d57ced86769c0bf542aa26697e",
-    "payload/documents/index.json": "ddf259621a72accce21a2f638341d49a6a31c8c1d73e45555c6bb32229fd9ccf",
+    "payload/documents/index.json": "18c2bd03d648a726202d3db55c95de880bb91d29a2e687b893670171f76025f0",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
@@ -170,6 +170,8 @@
     "payload/documents/active/home-2026-12-05-66g-d862fd8c.md": "4768e7764a7762c6dd847bb6b8eea7b995bb1dfa8eb34fd9e4086134e1119f7d",
     "payload/documents/active/fte-2026-12-05-32b5a877.md": "43005b83d8dec6f23ace52bafb988c89f72ac369d1f49461f0dc91749a309f17",
     "payload/documents/active/kgbp-xml-password-sm4-libkgbp-encrypt-so-2026-12-999dbf0d.md": "f78ef4c08a9df1c8aa9b6522633d685c46400d615965b12152b0b39b6ae084ff",
+    "payload/documents/active/ub-ub-18-submodule-2026-12-05-c48dee2e.md": "7b32bba74a1b1f2676fb2468e3b957ad23e124b78365a4c97cfedeaaf9b8863a",
+    "payload/documents/active/2026-12-05-dys-dys-framework-18e84e7e.md": "4908c4dae4a9d66ea1c718f315031cd9151aefbf16942280ab507be63e4adaea",
     "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
   }
 }
