@@ -98,6 +98,18 @@
       }
     },
     {
+      "content": "自主推进铁律（2026-12-06 用户明确要求）：除「同一问题尝试≥5次仍无解」「必须用户做业务/合规抉择」「确实没有任何可推进的下一步」三种情况外，一律不要停下来询问是否继续；按规划连续做到完成，中间结论用自查汇报呈现。权威条款在 task/task_rule.md 第16章。",
+      "target": "user",
+      "importance": "critical",
+      "created_at": "2026-12-06T00:11:58.802Z",
+      "updated_at": "2026-12-06T00:11:58.802Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-06T00:11:58.802Z"
+      }
+    },
+    {
       "content": "环境铁律：dse、domain_server 等所有组件的编译、部署、运行、测试一律在 docker 容器（otc）内进行；domain_server 是 AMI 预编译二进制，不需要编译。",
       "target": "memory",
       "importance": "critical",
@@ -230,30 +242,6 @@
       }
     },
     {
-      "content": "磁盘清理规则（2026-11-10 定，2026-12-05 三轮实操后更新）：可清理项＝「编译中间产物（.o/.make/.gch/.pch/.ipch）」「过期测试日志」「缓存（pip/npm/pnpm/vscode-cpptools/回收站）」「陈旧构建树（如 gt_trunk/build/build_cmake|build_ninja，gitignore 内、git 未跟踪）」。**redolog 例外（2026-12-05 用户授权可删）**：`memory_database/data/*redolog*.log` 原定\"严禁删\"，用户已授权清理；删除前必须三查（`fuser` 无占用、无内存库进程、`git ls-files` 未跟踪），且删前确认配置里有 `<redolog size=... number=.../>`（`conf/kgbp.xml` 为 256M×3）——该环由配置在启动时自动重建；`.jdb` 库数据文件**仍严禁删**。硬禁区不变：`.svn-base`/`.pack`、`online_data/`、`test/data`、`.jdb`、`gt_test` 上场资产。**踩坑**：按 mtime 批量删 .log 误删 21 个 git 跟踪日志（otc_src 15/grc_trunk 5/gt_svn 1），用 `git ls-files -d -z | xargs -0 git checkout --` 恢复；删前必须预览 `git ls-files -d`。参考量级：/home 238G，三轮共回收 66G（226G→160G）。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-05T03:43:24.286Z",
-      "updated_at": "2026-12-05T03:50:18.611Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-05T03:50:18.611Z"
-      }
-    },
-    {
-      "content": "工具教训（2026-12-05 实测两次踩坑）：`pkill -f <pattern>` **会匹配当前命令行自身**——若同一条命令里出现目标字面串（哪怕只是后面要 `rm -rf` 的路径），pkill 会把执行它的 shell 一起杀掉（表现为工具返回 `[killed by signal: SIGTERM/SIGKILL]`）。正确做法：① 模式用字符类规避自身匹配，如 `pkill -f 'marsc[o]de'`；② **同一条命令里不得出现目标的字面路径**，杀进程与删目录必须分成两条命令执行。另：删除 VS Code 扩展的数据目录前，须先用 `code --uninstall-extension <id>` 正规卸载，否则运行中的扩展会把目录重建。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-05T04:04:51.206Z",
-      "updated_at": "2026-12-05T04:04:51.206Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-05T04:04:51.206Z"
-      }
-    },
-    {
       "content": "清理禁区补充（用户 2026-12-05 明确）：`~/.config/Code`（VS Code 配置/扩展数据，约 2.4G）与 `~/.chat`（约 4.9G）**必须保留，不得清理**——即使磁盘紧张也不动这两项。已确认二者完好未被删除。",
       "target": "memory",
       "importance": "critical",
@@ -266,51 +254,27 @@
       }
     },
     {
-      "content": "自主推进铁律（2026-12-06 用户明确要求）：除「同一问题尝试≥5次仍无解」「必须用户做业务/合规抉择」「确实没有任何可推进的下一步」三种情况外，一律不要停下来询问是否继续；按规划连续做到完成，中间结论用自查汇报呈现。权威条款在 task/task_rule.md 第16章。",
-      "target": "user",
+      "content": "42 服务器（x86 Intel Xeon Gold 6242R，80 核）API 压测完整隔核配方（出自 svn_work/02-API侧性能优化/142，2026-12-06 实测复核）：① `systemctl stop irqbalance`（它会静默覆盖 IRQ 亲和）；② SFC 中断合并必须**拆开**设 `ethtool -C ens41f1np1 adaptive-rx off` + `rx-usecs 0` + `tx-usecs 0`（带 adaptive-tx 因 sfc 不支持会**整条命令失败且不报错**）；③ 环形缓冲 `ethtool -G ens41f1np1 rx 2048 tx 2048`；④ ens41f1np1 的 32 个 IRQ 全部绑 cpu4；⑤ 客户端 `taskset -c 4-7`（NUMA0，网卡 numa_node=0，绑 node1 会 +1.67 µs）；⑥ mock 交易所不能与客户端抢核（原在 10/13/16/18，应挪到 40-47 并分散）；⑦ `tcp_low_latency=1` + `qdisc pfifo_fast`（fq_codel 有排队延迟）。另：42 网卡是 Solarflare sfc，Onload 已装但**对 API SendMessage 无收益**（142：3613 vs 3688；本轮：5700 vs 7938），因 49 侧已开 instanta 旁路，两端加速栈不兼容。",
+      "target": "memory",
       "importance": "critical",
-      "created_at": "2026-12-06T00:11:58.802Z",
-      "updated_at": "2026-12-06T00:11:58.802Z",
+      "created_at": "2026-12-06T09:42:40.056Z",
+      "updated_at": "2026-12-06T09:42:40.056Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-06T00:11:58.802Z"
+        "at": "2026-12-06T09:42:40.056Z"
       }
     },
     {
-      "content": "部署铁律（2026-12-06 49 实测教训）：主程序与 dlopen 插件 .so 必须同版本部署——部署的 run_trunk/libutedatainit.so 是 11-20 旧版（sizeof(FTE_ETFParamsInfo)=488），主程序 12-06 新版（512），导致访问新增成员越界、多线程 SIGSEGV(si_addr=0x1011)。判据用 readelf --debug-dump=info 比对 DW_AT_byte_size，不能只看文件时间；日志停在 16KB 整数倍且末行截断=异常退出丢尾部缓冲。",
+      "content": "42 服务器 API 压测（2026-12-06 实测，代价 2 µs 的坑）：**`taskset -c 4-7` 会被配置文件里的 `cpu_id` 覆盖**。`perf_1000tps_fte_config.json` 带 `cpu_id:31`，而 42 的 NUMA 布局是 node0=0-19,40-59（网卡 ens41f1np1 numa=0）、**node1=20-39,60-79**，CPU31 在 node1 ⇒ 工作线程被拉去跨 NUMA，P50 从 3.85 µs 劣化到 5.7 µs（+1.9）。**历史基准（123/142/202）用的都是 `test_config_sz_capture.json`，其 `cpu_id=-1`（不绑），必须用这个配置**。判据：若 SampleMessage 呈 1.7µs/5.7µs 双峰，先查配置 `cpu_id` 落在哪个 NUMA node，不要怀疑内核网络栈。",
       "target": "memory",
       "importance": "critical",
-      "created_at": "2026-12-06T00:12:12.659Z",
-      "updated_at": "2026-12-06T00:12:12.659Z",
+      "created_at": "2026-12-06T10:01:22.246Z",
+      "updated_at": "2026-12-06T10:01:22.246Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-06T00:12:12.659Z"
-      }
-    },
-    {
-      "content": "上场数据填充陷阱（2026-12-06 49 实测）：account_share_ute_<分区>.bin 末行被追加工具用 NUL 填充（正常行是空格填充），而 LoadFundInfo 走 CopyToArray 空格补齐、LoadAccountShare 裸赋值，导致 account_share_manager 报 Cannot find key in share_map。定位法：按 BinHeader(53B)+context_row_bytes 解析 .bin，比对两侧前 26 字节 key 集合差集；修复：备份后仅把字符字段区(偏移0..72)的 0x00 归一为空格，数值字段不动，同源副本全部要改。详见 KB16 案例二。",
-      "target": "memory",
-      "importance": "normal",
-      "created_at": "2026-12-06T00:12:29.502Z",
-      "updated_at": "2026-12-06T00:12:29.502Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-06T00:12:29.502Z"
-      }
-    },
-    {
-      "content": "性能测试方法论（2026-12-06 FTE 实测教训）：**内置探针口径（如 FTE_LATENCY 构建的 T0~T10 / ER_PROBE）的改善百分比，不能外推为 wire 时延改善**。实例：把 OrderManager 的 std::map 换 unordered_map 后，探针 encchk 从 1.19→0.55 µs（−54%），但抓包口径 ER 段只从 1.18→1.04 µs（−12%），下行 4.04→3.92~4.01。原因：探针构建（-DFTE_LATENCY）改变代码布局、内联决策与缓存行为。正确做法：探针只用于**看相对构成**，最终必须用最终口径（instanta_tcpdump 硬件时间戳抓包）复核。另：探针开关是 `FTE_LATENCY`（sample_timepoints.h 外层 #ifdef），不是 `FTE_NETCARD_TEST`；thread_local 探针会跨单复用，需按合理性阈值过滤。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-06T07:26:59.570Z",
-      "updated_at": "2026-12-06T07:26:59.570Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-06T07:26:59.570Z"
+        "at": "2026-12-06T10:01:22.246Z"
       }
     }
   ]

@@ -334,7 +334,7 @@
       ],
       "createdAt": "2026-11-04T15:21:34.671Z",
       "updatedAt": "2026-11-04T15:21:34.671Z",
-      "lastAccessedAt": "2026-11-11T05:06:06.008Z",
+      "lastAccessedAt": "2026-12-06T09:43:41.698Z",
       "revision": 1,
       "contentHash": "74d3498f9fb8d04db29eaf5779230b377466d835cf2b19a8ee8e314dd6a300c6",
       "sizeBytes": 7588,
@@ -4201,7 +4201,7 @@
       ],
       "createdAt": "2026-12-05T05:27:24.520Z",
       "updatedAt": "2026-12-05T05:27:24.520Z",
-      "lastAccessedAt": "2026-12-06T08:54:19.004Z",
+      "lastAccessedAt": "2026-12-06T09:43:41.698Z",
       "revision": 1,
       "contentHash": "54dcb34abb088eaefc41057ae5b19f4445353faa63a9cf93619ef287fd6928f3",
       "sizeBytes": 8737,
@@ -4362,7 +4362,7 @@
       ],
       "createdAt": "2026-12-06T04:12:41.006Z",
       "updatedAt": "2026-12-06T04:12:41.006Z",
-      "lastAccessedAt": "2026-12-06T08:54:19.004Z",
+      "lastAccessedAt": "2026-12-06T09:43:41.698Z",
       "revision": 1,
       "contentHash": "6fe5ce67f8a3de5d203b6b07025f466ea9342411db82e2ec5c123ee52489cf65",
       "sizeBytes": 7596,
@@ -4439,10 +4439,35 @@
       ],
       "createdAt": "2026-12-06T08:54:41.996Z",
       "updatedAt": "2026-12-06T08:54:41.996Z",
-      "lastAccessedAt": "2026-12-06T08:54:41.996Z",
+      "lastAccessedAt": "2026-12-06T09:43:41.698Z",
       "revision": 1,
       "contentHash": "979ab668b4115afd5c0c6f298b7e06396d359b2d1cbbc2c511d5bc823337b6cd",
       "sizeBytes": 6739,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "00dbb247-4c5d-430d-a5f0-f5108bedd158",
+      "title": "42 API SendMessage 5.7 µs 未复现 3.71 µs：库重建/系统调用/Onload/142 配方全排除与双峰分布结论（2026-12-06 续）",
+      "description": "42 客户端 API SendMessage 时延 5.7 µs 未复现历史 3.71 µs 的续轮排查：库重建 A/B 排除、strace 系统调用计数验证定时器优化生效、sendmsg 单次耗时对比、142 隔核配方逐项无效、Onload 实测无收益、Min=1725ns 双峰分布结论与剩余排查方向。",
+      "status": "active",
+      "filename": "42-api-sendmessage-5-7-s-3-71-s-onload-142-2026--00dbb247.md",
+      "relativePath": "documents/active/42-api-sendmessage-5-7-s-3-71-s-onload-142-2026--00dbb247.md",
+      "sourcePaths": [
+        "svn_work/03-柜台时延与优化/363_FTE柜台性能测试最终报告_完整流程_20261206.md",
+        "svn_work/02-API侧性能优化/142_42_API性能测试_Onload加速对比_20261117.md",
+        "work_log/20261206.md",
+        "api/gw_api_boost/ute_mock_client/src/perf_runner.cpp",
+        "api/gw_api_boost/ute_mock_client/include/perf_runner.h"
+      ],
+      "sessionIds": [
+        "abcf88e6-cafb-4c6a-8bcc-7d76b00ae655"
+      ],
+      "createdAt": "2026-12-06T09:44:06.092Z",
+      "updatedAt": "2026-12-06T09:44:06.092Z",
+      "lastAccessedAt": "2026-12-06T09:44:06.092Z",
+      "revision": 1,
+      "contentHash": "3dac13eaeffaa183807bf8430cd284a7a54299ccd2c1dec6a659394113675f65",
+      "sizeBytes": 8271,
       "memoryBodyIds": []
     }
   ]
