@@ -2659,7 +2659,7 @@
       ],
       "createdAt": "2026-11-30T22:39:15.852Z",
       "updatedAt": "2026-11-30T22:39:15.852Z",
-      "lastAccessedAt": "2026-12-06T03:54:10.239Z",
+      "lastAccessedAt": "2026-12-06T04:12:16.318Z",
       "revision": 1,
       "contentHash": "a3b8917dc6f8956ddc8ff245ebab965d23b1c4eebee8e2fc439dbf10b3f57c5e",
       "sizeBytes": 7076,
@@ -2828,7 +2828,7 @@
       ],
       "createdAt": "2026-12-01T05:55:51.525Z",
       "updatedAt": "2026-12-01T05:55:51.525Z",
-      "lastAccessedAt": "2026-12-01T05:58:53.340Z",
+      "lastAccessedAt": "2026-12-06T04:12:16.318Z",
       "revision": 1,
       "contentHash": "291b8fb7825df8d1e12b711fd0e9cc282fd4df4037f4c5a9d219b7b5cadd236d",
       "sizeBytes": 5101,
@@ -4201,7 +4201,7 @@
       ],
       "createdAt": "2026-12-05T05:27:24.520Z",
       "updatedAt": "2026-12-05T05:27:24.520Z",
-      "lastAccessedAt": "2026-12-06T03:54:10.239Z",
+      "lastAccessedAt": "2026-12-06T04:12:16.318Z",
       "revision": 1,
       "contentHash": "54dcb34abb088eaefc41057ae5b19f4445353faa63a9cf93619ef287fd6928f3",
       "sizeBytes": 8737,
@@ -4340,10 +4340,32 @@
       ],
       "createdAt": "2026-12-06T03:54:30.255Z",
       "updatedAt": "2026-12-06T03:54:30.255Z",
-      "lastAccessedAt": "2026-12-06T03:54:30.255Z",
+      "lastAccessedAt": "2026-12-06T04:12:16.318Z",
       "revision": 1,
       "contentHash": "23514ae254533a26e5cbb9e3d9566f297dc4ec674606e9bb8f81d23c035d8f79",
       "sizeBytes": 7086,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "89068b4a-a1ec-4f35-a360-0804d5e90cd2",
+      "title": "FTE 柜台时延达标 2.86 µs：DPU 旁路生效条件与完整绑核方案（2026-12-06 补测）",
+      "description": "把 FTE 上行时延从 20.17 µs 打回 2.85 µs 基线的可复用结论：instanta 旁路只对 ute 生效且改 start_dse_stack.sh、DSE 与旁路并不冲突（作废旧结论）、198 §3.2 完整绑核表（io 66/kinstanta 76/77/DSE 96-127）、旁路后报文长度变化、两轮复现数据与 DPU 场景不可套用内核栈绑核的负面结论。",
+      "status": "active",
+      "filename": "fte-2-86-s-dpu-2026-12-06-89068b4a.md",
+      "relativePath": "documents/active/fte-2-86-s-dpu-2026-12-06-89068b4a.md",
+      "sourcePaths": [
+        "svn_work/03-柜台时延与优化/361_API与FTE性能测试完整配方与差距分析_20261206.md",
+        "work_log/20261206.md"
+      ],
+      "sessionIds": [
+        "cb6fccae-8d75-4eba-9cb6-e3d58e933dd0"
+      ],
+      "createdAt": "2026-12-06T04:12:41.006Z",
+      "updatedAt": "2026-12-06T04:12:41.006Z",
+      "lastAccessedAt": "2026-12-06T04:12:41.006Z",
+      "revision": 1,
+      "contentHash": "6fe5ce67f8a3de5d203b6b07025f466ea9342411db82e2ec5c123ee52489cf65",
+      "sizeBytes": 7596,
       "memoryBodyIds": []
     }
   ]
