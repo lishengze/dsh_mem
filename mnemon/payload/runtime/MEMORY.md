@@ -29,3 +29,5 @@ GT 压测数据可信度判据：回报数/委托数 恰为 1.0 = 全部被拒�
 部署铁律（2026-12-06 49 实测教训）：主程序与 dlopen 插件 .so 必须同版本部署——部署的 run_trunk/libutedatainit.so 是 11-20 旧版（sizeof(FTE_ETFParamsInfo)=488），主程序 12-06 新版（512），导致访问新增成员越界、多线程 SIGSEGV(si_addr=0x1011)。判据用 readelf --debug-dump=info 比对 DW_AT_byte_size，不能只看文件时间；日志停在 16KB 整数倍且末行截断=异常退出丢尾部缓冲。
 §
 上场数据填充陷阱（2026-12-06 49 实测）：account_share_ute_<分区>.bin 末行被追加工具用 NUL 填充（正常行是空格填充），而 LoadFundInfo 走 CopyToArray 空格补齐、LoadAccountShare 裸赋值，导致 account_share_manager 报 Cannot find key in share_map。定位法：按 BinHeader(53B)+context_row_bytes 解析 .bin，比对两侧前 26 字节 key 集合差集；修复：备份后仅把字符字段区(偏移0..72)的 0x00 归一为空格，数值字段不动，同源副本全部要改。详见 KB16 案例二。
+§
+性能测试方法论（2026-12-06 FTE 实测教训）：**内置探针口径（如 FTE_LATENCY 构建的 T0~T10 / ER_PROBE）的改善百分比，不能外推为 wire 时延改善**。实例：把 OrderManager 的 std::map 换 unordered_map 后，探针 encchk 从 1.19→0.55 µs（−54%），但抓包口径 ER 段只从 1.18→1.04 µs（−12%），下行 4.04→3.92~4.01。原因：探针构建（-DFTE_LATENCY）改变代码布局、内联决策与缓存行为。正确做法：探针只用于**看相对构成**，最终必须用最终口径（instanta_tcpdump 硬件时间戳抓包）复核。另：探针开关是 `FTE_LATENCY`（sample_timepoints.h 外层 #ifdef），不是 `FTE_NETCARD_TEST`；thread_local 探针会跨单复用，需按合理性阈值过滤。
