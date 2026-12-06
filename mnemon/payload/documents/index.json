@@ -2659,7 +2659,7 @@
       ],
       "createdAt": "2026-11-30T22:39:15.852Z",
       "updatedAt": "2026-11-30T22:39:15.852Z",
-      "lastAccessedAt": "2026-12-06T05:54:28.541Z",
+      "lastAccessedAt": "2026-12-06T11:02:36.506Z",
       "revision": 1,
       "contentHash": "a3b8917dc6f8956ddc8ff245ebab965d23b1c4eebee8e2fc439dbf10b3f57c5e",
       "sizeBytes": 7076,
@@ -3329,7 +3329,7 @@
       ],
       "createdAt": "2026-11-04T05:37:16.027Z",
       "updatedAt": "2026-11-04T05:37:16.027Z",
-      "lastAccessedAt": "2026-12-05T14:14:28.978Z",
+      "lastAccessedAt": "2026-12-06T11:02:36.506Z",
       "revision": 1,
       "contentHash": "5a33c6554e60645be3269f95a504fc0fe57051022c8b338561dc02773ffc33cb",
       "sizeBytes": 7794,
@@ -4340,7 +4340,7 @@
       ],
       "createdAt": "2026-12-06T03:54:30.255Z",
       "updatedAt": "2026-12-06T03:54:30.255Z",
-      "lastAccessedAt": "2026-12-06T08:54:19.004Z",
+      "lastAccessedAt": "2026-12-06T11:02:36.506Z",
       "revision": 1,
       "contentHash": "23514ae254533a26e5cbb9e3d9566f297dc4ec674606e9bb8f81d23c035d8f79",
       "sizeBytes": 7086,
@@ -4362,7 +4362,7 @@
       ],
       "createdAt": "2026-12-06T04:12:41.006Z",
       "updatedAt": "2026-12-06T04:12:41.006Z",
-      "lastAccessedAt": "2026-12-06T09:43:41.698Z",
+      "lastAccessedAt": "2026-12-06T11:02:36.506Z",
       "revision": 1,
       "contentHash": "6fe5ce67f8a3de5d203b6b07025f466ea9342411db82e2ec5c123ee52489cf65",
       "sizeBytes": 7596,
@@ -4468,6 +4468,31 @@
       "revision": 1,
       "contentHash": "3dac13eaeffaa183807bf8430cd284a7a54299ccd2c1dec6a659394113675f65",
       "sizeBytes": 8271,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "5c6220cd-a140-485f-b387-9bf50be3dea3",
+      "title": "gt_svn 分支合并收尾：头文件/源文件签名不一致的编译根因、环境对齐与性能复测（2026-12-06）",
+      "description": "gt_svn 分支（svn_remote，线上 r87083 快照）收尾：内容冲突其实已解决、真正失败是 uplink_biz_processor.h 声明被改成 3 参数而 .cpp 仍 2 参数（合并不完整）的编译根因与以线上为准的修法；svn=488/trunk=512 ABI 分支差异；测试数据 63→43 行对齐与 A6111 批量账户识别；svn 启动脚本缺 LD_PRELOAD 的 DPU 旁路补齐；复测上行 2.82~2.86 µs 与 trunk 同档。",
+      "status": "active",
+      "filename": "gt-svn-2026-12-06-5c6220cd.md",
+      "relativePath": "documents/active/gt-svn-2026-12-06-5c6220cd.md",
+      "sourcePaths": [
+        "svn_work/03-柜台时延与优化/364_gt_svn分支冲突解决与环境对齐及性能复测_20261206.md",
+        "work_log/20261206.md",
+        "DYS-FRAMEWORK/fte/src/business/uplink_biz_processor.cpp",
+        "DYS-FRAMEWORK/fte/include/business/uplink_biz_processor.h",
+        "run_svn/dse_stack/start_dse_stack.sh"
+      ],
+      "sessionIds": [
+        "4070c370-6c42-4756-85fc-c1174a643ca2"
+      ],
+      "createdAt": "2026-12-06T11:02:59.912Z",
+      "updatedAt": "2026-12-06T11:02:59.912Z",
+      "lastAccessedAt": "2026-12-06T11:02:59.912Z",
+      "revision": 1,
+      "contentHash": "911a5956942b770a7b3df9ef5e43288ed604bb7c0169a6d2a31fa1250c5bbb00",
+      "sizeBytes": 7172,
       "memoryBodyIds": []
     }
   ]

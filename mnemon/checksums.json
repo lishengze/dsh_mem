@@ -4,7 +4,7 @@
     "payload/runtime/memories.json": "3a67666b8d0816904608a8ec4332daebcc2bd8b888c335a644c8759266504162",
     "payload/runtime/USER.md": "c1f24478a6fc705df5d3dd69752034797356890c58815a6d65cd14ff3d58a504",
     "payload/runtime/MEMORY.md": "d2a73a555f70dd395fd25335cbd3b77e214c230bfbe01adcf6fd9ee837021684",
-    "payload/documents/index.json": "7bda08b29f2e655a2bd43f44beb64e546e7e9ac9bef53520a289cf247c06f51f",
+    "payload/documents/index.json": "1c241676acfffc8aaeceb6702f5e1748faf03400e67b99844b995255c765bf45",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
@@ -179,6 +179,7 @@
     "payload/documents/active/fte-er-unordered-map-swar-2026-12-06-7373f943.md": "c532c37cb4b6345db7ae971f75abbeb97e19d98b7e9d48dee096764eb619e05f",
     "payload/documents/active/api-sendmessage-5-69-s-a-b-2026-12-06-fe76439b.md": "758ac8f7907d36bf999e87c2a40c9a0c1093196211bec5a763ce597e6577586f",
     "payload/documents/active/42-api-sendmessage-5-7-s-3-71-s-onload-142-2026--00dbb247.md": "2febe599a16b79d16c23633c9de22df11d1b4c74ee25e68dd0eec1271ff789b6",
+    "payload/documents/active/gt-svn-2026-12-06-5c6220cd.md": "15005c145458d0db690973a578009951574d61f40a49ff2ec851e2ffd1997b48",
     "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
   }
 }
