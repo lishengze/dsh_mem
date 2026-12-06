@@ -25,3 +25,7 @@ GT 压测数据可信度判据：回报数/委托数 恰为 1.0 = 全部被拒�
 工具教训（2026-12-05 实测两次踩坑）：`pkill -f <pattern>` **会匹配当前命令行自身**——若同一条命令里出现目标字面串（哪怕只是后面要 `rm -rf` 的路径），pkill 会把执行它的 shell 一起杀掉（表现为工具返回 `[killed by signal: SIGTERM/SIGKILL]`）。正确做法：① 模式用字符类规避自身匹配，如 `pkill -f 'marsc[o]de'`；② **同一条命令里不得出现目标的字面路径**，杀进程与删目录必须分成两条命令执行。另：删除 VS Code 扩展的数据目录前，须先用 `code --uninstall-extension <id>` 正规卸载，否则运行中的扩展会把目录重建。
 §
 清理禁区补充（用户 2026-12-05 明确）：`~/.config/Code`（VS Code 配置/扩展数据，约 2.4G）与 `~/.chat`（约 4.9G）**必须保留，不得清理**——即使磁盘紧张也不动这两项。已确认二者完好未被删除。
+§
+部署铁律（2026-12-06 49 实测教训）：主程序与 dlopen 插件 .so 必须同版本部署——部署的 run_trunk/libutedatainit.so 是 11-20 旧版（sizeof(FTE_ETFParamsInfo)=488），主程序 12-06 新版（512），导致访问新增成员越界、多线程 SIGSEGV(si_addr=0x1011)。判据用 readelf --debug-dump=info 比对 DW_AT_byte_size，不能只看文件时间；日志停在 16KB 整数倍且末行截断=异常退出丢尾部缓冲。
+§
+上场数据填充陷阱（2026-12-06 49 实测）：account_share_ute_<分区>.bin 末行被追加工具用 NUL 填充（正常行是空格填充），而 LoadFundInfo 走 CopyToArray 空格补齐、LoadAccountShare 裸赋值，导致 account_share_manager 报 Cannot find key in share_map。定位法：按 BinHeader(53B)+context_row_bytes 解析 .bin，比对两侧前 26 字节 key 集合差集；修复：备份后仅把字符字段区(偏移0..72)的 0x00 归一为空格，数值字段不动，同源副本全部要改。详见 KB16 案例二。

@@ -1071,7 +1071,7 @@
       ],
       "createdAt": "2026-11-08T16:05:48.818Z",
       "updatedAt": "2026-11-08T16:05:48.818Z",
-      "lastAccessedAt": "2026-11-20T04:26:14.783Z",
+      "lastAccessedAt": "2026-12-06T00:13:45.979Z",
       "revision": 1,
       "contentHash": "0304b9f88d9252b335fa3b6d50145e92d856435934c3c684996759682f1a8ac2",
       "sizeBytes": 7196,
@@ -3503,7 +3503,7 @@
       ],
       "createdAt": "2026-12-03T06:45:53.021Z",
       "updatedAt": "2026-12-03T06:45:53.021Z",
-      "lastAccessedAt": "2026-12-03T06:45:53.021Z",
+      "lastAccessedAt": "2026-12-06T00:13:45.979Z",
       "revision": 1,
       "contentHash": "9205971dd0646d854caba04231727d6197454f2ff4c0eac2f25d9db9d42c5629",
       "sizeBytes": 10368,
@@ -4045,7 +4045,7 @@
       ],
       "createdAt": "2026-12-05T00:50:32.304Z",
       "updatedAt": "2026-12-05T00:50:32.304Z",
-      "lastAccessedAt": "2026-12-05T03:39:09.028Z",
+      "lastAccessedAt": "2026-12-06T00:13:45.979Z",
       "revision": 1,
       "contentHash": "8e5ec0ef324716ffc0db6f6937b59c326f1d5a369bdfc7b220132b7c3d50278c",
       "sizeBytes": 8546,
@@ -4290,10 +4290,38 @@
       ],
       "createdAt": "2026-12-05T14:23:00.476Z",
       "updatedAt": "2026-12-05T14:23:00.476Z",
-      "lastAccessedAt": "2026-12-05T14:23:00.476Z",
+      "lastAccessedAt": "2026-12-06T00:13:45.979Z",
       "revision": 1,
       "contentHash": "297c6729a7676993a69bab97a542a20668d932913cc07fecc7052b506e934584",
       "sizeBytes": 7037,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "51f9c0d4-af43-4b2d-b318-737c1efcb7dc",
+      "title": "UTE 启动失败双因定因：上场数据末行 NUL 填充 + 部署插件 .so 旧版 ABI（488 vs 512 越界崩溃）",
+      "description": "2026-12-06 在 49 上用完整证据链定位 UTE 启动即退出：数据侧 .bin 末行 NUL 填充导致 share key 查不到，部署侧 dlopen 插件 .so 按旧布局 new(488) 而主程序按 512 访问引发多线程 SIGSEGV；含 DW_AT_byte_size 比对、16KB 日志截断判据与验证三层。",
+      "status": "active",
+      "filename": "ute-nul-so-abi-488-vs-512-51f9c0d4.md",
+      "relativePath": "documents/active/ute-nul-so-abi-488-vs-512-51f9c0d4.md",
+      "sourcePaths": [
+        "svn_work/04-功能与业务缺陷/01-缺陷排查/350_UTE启动失败两因_数据NUL填充与插件库旧版本_20261206.md",
+        "study/knowledge_base_system/40_部署产物版本一致性_插件so与主程序ABI.md",
+        "study/knowledge_base_system/16_定长字段与协议填充陷阱.md",
+        "DYS-FRAMEWORK/fte/fte/include/data_manager/etf_params_manager.h",
+        "DYS-FRAMEWORK/fte/fte/src/data_manager/etf_params_manager.cpp",
+        "DYS-FRAMEWORK/fte/ftedatainit/src/ftedata_init.cpp",
+        "run_trunk/libutedatainit.so",
+        "work_log/20261206.md"
+      ],
+      "sessionIds": [
+        "28442a32-18e3-48d4-8709-67ae6653e350"
+      ],
+      "createdAt": "2026-12-06T00:14:11.434Z",
+      "updatedAt": "2026-12-06T00:14:11.434Z",
+      "lastAccessedAt": "2026-12-06T00:14:11.434Z",
+      "revision": 1,
+      "contentHash": "3b5b933915ec2dfe6388aef5d08b2818cece9b5a1c0cd3cae7458b5ef1958b85",
+      "sizeBytes": 6837,
       "memoryBodyIds": []
     }
   ]

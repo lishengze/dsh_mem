@@ -264,6 +264,42 @@
         "label": "lsz-nuc",
         "at": "2026-12-05T04:06:41.362Z"
       }
+    },
+    {
+      "content": "自主推进铁律（2026-12-06 用户明确要求）：除「同一问题尝试≥5次仍无解」「必须用户做业务/合规抉择」「确实没有任何可推进的下一步」三种情况外，一律不要停下来询问是否继续；按规划连续做到完成，中间结论用自查汇报呈现。权威条款在 task/task_rule.md 第16章。",
+      "target": "user",
+      "importance": "critical",
+      "created_at": "2026-12-06T00:11:58.802Z",
+      "updated_at": "2026-12-06T00:11:58.802Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-06T00:11:58.802Z"
+      }
+    },
+    {
+      "content": "部署铁律（2026-12-06 49 实测教训）：主程序与 dlopen 插件 .so 必须同版本部署——部署的 run_trunk/libutedatainit.so 是 11-20 旧版（sizeof(FTE_ETFParamsInfo)=488），主程序 12-06 新版（512），导致访问新增成员越界、多线程 SIGSEGV(si_addr=0x1011)。判据用 readelf --debug-dump=info 比对 DW_AT_byte_size，不能只看文件时间；日志停在 16KB 整数倍且末行截断=异常退出丢尾部缓冲。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-06T00:12:12.659Z",
+      "updated_at": "2026-12-06T00:12:12.659Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-06T00:12:12.659Z"
+      }
+    },
+    {
+      "content": "上场数据填充陷阱（2026-12-06 49 实测）：account_share_ute_<分区>.bin 末行被追加工具用 NUL 填充（正常行是空格填充），而 LoadFundInfo 走 CopyToArray 空格补齐、LoadAccountShare 裸赋值，导致 account_share_manager 报 Cannot find key in share_map。定位法：按 BinHeader(53B)+context_row_bytes 解析 .bin，比对两侧前 26 字节 key 集合差集；修复：备份后仅把字符字段区(偏移0..72)的 0x00 归一为空格，数值字段不动，同源副本全部要改。详见 KB16 案例二。",
+      "target": "memory",
+      "importance": "normal",
+      "created_at": "2026-12-06T00:12:29.502Z",
+      "updated_at": "2026-12-06T00:12:29.502Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-06T00:12:29.502Z"
+      }
     }
   ]
 }
