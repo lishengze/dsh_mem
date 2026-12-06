@@ -1571,7 +1571,7 @@
       ],
       "createdAt": "2026-11-10T11:25:59.436Z",
       "updatedAt": "2026-11-10T11:25:59.436Z",
-      "lastAccessedAt": "2026-12-05T01:26:13.801Z",
+      "lastAccessedAt": "2026-12-06T06:49:08.816Z",
       "revision": 1,
       "contentHash": "ee62b6ea56475d26df5531bbeff2fbedcd56a5d207f123f20ec0aee22e54fb49",
       "sizeBytes": 6727,
@@ -2448,7 +2448,7 @@
       ],
       "createdAt": "2026-11-27T06:32:45.414Z",
       "updatedAt": "2026-11-27T06:32:45.414Z",
-      "lastAccessedAt": "2026-12-04T07:31:28.061Z",
+      "lastAccessedAt": "2026-12-06T06:49:08.816Z",
       "revision": 1,
       "contentHash": "715d4e4413aad15a039daac863209e357da73c8f9280d7b87355ff8c3241c634",
       "sizeBytes": 6680,
@@ -2704,7 +2704,7 @@
       ],
       "createdAt": "2026-12-01T02:12:24.971Z",
       "updatedAt": "2026-12-01T02:12:24.971Z",
-      "lastAccessedAt": "2026-12-03T06:45:29.707Z",
+      "lastAccessedAt": "2026-12-06T06:49:08.816Z",
       "revision": 1,
       "contentHash": "d0f52f8715ff6f02bf85e5e6284941bcfe084353980c8ea6159760d8adc89e9c",
       "sizeBytes": 7132,
@@ -4340,7 +4340,7 @@
       ],
       "createdAt": "2026-12-06T03:54:30.255Z",
       "updatedAt": "2026-12-06T03:54:30.255Z",
-      "lastAccessedAt": "2026-12-06T05:54:28.541Z",
+      "lastAccessedAt": "2026-12-06T06:49:08.816Z",
       "revision": 1,
       "contentHash": "23514ae254533a26e5cbb9e3d9566f297dc4ec674606e9bb8f81d23c035d8f79",
       "sizeBytes": 7086,
@@ -4366,6 +4366,33 @@
       "revision": 1,
       "contentHash": "6fe5ce67f8a3de5d203b6b07025f466ea9342411db82e2ec5c123ee52489cf65",
       "sizeBytes": 7596,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "4a2727d5-5dc2-499e-951c-9ccb3e22d97a",
+      "title": "FTE 上行/下行时延口径与 ER 段三段探针：T 点语义、探针三条坑与 encchk 根因（2026-12-06）",
+      "description": "FTE 柜台 uplink_biz_processor 的 T0/T2/T3/T4/T10 打点位置与上/下行口径映射、ER 段三段探针（exch/encchk/write）实测分位、thread_local 探针复用的三条统计坑，以及 encchk 1.19µs 追到 std::map 插入（encode 小端为空操作）的根因与 B 方案落点。",
+      "status": "active",
+      "filename": "fte-er-t-encchk-2026-12-06-4a2727d5.md",
+      "relativePath": "documents/active/fte-er-t-encchk-2026-12-06-4a2727d5.md",
+      "sourcePaths": [
+        "svn_work/03-柜台时延与优化/361_API与FTE性能测试完整配方与差距分析_20261206.md",
+        "src/business/uplink_biz_processor.cpp",
+        "include/business/order_manager.h",
+        "src/message/gw_external_message.cpp",
+        "include/message/endian_util.h",
+        "src/tech/util.cpp",
+        "work_log/20261206.md"
+      ],
+      "sessionIds": [
+        "78e7bc45-a5d7-4564-942e-5d3245586ea1"
+      ],
+      "createdAt": "2026-12-06T06:49:37.902Z",
+      "updatedAt": "2026-12-06T06:49:37.902Z",
+      "lastAccessedAt": "2026-12-06T06:49:37.902Z",
+      "revision": 1,
+      "contentHash": "9281dacaa91251447686fda39c769ffceab2ee98fbdba72e026825d6206e8cad",
+      "sizeBytes": 7824,
       "memoryBodyIds": []
     }
   ]
