@@ -4,7 +4,7 @@
     "payload/runtime/memories.json": "41c8d7416e6b470d30b4b3cda6849bd2c4fde43aeb199328e29757eeff9e4d04",
     "payload/runtime/USER.md": "c1f24478a6fc705df5d3dd69752034797356890c58815a6d65cd14ff3d58a504",
     "payload/runtime/MEMORY.md": "0f4634e57c8792533512c6c40f558b79046b744be1a6d45802c63e2d4aa7e25c",
-    "payload/documents/index.json": "d5ba2be032ed94a63b66e7172fbce4745e9d389eb83408f526bb126eda4d2241",
+    "payload/documents/index.json": "5f618393af2d597780578abf81c3340049ca261e1252660e5527eacbce1883eb",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
@@ -173,6 +173,7 @@
     "payload/documents/active/ub-ub-18-submodule-2026-12-05-c48dee2e.md": "7b32bba74a1b1f2676fb2468e3b957ad23e124b78365a4c97cfedeaaf9b8863a",
     "payload/documents/active/2026-12-05-dys-dys-framework-18e84e7e.md": "4908c4dae4a9d66ea1c718f315031cd9151aefbf16942280ab507be63e4adaea",
     "payload/documents/active/ute-nul-so-abi-488-vs-512-51f9c0d4.md": "db60dbf5d8027c728802fbb00421d806ce0150f46cbcce8bd31cc9480d1ea096",
+    "payload/documents/active/fte-instanta-tcpdump-dpu-2026-12-06-67c2c4a7.md": "ed3aaa064d12ba4935b32fae43e9f01e352718cf2e294037d2c272ba7b6cc94c",
     "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
   }
 }

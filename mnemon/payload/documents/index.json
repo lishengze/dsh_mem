@@ -2659,7 +2659,7 @@
       ],
       "createdAt": "2026-11-30T22:39:15.852Z",
       "updatedAt": "2026-11-30T22:39:15.852Z",
-      "lastAccessedAt": "2026-12-05T04:28:52.297Z",
+      "lastAccessedAt": "2026-12-06T03:54:10.239Z",
       "revision": 1,
       "contentHash": "a3b8917dc6f8956ddc8ff245ebab965d23b1c4eebee8e2fc439dbf10b3f57c5e",
       "sizeBytes": 7076,
@@ -2931,7 +2931,7 @@
       ],
       "createdAt": "2026-12-01T08:37:41.566Z",
       "updatedAt": "2026-12-01T08:37:41.566Z",
-      "lastAccessedAt": "2026-12-01T08:37:41.566Z",
+      "lastAccessedAt": "2026-12-06T03:54:10.239Z",
       "revision": 1,
       "contentHash": "1c086899676e865c9d88799f7bd22fb11acb58a4e8c2e924935eb9c9a21cb260",
       "sizeBytes": 9254,
@@ -3283,7 +3283,7 @@
       ],
       "createdAt": "2026-11-04T02:51:09.573Z",
       "updatedAt": "2026-11-04T02:51:09.573Z",
-      "lastAccessedAt": "2026-11-09T06:56:55.802Z",
+      "lastAccessedAt": "2026-12-06T03:54:10.239Z",
       "revision": 1,
       "contentHash": "f772c0f1ff4808325346dcb820685e5adfbcfc0c6069e01c9ecd1564da0a9d23",
       "sizeBytes": 7282,
@@ -4201,7 +4201,7 @@
       ],
       "createdAt": "2026-12-05T05:27:24.520Z",
       "updatedAt": "2026-12-05T05:27:24.520Z",
-      "lastAccessedAt": "2026-12-05T05:27:24.520Z",
+      "lastAccessedAt": "2026-12-06T03:54:10.239Z",
       "revision": 1,
       "contentHash": "54dcb34abb088eaefc41057ae5b19f4445353faa63a9cf93619ef287fd6928f3",
       "sizeBytes": 8737,
@@ -4322,6 +4322,28 @@
       "revision": 1,
       "contentHash": "3b5b933915ec2dfe6388aef5d08b2818cece9b5a1c0cd3cae7458b5ef1958b85",
       "sizeBytes": 6837,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "67c2c4a7-d51e-407a-89c6-c26625623201",
+      "title": "FTE 柜台时延测真值：instanta_tcpdump 抓包口径、报文长度现状与 DPU 旁路/共享内存冲突（2026-12-06）",
+      "description": "FTE 柜台时延测量口径：instanta_tcpdump 完整参数与禁用项、当前报文长度（180/173B，52B ACK 须排除）、AF_PACKET 与硬件时间戳交叉验证得 20 µs 真值、已排除的绑核假设、libinstanta 与 ute_dse 共享内存冲突的三次实验结论、42 客户端 glibc 约束。",
+      "status": "active",
+      "filename": "fte-instanta-tcpdump-dpu-2026-12-06-67c2c4a7.md",
+      "relativePath": "documents/active/fte-instanta-tcpdump-dpu-2026-12-06-67c2c4a7.md",
+      "sourcePaths": [
+        "svn_work/03-柜台时延与优化/361_API与FTE性能测试完整配方与差距分析_20261206.md",
+        "work_log/20261206.md"
+      ],
+      "sessionIds": [
+        "c356dab1-09f1-47d4-95ea-0bcebad04961"
+      ],
+      "createdAt": "2026-12-06T03:54:30.255Z",
+      "updatedAt": "2026-12-06T03:54:30.255Z",
+      "lastAccessedAt": "2026-12-06T03:54:30.255Z",
+      "revision": 1,
+      "contentHash": "23514ae254533a26e5cbb9e3d9566f297dc4ec674606e9bb8f81d23c035d8f79",
+      "sizeBytes": 7086,
       "memoryBodyIds": []
     }
   ]
