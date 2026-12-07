@@ -254,39 +254,15 @@
       }
     },
     {
-      "content": "C/C++ 编译报\"成员不存在\"但头文件里明明有的**第一排查点：编译器用的是哪份头文件**（2026-12-07 在 gt_sit 实测）：`api/gw_api_boost/CMakeLists.txt` 的 include 分支写反了——Linux 走 `$ATP_RES_ROOT/gw_framework/gw_fw/include/gw/external/codec`（**2025-06-20 的预装旧副本**，`AgwMsgCustLoginReq` 无 `mac`/`ip`），Windows 才用源码树；而源文件用**裸文件名** `#include \"messages_agw_external.h\"`，按 `-I` 顺序取到了旧副本 ⇒ 报 \"has no member named mac/ip\"。**确诊法**：`grep -oE \"\\-I[^ ]+\" <target>/CMakeFiles/*.dir/flags.make` 逐个 `[ -f \"$dir/x.h\" ]` 验证。**修法**：`include_directories(BEFORE ${CMAKE_CURRENT_SOURCE_DIR}/../../gw_external_msg/V2/external/include/gw/external/codec)`。注意路径层级：CMAKE_CURRENT_SOURCE_DIR 是 `DYS-FRAMEWORK/api/gw_api_boost`，`../../` 才到 `DYS-FRAMEWORK`。修复后该文件错误 18→7，剩余全是 `boost::chrono` vs `std::chrono` 的 `expires_from_now` 类型不匹配。经验：**预装目录（work_atp/cmake/...）的头文件可能是旧版本，构建应以源码树为准**。",
+      "content": "低时延排查铁律（2026-12-08 GT 柜台 FTE 实证）：**CPU 热点采样看不出时延差距时，要查\"临界路径上的系统调用/原子操作\"**。案例：gt_svn/gt_sit 的 FTE 上行比 gt_trunk 慢 300~800 ns，perf 采样两边几乎一致（`external_data_sync` 33.3% vs 33.3%、`fifo::pop` 19.8% vs 20.1%），真正的根因在 `fte/include/tech/network/tcp_endpoint.h` 的收包热路径——旧实现每收一包都调 `register_detect_timer()`（`timerfd_settime` + `epoll_ctl` **2 次系统调用** + `std::function` 构造析构），trunk 已改为 `mark_recv()` 只存一个 `last_recv_ns_`（relaxed 原子）+ 自续期检查定时器（到期比较 idle 再续期，超时语义不变）。移植后 svn 3060→2932、sit 3220→2796（下楼 4416→3728），三分支齐平。**判据**：文件行数/定时器相关行数是快速信号（trunk 1132 行/53 处 vs svn 1013/39 vs sit 812/30）。另注意：时延测量必须 ≥5 轮取中位（trunk 自身单轮波动达 400 ns），且 `instanta_tcpdump` 需 `timeout` 包裹否则脚本永久挂起。",
       "target": "memory",
       "importance": "critical",
-      "created_at": "2026-12-07T03:39:33.240Z",
-      "updated_at": "2026-12-07T03:39:33.240Z",
+      "created_at": "2026-12-07T16:00:16.961Z",
+      "updated_at": "2026-12-07T16:00:16.961Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-07T03:39:33.240Z"
-      }
-    },
-    {
-      "content": "本机 GNOME 46.2 X11 桌面壁纸变黑（2026-12-07 排查）根因链：mutter 未持有 `_NET_WM_CM_S0` 选择 → GDK `screen.is_composited()`=false → DING(Desktop Icons NG) 放弃 ARGB 视觉、建 depth-24 不透明桌面窗 → 壁纸被黑窗盖住。诊断三招：`xwininfo -id <Desktop Icons 窗口>` 看 Depth（24=坏、32=好）、ctypes 调 `XGetSelectionOwner(_NET_WM_CM_S0)`（0=无人接管）、`journalctl --user -b | grep \"Unable to set Transparency\"`。临时修法：ctypes 脚本 `XSetSelectionOwner` 抢占 `_NET_WM_CM_S<n>` 并常驻，再 `gnome-extensions disable/enable ding@rastersoft.com`，窗口变 depth 32、壁纸恢复（脚本在 ~/.local/bin/dsh-claim-cm-selection.py，不持久）。彻底修法：注销/重新登录让 mutter 重新注册合成管理器。附带发现：`~/.config/monitors.xml` 有 22 组历史布局、含已断开的显示器，导致 X 虚屏 8528x5760、显示器被排在 y=2880、HDMI-1-0 幽灵输出；且 mutter 开着实验特性 `x11-randr-fractional-scaling`。",
-      "target": "memory",
-      "importance": "normal",
-      "created_at": "2026-12-07T04:17:39.790Z",
-      "updated_at": "2026-12-07T04:17:39.790Z",
-      "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
-        "at": "2026-12-07T04:17:39.790Z"
-      }
-    },
-    {
-      "content": "C++ 静态初始化顺序（SIOF）导致 boost 断言（2026-12-08 在 gt_sit/gt_svn 的 dse 实测定案）：现象是程序启动即崩，报 `boost/unordered/detail/table.hpp:254 ... Assertion 'mlf_ >= minimum_max_load_factor' failed`，类型形如 `boost::unordered_map<mp::Visitor*, mp::CallableInfo>`。根因不是头文件版本（实测源码树与预装 msg_proto 头 52 文件 0 差异），而是**类静态 map 被另一编译单元的全局对象在静态初始化阶段访问**——此时该 map 尚未构造，BSS 全零 ⇒ mlf_=0。**确诊**：gdb 看栈，出现 `__static_initialization_and_destruction_0` / `_GLOBAL__sub_I_xxx.cpp` 即坐实。**修法**：把类静态成员改成函数内静态（首次使用时构造），并删除 .cpp 里的类外定义：`static T& GetRegistry(){ static T reg; return reg; }`。附带事实：厂商 AMI `libabf_*`（8 个）与 ADK `libadk.so` 全部只有 cxx11(ABI=1) 符号、旧 ABI 符号数为 0，所以构建端若设 `_GLIBCXX_USE_CXX11_ABI=0` 会导致 dse 链接缺 `[abi:cxx11]` 符号；成套迁移必须全树统一 ABI=1（含 msg_proto/agwapi/ute/dse）。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-07T09:06:08.051Z",
-      "updated_at": "2026-12-07T09:06:08.051Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-07T09:06:08.051Z"
+        "at": "2026-12-07T16:00:16.961Z"
       }
     }
   ]
