@@ -2,14 +2,122 @@
   "version": 1,
   "entries": [
     {
+      "content": "李晟泽，35 岁，C++ 系统开发工程师：2022.09 起在国泰海通证券做后台核心系统与低延迟/超极速量化柜台，此前万向区块链（数字货币量化交易）、东吴金科（股票策略系统）、上期技术；硕士东南大学计算机应用技术、本科南京工业大学信息与计算科学；求职意向开发工程师/架构师，2026-12 正在准备券商数量模型与衍生品定价岗面试。",
+      "target": "user",
+      "importance": "normal",
+      "created_at": "2026-12-01T11:53:46.065Z",
+      "updated_at": "2026-12-01T11:53:46.065Z",
+      "origin": {
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
+        "label": "lsz-utu",
+        "at": "2026-12-01T11:53:46.065Z"
+      }
+    },
+    {
+      "content": "绘图偏好：mermaid/流程图节点填充色要用低饱和、柔和的暖色调，避免高对比刺眼的亮色；可按语义保留多组颜色区分，用描边而非浓底色表达差异。",
+      "target": "user",
+      "importance": "normal",
+      "created_at": "2026-12-03T01:20:46.052Z",
+      "updated_at": "2026-12-03T01:20:46.052Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-03T01:20:46.052Z"
+      }
+    },
+    {
+      "content": "工作规范（2026-11-17 用户明确要求）：每次任务完成后必须记录对应的工作日志（work_log/<日期>.md）；若任务中总结出经验教训类内容，必须融合进对应的知识库（MEMORY.md / 项目知识文档），不要只写在临时回复里。",
+      "target": "user",
+      "importance": "critical",
+      "created_at": "2026-11-17T08:45:34.227Z",
+      "updated_at": "2026-11-17T08:45:34.227Z",
+      "origin": {
+        "machine": "ba6cbb35-83cb-43ff-8342-3df6b993791f",
+        "label": "DESKTOP-K13DRCB",
+        "at": "2026-11-17T08:45:34.227Z"
+      }
+    },
+    {
+      "content": "文档隐私规范（2026-11-30 用户明确要求，长期遵守）：所有产出文档（svn_work / study / work_log / task）**禁止写入 git 元信息**——远程仓库地址（`git@host:owner/repo.git`、`https://host/owner/repo`）、托管平台账号/组织名、分支名（dev/trunk/master/svn_remote 及 origin/xxx）、提交信息（commit hash 7~40 位十六进制、提交标题、提交人）。替代写法：「上游代码」/「上游人工优化提交」、「主分支」/「测试分支」、「某次提交」。理由：这些属个人/组织身份信息，文档可能对外交付或公开归档。规范已写入 task/task_rule.md「文档隐私规范」节。",
+      "target": "user",
+      "importance": "critical",
+      "created_at": "2026-11-30T06:10:57.561Z",
+      "updated_at": "2026-11-30T06:10:57.561Z",
+      "origin": {
+        "machine": "ba6cbb35-83cb-43ff-8342-3df6b993791f",
+        "label": "DESKTOP-K13DRCB",
+        "at": "2026-11-30T06:10:57.561Z"
+      }
+    },
+    {
+      "content": "做长链路的迭代任务时，希望助手一路做到完成、少做阶段性确认（明确说过“不用一直问我”）；关键节点用自查结论汇报即可。",
+      "target": "user",
+      "importance": "normal",
+      "created_at": "2026-12-03T15:23:50.930Z",
+      "updated_at": "2026-12-03T15:23:50.930Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-03T15:23:50.930Z"
+      }
+    },
+    {
+      "content": "图表/流程图配色偏好：不要高饱和、刺眼的亮色，一律用柔和暖色（低饱和米黄/浅褐系）；图表库默认主题也要显式覆盖为暖色。",
+      "target": "user",
+      "importance": "normal",
+      "created_at": "2026-12-04T08:00:13.116Z",
+      "updated_at": "2026-12-04T08:00:13.116Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-04T08:00:13.116Z"
+      }
+    },
+    {
+      "content": "偏好自主推进：明确说了「继续按规划工作、不要问是否需要下一步」。除非同一问题尝试十次以上仍无解且确实无其他可做的工作，否则不要中途征求确认。",
+      "target": "user",
+      "importance": "critical",
+      "created_at": "2026-12-04T15:35:56.749Z",
+      "updated_at": "2026-12-04T15:35:56.749Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-04T15:35:56.749Z"
+      }
+    },
+    {
+      "content": "自主推进铁律（2026-12-05 用户明确要求，长期遵守）：**除\"必须客户做选择\"或\"各种方法尝试超过 5 次仍无解\"两种情况外，一律不得中断任务去问客户是否继续**；始终按总体规划与要求持续推进直至完成，不要在阶段末停下来征求确认。",
+      "target": "user",
+      "importance": "critical",
+      "created_at": "2026-12-05T01:12:56.641Z",
+      "updated_at": "2026-12-05T01:12:56.641Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-05T01:12:56.641Z"
+      }
+    },
+    {
+      "content": "自主推进铁律（2026-12-06 用户明确要求）：除「同一问题尝试≥5次仍无解」「必须用户做业务/合规抉择」「确实没有任何可推进的下一步」三种情况外，一律不要停下来询问是否继续；按规划连续做到完成，中间结论用自查汇报呈现。权威条款在 task/task_rule.md 第16章。",
+      "target": "user",
+      "importance": "critical",
+      "created_at": "2026-12-06T00:11:58.802Z",
+      "updated_at": "2026-12-06T00:11:58.802Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-06T00:11:58.802Z"
+      }
+    },
+    {
       "content": "环境铁律：dse、domain_server 等所有组件的编译、部署、运行、测试一律在 docker 容器（otc）内进行；domain_server 是 AMI 预编译二进制，不需要编译。",
       "target": "memory",
       "importance": "critical",
       "created_at": "2026-11-06T15:34:42.347Z",
       "updated_at": "2026-11-06T15:34:42.347Z",
       "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-06T15:34:42.347Z"
       }
     },
@@ -74,18 +182,6 @@
       }
     },
     {
-      "content": "李晟泽，35 岁，C++ 系统开发工程师：2022.09 起在国泰海通证券做后台核心系统与低延迟/超极速量化柜台，此前万向区块链（数字货币量化交易）、东吴金科（股票策略系统）、上期技术；硕士东南大学计算机应用技术、本科南京工业大学信息与计算科学；求职意向开发工程师/架构师，2026-12 正在准备券商数量模型与衍生品定价岗面试。",
-      "target": "user",
-      "importance": "normal",
-      "created_at": "2026-12-01T11:53:46.065Z",
-      "updated_at": "2026-12-01T11:53:46.065Z",
-      "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
-        "at": "2026-12-01T11:53:46.065Z"
-      }
-    },
-    {
       "content": "用户要求：所有测试改动、上场数据修改前必须先做备份，再进入下一步；验证结论不被\"看似通过\"的压测结果替代（如规则未真正加载时拒单为 0 只是假象）。",
       "target": "memory",
       "importance": "critical",
@@ -98,50 +194,14 @@
       }
     },
     {
-      "content": "绘图偏好：mermaid/流程图节点填充色要用低饱和、柔和的暖色调，避免高对比刺眼的亮色；可按语义保留多组颜色区分，用描边而非浓底色表达差异。",
-      "target": "user",
-      "importance": "normal",
-      "created_at": "2026-12-03T01:20:46.052Z",
-      "updated_at": "2026-12-03T01:20:46.052Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-03T01:20:46.052Z"
-      }
-    },
-    {
-      "content": "工作规范（2026-11-17 用户明确要求）：每次任务完成后必须记录对应的工作日志（work_log/<日期>.md）；若任务中总结出经验教训类内容，必须融合进对应的知识库（MEMORY.md / 项目知识文档），不要只写在临时回复里。",
-      "target": "user",
-      "importance": "critical",
-      "created_at": "2026-11-17T08:45:34.227Z",
-      "updated_at": "2026-11-17T08:45:34.227Z",
-      "origin": {
-        "machine": "ba6cbb35-83cb-43ff-8342-3df6b993791f",
-        "label": "DESKTOP-K13DRCB",
-        "at": "2026-11-17T08:45:34.227Z"
-      }
-    },
-    {
-      "content": "文档隐私规范（2026-11-30 用户明确要求，长期遵守）：所有产出文档（svn_work / study / work_log / task）**禁止写入 git 元信息**——远程仓库地址（`git@host:owner/repo.git`、`https://host/owner/repo`）、托管平台账号/组织名、分支名（dev/trunk/master/svn_remote 及 origin/xxx）、提交信息（commit hash 7~40 位十六进制、提交标题、提交人）。替代写法：「上游代码」/「上游人工优化提交」、「主分支」/「测试分支」、「某次提交」。理由：这些属个人/组织身份信息，文档可能对外交付或公开归档。规范已写入 task/task_rule.md「文档隐私规范」节。",
-      "target": "user",
-      "importance": "critical",
-      "created_at": "2026-11-30T06:10:57.561Z",
-      "updated_at": "2026-11-30T06:10:57.561Z",
-      "origin": {
-        "machine": "ba6cbb35-83cb-43ff-8342-3df6b993791f",
-        "label": "DESKTOP-K13DRCB",
-        "at": "2026-11-30T06:10:57.561Z"
-      }
-    },
-    {
       "content": "GT 性能复测铁律（2026-11-17 定案）：客户端绑核必须与发包网卡同 NUMA 节点——42 上网卡 ens41f1np1 在 node0（核 0-19,40-59），绑到 node1 的 60-63 会让每笔委托多付 +1.1µs（+30%）。受控 ≠ 挑最安静的核。",
       "target": "memory",
       "importance": "critical",
       "created_at": "2026-11-17T08:38:49.963Z",
       "updated_at": "2026-11-17T08:38:49.963Z",
       "origin": {
-        "machine": "ba6cbb35-83cb-43ff-8342-3df6b993791f",
-        "label": "DESKTOP-K13DRCB",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-17T08:38:49.963Z"
       }
     },
@@ -152,8 +212,8 @@
       "created_at": "2026-11-17T08:38:50.004Z",
       "updated_at": "2026-11-17T08:38:50.004Z",
       "origin": {
-        "machine": "ba6cbb35-83cb-43ff-8342-3df6b993791f",
-        "label": "DESKTOP-K13DRCB",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-17T08:38:50.004Z"
       }
     },
@@ -164,8 +224,8 @@
       "created_at": "2026-11-17T08:45:29.136Z",
       "updated_at": "2026-11-17T08:45:29.136Z",
       "origin": {
-        "machine": "ba6cbb35-83cb-43ff-8342-3df6b993791f",
-        "label": "DESKTOP-K13DRCB",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-17T08:45:29.136Z"
       }
     },
@@ -176,69 +236,9 @@
       "created_at": "2026-11-17T08:45:34.271Z",
       "updated_at": "2026-11-17T08:45:34.271Z",
       "origin": {
-        "machine": "ba6cbb35-83cb-43ff-8342-3df6b993791f",
-        "label": "DESKTOP-K13DRCB",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-17T08:45:34.271Z"
-      }
-    },
-    {
-      "content": "做长链路的迭代任务时，希望助手一路做到完成、少做阶段性确认（明确说过“不用一直问我”）；关键节点用自查结论汇报即可。",
-      "target": "user",
-      "importance": "normal",
-      "created_at": "2026-12-03T15:23:50.930Z",
-      "updated_at": "2026-12-03T15:23:50.930Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-03T15:23:50.930Z"
-      }
-    },
-    {
-      "content": "图表/流程图配色偏好：不要高饱和、刺眼的亮色，一律用柔和暖色（低饱和米黄/浅褐系）；图表库默认主题也要显式覆盖为暖色。",
-      "target": "user",
-      "importance": "normal",
-      "created_at": "2026-12-04T08:00:13.116Z",
-      "updated_at": "2026-12-04T08:00:13.116Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-04T08:00:13.116Z"
-      }
-    },
-    {
-      "content": "偏好自主推进：明确说了「继续按规划工作、不要问是否需要下一步」。除非同一问题尝试十次以上仍无解且确实无其他可做的工作，否则不要中途征求确认。",
-      "target": "user",
-      "importance": "critical",
-      "created_at": "2026-12-04T15:35:56.749Z",
-      "updated_at": "2026-12-04T15:35:56.749Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-04T15:35:56.749Z"
-      }
-    },
-    {
-      "content": "自主推进铁律（2026-12-05 用户明确要求，长期遵守）：**除\"必须客户做选择\"或\"各种方法尝试超过 5 次仍无解\"两种情况外，一律不得中断任务去问客户是否继续**；始终按总体规划与要求持续推进直至完成，不要在阶段末停下来征求确认。",
-      "target": "user",
-      "importance": "critical",
-      "created_at": "2026-12-05T01:12:56.641Z",
-      "updated_at": "2026-12-05T01:12:56.641Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-05T01:12:56.641Z"
-      }
-    },
-    {
-      "content": "自主推进铁律（2026-12-06 用户明确要求）：除「同一问题尝试≥5次仍无解」「必须用户做业务/合规抉择」「确实没有任何可推进的下一步」三种情况外，一律不要停下来询问是否继续；按规划连续做到完成，中间结论用自查汇报呈现。权威条款在 task/task_rule.md 第16章。",
-      "target": "user",
-      "importance": "critical",
-      "created_at": "2026-12-06T00:11:58.802Z",
-      "updated_at": "2026-12-06T00:11:58.802Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-06T00:11:58.802Z"
       }
     },
     {
