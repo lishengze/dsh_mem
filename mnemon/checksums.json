@@ -1,10 +1,10 @@
 {
   "algorithm": "sha256",
   "files": {
-    "payload/runtime/memories.json": "e8cda1fec790ed742a0eca15f8a0f0ac01439b3bfd717ddde02fa95862c513d9",
+    "payload/runtime/memories.json": "2ae029506bb3fe7f71156d419d6d08e18e862a4afe4a8201da83a8fe918b9ca1",
     "payload/runtime/USER.md": "c1f24478a6fc705df5d3dd69752034797356890c58815a6d65cd14ff3d58a504",
-    "payload/runtime/MEMORY.md": "b2e36b6ec2e37a28d1067d96b497533ded500effa6d41bad82e5ef10181a7aa5",
-    "payload/documents/index.json": "f08a985829803fdbe494615f42c49c02a376497636811f71f4e04480dcf299ca",
+    "payload/runtime/MEMORY.md": "b6bad238423544ba8eb5e20b3f54cfe7ed7b25f377257a1cf53036ebf89e4892",
+    "payload/documents/index.json": "1a042af2ccc60252ba78a66da0d42813ab3ee9845197a6849629dd46053cd5b8",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
@@ -182,6 +182,7 @@
     "payload/documents/active/gt-svn-2026-12-06-5c6220cd.md": "15005c145458d0db690973a578009951574d61f40a49ff2ec851e2ffd1997b48",
     "payload/documents/active/gt-sit-sit-ngtp-r88906-cmake-cmake-2026-12-06-01787513.md": "2b947d4e4c8f35def57b4525a82008a7052d8a298737509a10d9956577a593a3",
     "payload/documents/active/gt-sit-nul-vs-dse-agwapi-2026-12-07-3d110047.md": "c86771ab876b1048bed49df4b2b61222bb8cd63247fa3e949a7ea20d82602c80",
+    "payload/documents/active/sit-run-sit-trunk-2026-12-07-93526029.md": "da73debd5907e075aa4862889eadb9874fd145413c57346e0033afdb4c99fc69",
     "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
   }
 }
