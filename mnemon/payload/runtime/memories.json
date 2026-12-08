@@ -276,6 +276,18 @@
         "label": "lsz-nuc",
         "at": "2026-12-08T02:34:22.830Z"
       }
+    },
+    {
+      "content": "本机环境事实（2026-12-08 实测）：① docker 容器 otc（CentOS 7）的 **yum 已损坏**——`yum` 报 `pycurl.so: undefined symbol: CRYPTO_num_locks`（与容器内新版 openssl 冲突），装包只能绕道：宿主用代理下载 rpm 后 `docker cp` 进容器 `rpm -Uvh`；② CentOS 7 已 EOL，`vault.centos.org` 直连返回 **403**，可用阿里云 `https://mirrors.aliyun.com/centos-vault/7.9.2009/os/x86_64/Packages/`；③ zsh **不在 GNU 项目**（`ftp.gnu.org/pub/gnu/zsh/` 恒 404，`www.zsh.org` 也 404），源码走 SourceForge 的 `/download` 重定向；④ 无 tty 环境编译 zsh 必须给 `configure` 加 `--with-tcsetpgrp`，否则报 `no controlling tty` 直接失败；⑤ 已把 zsh 升到 5.9：容器 `/usr/bin/zsh` 与 `/bin/zsh` 已是 5.9（旧版备份 `/usr/local/zsh-5.0.2.orig`）；宿主因无 root，装在 `~/.local/zsh-5.9` 并在 `~/.zshrc` 顶部用 `ZSH59_REEXEC` 一次性 `exec` 接管（备份 `~/.zshrc.bak.20261208`）；⑥ 宿主环境变量 `HTTP_PROXY=http://127.16.0.11:3128` 是笔误（应为 172.16.0.11），只有 `HTTPS_PROXY` 正确，下载一律显式 `curl -x http://172.16.0.11:3128`。",
+      "target": "memory",
+      "importance": "normal",
+      "created_at": "2026-12-08T03:31:14.334Z",
+      "updated_at": "2026-12-08T03:31:14.334Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-08T03:31:14.334Z"
+      }
     }
   ]
 }
