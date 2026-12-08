@@ -264,6 +264,18 @@
         "label": "lsz-nuc",
         "at": "2026-12-07T16:00:16.961Z"
       }
+    },
+    {
+      "content": "GT 柜台 API 直连登录的关键开关（2026-12-08 实证）：客户端要直连 FTE/UTE（不走 AGW 网关）必须同时具备三处配套，缺任一就是\"只连不登\"且**服务端零日志**（极难定位）：① `api/src/agw_client_impl.cpp` 中包含 `ute_client_.Connect()` 的连接建立段不能被 `/* */` 注释（历史上合并线上代码时被整块注释过一次）；② `api/src/ute_client_handler_impl.cpp` 在 TCP 连上后要调 `sendlogin()`；③ `ute_api/CMakeLists.txt` 与 `api_fte/CMakeLists.txt` 都要 `add_definitions(-DTEST_UTE_API)`。缺宏时现象是 `Connect 返回 kLocationsError` + 等待登录超时 + UTE 侧无连接记录。另：该客户端库原本未开优化（等效 -O0），`SendMessage` P50 高达 22 µs，性能测试前必须加 `-O3 -DNDEBUG`，否则会把柜台时延完全淹没。附：`ute_mock_client` 的 `functional.suites` 只接受**对象数组**（`[{\"file\":...}]`/`[{\"files\":[...]}]`），写成字符串数组会被静默跳过（不报错不执行），判断是否真执行要看日志有无 `--- 功能测试文件: ... ---`。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-08T02:34:22.830Z",
+      "updated_at": "2026-12-08T02:34:22.830Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-08T02:34:22.830Z"
+      }
     }
   ]
 }
