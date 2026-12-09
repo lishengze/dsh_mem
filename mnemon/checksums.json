@@ -4,7 +4,7 @@
     "payload/runtime/memories.json": "51e82358d631af67745907286eb42c883f99a298e2213f25055aa5de3e1d7214",
     "payload/runtime/USER.md": "c1f24478a6fc705df5d3dd69752034797356890c58815a6d65cd14ff3d58a504",
     "payload/runtime/MEMORY.md": "e33257a17f61f55e89f596cc4d7bbaa60c57dc71efd0cdc7ee374085c2f63fd7",
-    "payload/documents/index.json": "61840c099040babd9158f548d392ce7cf48176565ea981257714ce11cd772ed8",
+    "payload/documents/index.json": "92b6aa00e5473d315a08af06eafe380f032bc5bf9313cac1c7ca16c911939fa9",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
@@ -185,6 +185,7 @@
     "payload/documents/active/sit-run-sit-trunk-2026-12-07-93526029.md": "da73debd5907e075aa4862889eadb9874fd145413c57346e0033afdb4c99fc69",
     "payload/documents/active/server-11-svn-git-kgbp-te-xml-2026-12-09-6b192b78.md": "d83554d0b299720f10772a37d163230eaf36824b5baa77790f360b57bd4bbdd6",
     "payload/documents/active/dxs-123033-d1-d3-1-2026-12-09-cf69a043.md": "477768dbe9d7b01e802294991d901afbf6758d896c4d1063224dbedcad6cc75c",
+    "payload/documents/active/dxs-2-2026-12-09-f9377396.md": "b6529bdad190888051a02358df50b040eafd1bf68a8957a2d198211c74fe5eee",
     "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
   }
 }

@@ -573,7 +573,7 @@
       ],
       "createdAt": "2026-11-05T09:44:20.096Z",
       "updatedAt": "2026-11-05T09:44:20.096Z",
-      "lastAccessedAt": "2026-11-20T04:26:14.783Z",
+      "lastAccessedAt": "2026-12-09T15:28:00.154Z",
       "revision": 1,
       "contentHash": "36f770440cef14d1e255b2669d9e205c8e7a8e966b0b60a4f9c4dd3392424ea3",
       "sizeBytes": 7680,
@@ -661,7 +661,7 @@
       ],
       "createdAt": "2026-11-06T04:45:54.186Z",
       "updatedAt": "2026-11-06T04:45:54.186Z",
-      "lastAccessedAt": "2026-11-17T03:28:22.328Z",
+      "lastAccessedAt": "2026-12-09T15:28:00.154Z",
       "revision": 1,
       "contentHash": "c1bd69d447d9473c5d27ca2d546d9cdd1622e19d403d6ac4224cc926b2b53adf",
       "sizeBytes": 8583,
@@ -1705,7 +1705,7 @@
       ],
       "createdAt": "2026-11-11T04:48:48.124Z",
       "updatedAt": "2026-11-11T04:48:48.124Z",
-      "lastAccessedAt": "2026-11-19T05:48:12.874Z",
+      "lastAccessedAt": "2026-12-09T15:28:00.154Z",
       "revision": 1,
       "contentHash": "fd782cc5a5f718a76053a944945d107d1dd785cf59b4dc47c9f50147cca55a24",
       "sizeBytes": 8555,
@@ -4607,10 +4607,33 @@
       ],
       "createdAt": "2026-12-09T11:14:17.242Z",
       "updatedAt": "2026-12-09T11:14:17.242Z",
-      "lastAccessedAt": "2026-12-09T11:14:17.242Z",
+      "lastAccessedAt": "2026-12-09T15:28:00.154Z",
       "revision": 1,
       "contentHash": "9835ad177c9c9121fcc06589ed1ff48f0ce2f63ad565830ce833c0ed82425efa",
       "sizeBytes": 7661,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "f9377396-43b3-40b4-9d66-4ed77c18bf81",
+      "title": "DXS 九功能号迁移：实现落地与「库加载链路」修复复盘（第 2 阶段，2026-12-09）",
+      "description": "server_11 仓库 DXS 九功能号迁移第 2 阶段：10 个处理器实现完成、libbiz 共享库 load 失败（88 次）三因叠加的定位与修法、make 变量优先级与 visibility 导出、rc=0≠可加载的 nm 验收口径、日志按「最后一次 start OK」切片、以及用例执行卡点（独立可执行依赖链无尽头 → 改走进程内自测入口）。",
+      "status": "active",
+      "filename": "dxs-2-2026-12-09-f9377396.md",
+      "relativePath": "documents/active/dxs-2-2026-12-09-f9377396.md",
+      "sourcePaths": [
+        "study/business_learning/dxs_migration/07_测试执行/00_测试执行说明.md",
+        "study/business_learning/dxs_migration/07_测试执行/tools",
+        "work_log/20261209.md"
+      ],
+      "sessionIds": [
+        "c5d36c0a-0d7e-4254-95c7-53c897a02647"
+      ],
+      "createdAt": "2026-12-09T15:28:21.928Z",
+      "updatedAt": "2026-12-09T15:28:21.928Z",
+      "lastAccessedAt": "2026-12-09T15:28:21.928Z",
+      "revision": 1,
+      "contentHash": "0206f498d585cf9af4b976e287e23e8bbd6beb079592571a62704ff3b457f51c",
+      "sizeBytes": 6712,
       "memoryBodyIds": []
     }
   ]
