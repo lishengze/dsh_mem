@@ -547,7 +547,7 @@
       ],
       "createdAt": "2026-11-05T08:31:53.542Z",
       "updatedAt": "2026-11-05T08:31:53.542Z",
-      "lastAccessedAt": "2026-12-04T07:59:46.591Z",
+      "lastAccessedAt": "2026-12-09T11:13:54.004Z",
       "revision": 1,
       "contentHash": "d87771cd070a72c28f0a0d082847097d1cf4a3163bc6d293be984f87ed40bf52",
       "sizeBytes": 6722,
@@ -1862,7 +1862,7 @@
       ],
       "createdAt": "2026-11-12T07:00:49.552Z",
       "updatedAt": "2026-11-12T07:00:49.552Z",
-      "lastAccessedAt": "2026-12-01T07:47:32.940Z",
+      "lastAccessedAt": "2026-12-09T11:13:54.004Z",
       "revision": 1,
       "contentHash": "27524b7f06222cde308fdc83570c2ef6d6705c154e8026f0116c1857be769f06",
       "sizeBytes": 6625,
@@ -3164,7 +3164,7 @@
       ],
       "createdAt": "2026-12-03T01:44:57.236Z",
       "updatedAt": "2026-12-03T01:44:57.236Z",
-      "lastAccessedAt": "2026-12-03T06:45:29.707Z",
+      "lastAccessedAt": "2026-12-09T11:13:54.004Z",
       "revision": 1,
       "contentHash": "a0dfae3ffc54ba4965807278f15ae5b7ac131edaf586352d28abc443d218d299",
       "sizeBytes": 7171,
@@ -4583,10 +4583,34 @@
       ],
       "createdAt": "2026-12-09T08:58:22.959Z",
       "updatedAt": "2026-12-09T08:58:22.959Z",
-      "lastAccessedAt": "2026-12-09T08:58:22.959Z",
+      "lastAccessedAt": "2026-12-09T11:13:54.004Z",
       "revision": 1,
       "contentHash": "41dfe0ceb9cb41e14b9cd0b08c89249c4927411ff569365f46f4cfc9a523b142",
       "sizeBytes": 5229,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "cf69a043-df66-40f4-91ce-5e359a346098",
+      "title": "DXS 九功能号迁移：123033 模板剖析、D1~D3 决策与改动点核定（第 1 阶段交付索引，2026-12-09）",
+      "description": "server_11 仓库 DXS 九功能号（开户5/销户2/状态2）迁移第 1 阶段的交付索引与决策记录：123033 链路六处改动、开户实为 8 处/销户 7 处/状态 7+1 处的核定依据、D1~D3 决策与行号证据、private Insert/Update 与缺失 *_def 类型等实测坑、以及两处被推翻的旧结论。",
+      "status": "active",
+      "filename": "dxs-123033-d1-d3-1-2026-12-09-cf69a043.md",
+      "relativePath": "documents/active/dxs-123033-d1-d3-1-2026-12-09-cf69a043.md",
+      "sourcePaths": [
+        "study/business_learning/dxs_migration/00_总览与索引.md",
+        "study/business_learning/dxs_migration/05_实现设计/00_123033模板剖析与九功能号落地设计.md",
+        "study/business_learning/dxs_migration/06_开发文档",
+        "work_log/20261209.md"
+      ],
+      "sessionIds": [
+        "37b394d9-ba64-4544-aaa0-9597664eec2c"
+      ],
+      "createdAt": "2026-12-09T11:14:17.242Z",
+      "updatedAt": "2026-12-09T11:14:17.242Z",
+      "lastAccessedAt": "2026-12-09T11:14:17.242Z",
+      "revision": 1,
+      "contentHash": "9835ad177c9c9121fcc06589ed1ff48f0ce2f63ad565830ce833c0ed82425efa",
+      "sizeBytes": 7661,
       "memoryBodyIds": []
     }
   ]
