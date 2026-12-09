@@ -254,39 +254,15 @@
       }
     },
     {
-      "content": "低时延排查铁律（2026-12-08 GT 柜台 FTE 实证）：**CPU 热点采样看不出时延差距时，要查\"临界路径上的系统调用/原子操作\"**。案例：gt_svn/gt_sit 的 FTE 上行比 gt_trunk 慢 300~800 ns，perf 采样两边几乎一致（`external_data_sync` 33.3% vs 33.3%、`fifo::pop` 19.8% vs 20.1%），真正的根因在 `fte/include/tech/network/tcp_endpoint.h` 的收包热路径——旧实现每收一包都调 `register_detect_timer()`（`timerfd_settime` + `epoll_ctl` **2 次系统调用** + `std::function` 构造析构），trunk 已改为 `mark_recv()` 只存一个 `last_recv_ns_`（relaxed 原子）+ 自续期检查定时器（到期比较 idle 再续期，超时语义不变）。移植后 svn 3060→2932、sit 3220→2796（下楼 4416→3728），三分支齐平。**判据**：文件行数/定时器相关行数是快速信号（trunk 1132 行/53 处 vs svn 1013/39 vs sit 812/30）。另注意：时延测量必须 ≥5 轮取中位（trunk 自身单轮波动达 400 ns），且 `instanta_tcpdump` 需 `timeout` 包裹否则脚本永久挂起。",
+      "content": "work_store 每日日志中枢（2026-12-09 落地并推送）：cron 两条 — 12:00「午间档」/ 18:00「晚间档」→ `task/daily_sync/daily_sync.sh --slot noon|evening`。扫描 gt_trunk/otc_src/trade_trunk/api_trunk/grc_trunk/jzjy_trunk/ami_trunk（本机 ami_trunk 实际目录是 ami）的 `work_log/YYYYMMDD.md`，抽取任务/结论/经验教训写入 `work_task/YYYY/MM/YYYYMMDD.md` 的「AI 总结」节；只改该节、先备份到 .state/backup/、按 evidence_sha+note_sha+slot 指纹幂等；复盘只备数据（调各仓 review_prepare.sh），报告仍由 agent 执行。cron 环境无模型 API Key（GUI 走账号令牌），故汇总为确定性抽取，模型精炼用 SYNC_LLM_CMD 钩子可选。规范见 task/task_rule.md 第14章、work_task/README.md、task/daily_sync/README.md。",
       "target": "memory",
       "importance": "critical",
-      "created_at": "2026-12-07T16:00:16.961Z",
-      "updated_at": "2026-12-07T16:00:16.961Z",
+      "created_at": "2026-12-09T04:19:10.407Z",
+      "updated_at": "2026-12-09T04:19:10.407Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-07T16:00:16.961Z"
-      }
-    },
-    {
-      "content": "GT 柜台 API 直连登录的关键开关（2026-12-08 实证）：客户端要直连 FTE/UTE（不走 AGW 网关）必须同时具备三处配套，缺任一就是\"只连不登\"且**服务端零日志**（极难定位）：① `api/src/agw_client_impl.cpp` 中包含 `ute_client_.Connect()` 的连接建立段不能被 `/* */` 注释（历史上合并线上代码时被整块注释过一次）；② `api/src/ute_client_handler_impl.cpp` 在 TCP 连上后要调 `sendlogin()`；③ `ute_api/CMakeLists.txt` 与 `api_fte/CMakeLists.txt` 都要 `add_definitions(-DTEST_UTE_API)`。缺宏时现象是 `Connect 返回 kLocationsError` + 等待登录超时 + UTE 侧无连接记录。另：该客户端库原本未开优化（等效 -O0），`SendMessage` P50 高达 22 µs，性能测试前必须加 `-O3 -DNDEBUG`，否则会把柜台时延完全淹没。附：`ute_mock_client` 的 `functional.suites` 只接受**对象数组**（`[{\"file\":...}]`/`[{\"files\":[...]}]`），写成字符串数组会被静默跳过（不报错不执行），判断是否真执行要看日志有无 `--- 功能测试文件: ... ---`。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-08T02:34:22.830Z",
-      "updated_at": "2026-12-08T02:34:22.830Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-08T02:34:22.830Z"
-      }
-    },
-    {
-      "content": "本机环境事实（2026-12-08 实测）：① docker 容器 otc（CentOS 7）的 **yum 已损坏**——`yum` 报 `pycurl.so: undefined symbol: CRYPTO_num_locks`（与容器内新版 openssl 冲突），装包只能绕道：宿主用代理下载 rpm 后 `docker cp` 进容器 `rpm -Uvh`；② CentOS 7 已 EOL，`vault.centos.org` 直连返回 **403**，可用阿里云 `https://mirrors.aliyun.com/centos-vault/7.9.2009/os/x86_64/Packages/`；③ zsh **不在 GNU 项目**（`ftp.gnu.org/pub/gnu/zsh/` 恒 404，`www.zsh.org` 也 404），源码走 SourceForge 的 `/download` 重定向；④ 无 tty 环境编译 zsh 必须给 `configure` 加 `--with-tcsetpgrp`，否则报 `no controlling tty` 直接失败；⑤ 已把 zsh 升到 5.9：容器 `/usr/bin/zsh` 与 `/bin/zsh` 已是 5.9（旧版备份 `/usr/local/zsh-5.0.2.orig`）；宿主因无 root，装在 `~/.local/zsh-5.9` 并在 `~/.zshrc` 顶部用 `ZSH59_REEXEC` 一次性 `exec` 接管（备份 `~/.zshrc.bak.20261208`）；⑥ 宿主环境变量 `HTTP_PROXY=http://127.16.0.11:3128` 是笔误（应为 172.16.0.11），只有 `HTTPS_PROXY` 正确，下载一律显式 `curl -x http://172.16.0.11:3128`。",
-      "target": "memory",
-      "importance": "normal",
-      "created_at": "2026-12-08T03:31:14.334Z",
-      "updated_at": "2026-12-08T03:31:14.334Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-08T03:31:14.334Z"
+        "at": "2026-12-09T04:19:10.407Z"
       }
     }
   ]

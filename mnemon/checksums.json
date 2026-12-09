@@ -1,10 +1,10 @@
 {
   "algorithm": "sha256",
   "files": {
-    "payload/runtime/memories.json": "04db7f173f5eafc18cd2aab8605b929070ab1750b3381d518680e2c8f1df3bc5",
+    "payload/runtime/memories.json": "51e82358d631af67745907286eb42c883f99a298e2213f25055aa5de3e1d7214",
     "payload/runtime/USER.md": "c1f24478a6fc705df5d3dd69752034797356890c58815a6d65cd14ff3d58a504",
-    "payload/runtime/MEMORY.md": "b1366d1f3aeb1271f630ce8810f400af4c9547b0be9a7c14f371bb56f368782b",
-    "payload/documents/index.json": "2aa329fa24062b7093af0d11e0018eccc10c6b25cc33f85fae7f657e2c04275f",
+    "payload/runtime/MEMORY.md": "e33257a17f61f55e89f596cc4d7bbaa60c57dc71efd0cdc7ee374085c2f63fd7",
+    "payload/documents/index.json": "7663268de376b04489e72489fadb6e4ce63196d9ab8088ee0cf4a6c668c2aa41",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
