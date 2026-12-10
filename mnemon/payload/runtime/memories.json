@@ -264,6 +264,30 @@
         "label": "lsz-nuc",
         "at": "2026-12-09T04:19:10.407Z"
       }
+    },
+    {
+      "content": "KGBP 指令类业务测试铁律（2026-12-10 trade_trunk 实测）：① `SetLbmSucc(\"处理成功\")` 只表示处理器没抛异常，**不等于业务成功**——真实业务码在 910003 回执的 `result` 字段，`result=0`(kNormal) 才是成功，`result=1` 是 kInsFormatWrong（指令格式异常）。② 910001 报文必须给全 11 个公共头字段（source/send_time/instruction_id/outside_ins_id/outside_info/comments/op_org_id/oper_id/oper_way/station_addr/trust_code），缺则 `RTControlInstruction::Unpack` 报\"入参[source]未找到\"。③ `instruction_id` 每轮必须不同，重复会被框架去重返回 15018。④ VerifyFields 必填校验是**短路返回**，只报第一个缺失字段，补字段要一次对照完整清单。⑤ 测试前必须 `rm -rf /tmp/kgbp_run/memory_database/*` + 清 SysV IPC，否则上轮数据导致 5106「客户信息已经存在」。⑥ 无 SONAME 的同名 .so 不能同时存在于 bin/ 和 function/（ld.so 当两个库加载，全局单例初始化两次必崩）。⑦ 给类加 `visibility(\"default\")` 会改变 vtable 弱符号合并，跨 DSO 构造对象 SIGSEGV，要导出只导出具体成员。⑧ 容器内 KGBP publication 走 lo、mock_client 订阅绑物理网卡时组播不通，校验改用服务端回执日志。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-10T02:58:01.187Z",
+      "updated_at": "2026-12-10T02:58:01.187Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-10T02:58:01.187Z"
+      }
+    },
+    {
+      "content": "/home/lsz/code/work 属主统一（2026-12-10）：全树 81.7 万条目已全部改为 lsz:lsz（原 24.7 万 root 条目，分布在 ami/docker_software/grc_trunk/otc_src/QFII_UTE/run_trunk/trade_trunk/work_atp 及 api_trunk/trunk/.svn、gt_trunk/DYS、gt_test/run、gt_svn/build_root 等嵌套目录）。批量 chown 前必查四件事：是否挂载点、setuid/setgid、ACL、符号链接数；本机 work 树有 10317 个符号链接（59 个绝对路径，含指向 /usr/lib64 的系统库），必须用 chown -h 否则会改到系统库。改完必须用 find . ! -user lsz 全树复核，不能只看顶层 ls。容器 otc 挂 /home/lsz/code → /mnt，容器内 uid 1000=kgms 与宿主 lsz 同号，属主变更后容器视角自动变 kgms，读写不变。",
+      "target": "memory",
+      "importance": "normal",
+      "created_at": "2026-12-10T02:59:07.599Z",
+      "updated_at": "2026-12-10T02:59:07.599Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-10T02:59:07.599Z"
+      }
     }
   ]
 }
