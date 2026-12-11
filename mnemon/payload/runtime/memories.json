@@ -288,6 +288,30 @@
         "label": "lsz-nuc",
         "at": "2026-12-11T09:51:23.318Z"
       }
+    },
+    {
+      "content": "gt_trunk 编译耗时优化任务的**唯一正确基准**（用户 2026-12-11 明确）：对象是 DYS + DYS-FRAMEWORK **除 api/fte 之外的全部组件**，且必须 **Release 模式**（`-DCMAKE_BUILD_TYPE=Release` + `-DBUILD_API_FTE=OFF`，`-j32`）。Release 实测基线：FW 1939 cpp / 1678.41 s / install 31.92 s；DYS 1259 cpp / 1298.52 s；合计 3198 cpp / 2976.93 s（49.6 min），两仓均 0 error。Debug 数字（FW 1383 s、DYS 1590 s）只证明\"能编过\"，**不可当基线**；且用户已取消 -j8 vs -j32 对比，优化只围绕 Release 下的并发/依赖图/耗时文件改造。134 上构建目录在 /home/lsz/code/{DYS,DYS-FRAMEWORK}/build_rel。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-11T14:00:18.014Z",
+      "updated_at": "2026-12-11T14:00:18.014Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-11T14:00:18.014Z"
+      }
+    },
+    {
+      "content": "134 编译机磁盘教训（2026-12-11）：根分区 525G 曾被写满（剩 20K），导致 Release 编译报 `致命错误：写入 /tmp/xxx.s 时出错：设备上没有空间` 并连锁失败。根因是 `-O3 -g` 下超大翻译单元（biz_framework/query/src/engine_business_processor_query.cpp 约 1.2 万行）的中间 .s 巨大，且同机并存 4 个构建目录约 88G。处置：保留日志到 /home/lsz/code/logs_debug/ → 删 Debug 构建目录（build_j32、build_134）→ `export TMPDIR=/home/lsz/code/tmp` → **从零重跑，不续跑**（写满时留下的 .o 可能被截断，续跑会静默复用坏目标文件）。铁律：编译机预留 ≥1.5 倍构建目录空间；不要长期并存 Debug/Release/历史构建目录。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-11T14:00:35.611Z",
+      "updated_at": "2026-12-11T14:00:35.611Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-11T14:00:35.611Z"
+      }
     }
   ]
 }
