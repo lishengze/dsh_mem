@@ -264,6 +264,18 @@
         "label": "lsz-nuc",
         "at": "2026-12-11T17:24:01.895Z"
       }
+    },
+    {
+      "content": "gt_trunk 编译优化终态约定（2026-12-12 用户两条硬约束）：① **CMake 编译/链接参数必须与 b2 完全一致**，否则优化无意义；② 优化只针对**全量编译**（生产打包不做增量），增量重编耗时不能当收益。b2 的 Jamroot 写死 `<debug-symbols>on`，故 b2 Release 自带 `-g`，**不能用\"去 -g 换速度\"当优化手段**（RELEASE_DEBUG_SYMBOL 开关已取消）。全量 Release 权威基线（排除 api/fte，-j32）：FW 1939 cpp/1689.00 s（install 18.55 s）+ DYS 1259 cpp/1551.39 s = 3198 cpp/3240.39 s。已完全一致的组件：msg_parser / gw_framework/gw / gw_external_msg/V1 / tech / gw_impl/dxs；loginserver 的 entry_wrapper+gtjautil64 不能去掉（Encode 未定义，b2 疑似经 libtest.so 间接带入）。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-11T22:55:45.940Z",
+      "updated_at": "2026-12-11T22:55:45.940Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-11T22:55:45.940Z"
+      }
     }
   ]
 }

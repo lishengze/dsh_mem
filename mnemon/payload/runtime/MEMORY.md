@@ -23,3 +23,5 @@ GT 压测数据可信度判据：回报数/委托数 恰为 1.0 = 全部被拒�
 清理禁区补充（用户 2026-12-05 明确）：`~/.config/Code`（VS Code 配置/扩展数据，约 2.4G）与 `~/.chat`（约 4.9G）**必须保留，不得清理**——即使磁盘紧张也不动这两项。已确认二者完好未被删除。
 §
 gt_trunk 编译优化关键发现（2026-12-12）：把 CMake 编译选项对齐到 b2（补 -g/-Wall/-Wno-inline/-finline-functions/-ftemplate-depth-128/-std=c++11 后），**DYS clean 全量从 1285.39 s 涨到 1559.69 s（+274.3 s，+21.3%）**，其中 **-g 是主因**（每个 TU 生成完整调试信息，agw 577 个 TU、biz_impl 43 个库）。-O3/-pthread/-fPIC 两侧本来就有、不产生增量。处理方向：在 Release 选项块加 -DRELEASE_DEBUG_SYMBOL 开关（默认 ON 保持与 b2 一致），本地追速度时才关。-j32 vs -j8 对比用户已取消，不做。
+§
+gt_trunk 编译优化终态约定（2026-12-12 用户两条硬约束）：① **CMake 编译/链接参数必须与 b2 完全一致**，否则优化无意义；② 优化只针对**全量编译**（生产打包不做增量），增量重编耗时不能当收益。b2 的 Jamroot 写死 `<debug-symbols>on`，故 b2 Release 自带 `-g`，**不能用"去 -g 换速度"当优化手段**（RELEASE_DEBUG_SYMBOL 开关已取消）。全量 Release 权威基线（排除 api/fte，-j32）：FW 1939 cpp/1689.00 s（install 18.55 s）+ DYS 1259 cpp/1551.39 s = 3198 cpp/3240.39 s。已完全一致的组件：msg_parser / gw_framework/gw / gw_external_msg/V1 / tech / gw_impl/dxs；loginserver 的 entry_wrapper+gtjautil64 不能去掉（Encode 未定义，b2 疑似经 libtest.so 间接带入）。
