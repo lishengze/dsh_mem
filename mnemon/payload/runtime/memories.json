@@ -264,6 +264,30 @@
         "label": "lsz-nuc",
         "at": "2026-12-10T10:34:53.791Z"
       }
+    },
+    {
+      "content": "跨机源码同步铁律（2026-12-11 编译优化任务踩坑）：本机→49→134 的 rsync **必须带 --delete**（并排除 build*/cmake_build/.svn）。不带 --delete 时 SVN 已删除或从未入库的文件会永久留在 134，制造\"更新代码后仍然同样报错\"的假象。另：rsync -a 保留 mtime，会把 134 上已重新生成的产物覆盖回旧版，因此**生成物（messages_*.h/types_*.h）mtime 不能作为新旧判据**。任何\"源码级\"编译报错，第一步先 `svn info <file>` 确认该文件在当前分支受控（例：trunk 报错的 agw_msg_ext_direct_repay_multi_appoint_processor_v2.cpp 实际只在 01Branches/QFII_UTE 分支存在，是 134 上的残留）。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-11T09:51:10.919Z",
+      "updated_at": "2026-12-11T09:51:10.919Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-11T09:51:10.919Z"
+      }
+    },
+    {
+      "content": "gt_trunk 编译耗时优化（134 编译机）关键操作事实：① 134 登录必须 本机→ssh -p 2201 root@10.189.111.49→ssh lsz@10.189.109.134（49 禁 TCP 转发、无 nc，不能 ProxyJump）；② 编译环境 env134.sh（WORK_ROOT=/home/lsz/code 等 7 个变量）；③ b2 二进制不在 PATH，位于 $BOOST_ROOT/b2；④ 跑 cmp_python_2.sh 必须同时给两套变量：b2 侧 ATP_RES_ROOT=$WORK_ATP_ROOT/b2 + MP_RES_ROOT=$WORK_ATP_ROOT/b2/msg_proto，cmake 侧 CMAKE_ATP_RES_ROOT=$WORK_ATP_ROOT/cmake + CMAKE_MP_RES_ROOT=…/cmake/msg_proto，否则 b2 -n 报 path-constant MP_RES_ROOT 空、对比结果假性全红；⑤ 134 时钟比本机慢约 6-8 分钟，跨机比时间戳要留意；⑥ 6 个工程会从 XML 生成消息代码（atp_te.xml 三个消费者 + dxs_tcp_msg.xml / agw_external.xml / ors.xml+ors_new_bse.xml），改了 XML 后要 touch 强制重新生成。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-11T09:51:23.318Z",
+      "updated_at": "2026-12-11T09:51:23.318Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-11T09:51:23.318Z"
+      }
     }
   ]
 }
