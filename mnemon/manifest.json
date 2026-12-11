@@ -2,7 +2,7 @@
   "format": "mnemonpack",
   "version": 1,
   "scope": "full",
-  "exportedAt": "2026-12-11T14:32:52.930Z",
+  "exportedAt": "2026-12-11T17:33:25.708Z",
   "source": {
     "plugin": "dsh-mnemon",
     "pluginVersion": "0.5.39"
@@ -16,8 +16,8 @@
     {
       "component": "runtime",
       "files": 3,
-      "bytes": 34754,
-      "items": 26
+      "bytes": 26712,
+      "items": 22
     },
     {
       "component": "documents",
@@ -36,7 +36,7 @@
     "channel": "git",
     "branch": "mnemon-sync",
     "subdir": "mnemon/",
-    "pushedAt": "2026-12-11T14:32:52.930Z",
+    "pushedAt": "2026-12-11T17:33:25.708Z",
     "machine": {
       "id": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
       "label": "lsz-nuc",
@@ -209,6 +209,36 @@
         "target": "memory",
         "contentHash": "b6975ce9fa539c864db4f707c50ab00b7efc7339bc4849fc8ed9dc4cc0401d5e",
         "deletedAt": "2026-12-10T11:28:36.978Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "cfdc5c5dc10dd2a3760dbe8283cbe57ed96c304125d869528eaa4389371df3e4",
+        "deletedAt": "2026-12-11T17:33:25.416Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "f44beff75d12a428c9cb85f18b2231124da499cac3b90bfc55863ad37346fd20",
+        "deletedAt": "2026-12-11T17:33:25.416Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "ab5ddc8be156d3593d891016d0c61c5d9e7c73f77574d4aeb6428786413ab767",
+        "deletedAt": "2026-12-11T17:33:25.416Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "d9a114585938aa6987e095b96ed2225f0d5d3ec523ccff8b4056b7c52e85de21",
+        "deletedAt": "2026-12-11T17:33:25.416Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "fee9f4416ca215ce3c35b2ff187bf469d4150c5a9a91a9031b14c8f991f5168c",
+        "deletedAt": "2026-12-11T17:33:25.416Z",
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
       }
     ]

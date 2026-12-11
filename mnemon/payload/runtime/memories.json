@@ -254,63 +254,15 @@
       }
     },
     {
-      "content": "远程环境接入（2026-12-10 实测，15 台全通，配置存 work_store/work_sum/remote_data/remote_env.json v2.0 + 服务器连接配置总览.md，复测脚本 _probe_all.py）：① OTC SIT 176/177/168/169 直连 2201，archforce 只认口令 HyzxCjyh@305（密钥被拒）；② 178/179 只有 22 端口，须经 176:2201 跳板；③ OTC UAT 20/26（archforce）、38/39（root，archforce 亦可）口令 Otcxtxc@2026，全部经 168:2201 跳板后走目标 22；④ GT 开发机 49/42/121/122 用 2201 + root 密钥免密（lsz 未授权）；⑤ GT 编译机 134 只能经 49「先登录再 ssh」（49 禁 TCP 转发，ProxyJump/direct-tcpip 均被拒），lsz 免密。铁律：本机到内网 22 端口普遍被策略拦截，任何新机器先测 2201；一条 SSH 连接只能握手一次，认证失败重试必须重建隧道否则报 banner 错误。",
+      "content": "gt_trunk 编译优化关键发现（2026-12-12）：把 CMake 编译选项对齐到 b2（补 -g/-Wall/-Wno-inline/-finline-functions/-ftemplate-depth-128/-std=c++11 后），**DYS clean 全量从 1285.39 s 涨到 1559.69 s（+274.3 s，+21.3%）**，其中 **-g 是主因**（每个 TU 生成完整调试信息，agw 577 个 TU、biz_impl 43 个库）。-O3/-pthread/-fPIC 两侧本来就有、不产生增量。处理方向：在 Release 选项块加 -DRELEASE_DEBUG_SYMBOL 开关（默认 ON 保持与 b2 一致），本地追速度时才关。-j32 vs -j8 对比用户已取消，不做。",
       "target": "memory",
       "importance": "critical",
-      "created_at": "2026-12-10T10:34:53.791Z",
-      "updated_at": "2026-12-10T10:34:53.791Z",
+      "created_at": "2026-12-11T17:24:01.895Z",
+      "updated_at": "2026-12-11T17:24:01.895Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-10T10:34:53.791Z"
-      }
-    },
-    {
-      "content": "跨机源码同步铁律（2026-12-11 编译优化任务踩坑）：本机→49→134 的 rsync **必须带 --delete**（并排除 build*/cmake_build/.svn）。不带 --delete 时 SVN 已删除或从未入库的文件会永久留在 134，制造\"更新代码后仍然同样报错\"的假象。另：rsync -a 保留 mtime，会把 134 上已重新生成的产物覆盖回旧版，因此**生成物（messages_*.h/types_*.h）mtime 不能作为新旧判据**。任何\"源码级\"编译报错，第一步先 `svn info <file>` 确认该文件在当前分支受控（例：trunk 报错的 agw_msg_ext_direct_repay_multi_appoint_processor_v2.cpp 实际只在 01Branches/QFII_UTE 分支存在，是 134 上的残留）。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-11T09:51:10.919Z",
-      "updated_at": "2026-12-11T09:51:10.919Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-11T09:51:10.919Z"
-      }
-    },
-    {
-      "content": "gt_trunk 编译耗时优化（134 编译机）关键操作事实：① 134 登录必须 本机→ssh -p 2201 root@10.189.111.49→ssh lsz@10.189.109.134（49 禁 TCP 转发、无 nc，不能 ProxyJump）；② 编译环境 env134.sh（WORK_ROOT=/home/lsz/code 等 7 个变量）；③ b2 二进制不在 PATH，位于 $BOOST_ROOT/b2；④ 跑 cmp_python_2.sh 必须同时给两套变量：b2 侧 ATP_RES_ROOT=$WORK_ATP_ROOT/b2 + MP_RES_ROOT=$WORK_ATP_ROOT/b2/msg_proto，cmake 侧 CMAKE_ATP_RES_ROOT=$WORK_ATP_ROOT/cmake + CMAKE_MP_RES_ROOT=…/cmake/msg_proto，否则 b2 -n 报 path-constant MP_RES_ROOT 空、对比结果假性全红；⑤ 134 时钟比本机慢约 6-8 分钟，跨机比时间戳要留意；⑥ 6 个工程会从 XML 生成消息代码（atp_te.xml 三个消费者 + dxs_tcp_msg.xml / agw_external.xml / ors.xml+ors_new_bse.xml），改了 XML 后要 touch 强制重新生成。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-11T09:51:23.318Z",
-      "updated_at": "2026-12-11T09:51:23.318Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-11T09:51:23.318Z"
-      }
-    },
-    {
-      "content": "gt_trunk 编译耗时优化任务的**唯一正确基准**（用户 2026-12-11 明确）：对象是 DYS + DYS-FRAMEWORK **除 api/fte 之外的全部组件**，且必须 **Release 模式**（`-DCMAKE_BUILD_TYPE=Release` + `-DBUILD_API_FTE=OFF`，`-j32`）。Release 实测基线：FW 1939 cpp / 1678.41 s / install 31.92 s；DYS 1259 cpp / 1298.52 s；合计 3198 cpp / 2976.93 s（49.6 min），两仓均 0 error。Debug 数字（FW 1383 s、DYS 1590 s）只证明\"能编过\"，**不可当基线**；且用户已取消 -j8 vs -j32 对比，优化只围绕 Release 下的并发/依赖图/耗时文件改造。134 上构建目录在 /home/lsz/code/{DYS,DYS-FRAMEWORK}/build_rel。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-11T14:00:18.014Z",
-      "updated_at": "2026-12-11T14:00:18.014Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-11T14:00:18.014Z"
-      }
-    },
-    {
-      "content": "134 编译机磁盘教训（2026-12-11）：根分区 525G 曾被写满（剩 20K），导致 Release 编译报 `致命错误：写入 /tmp/xxx.s 时出错：设备上没有空间` 并连锁失败。根因是 `-O3 -g` 下超大翻译单元（biz_framework/query/src/engine_business_processor_query.cpp 约 1.2 万行）的中间 .s 巨大，且同机并存 4 个构建目录约 88G。处置：保留日志到 /home/lsz/code/logs_debug/ → 删 Debug 构建目录（build_j32、build_134）→ `export TMPDIR=/home/lsz/code/tmp` → **从零重跑，不续跑**（写满时留下的 .o 可能被截断，续跑会静默复用坏目标文件）。铁律：编译机预留 ≥1.5 倍构建目录空间；不要长期并存 Debug/Release/历史构建目录。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-11T14:00:35.611Z",
-      "updated_at": "2026-12-11T14:00:35.611Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-11T14:00:35.611Z"
+        "at": "2026-12-11T17:24:01.895Z"
       }
     }
   ]
