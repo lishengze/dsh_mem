@@ -230,15 +230,15 @@
       }
     },
     {
-      "content": "GT API 性能最终基线（2026-12-14 定案）：① **最优 = no_boost CMake -O3，`taskset -c 4-7`，P50 中位 4050~4070ns，最好单次 3886ns**（10 次跨度 3886~4150，波动 6.8%）。② 演进：no_boost Debug(49产物) 5480 → boost 手工 -O2 4085 → boost CMake -O3 4052 → **no_boost CMake -O3 4050（最好 3886）**，提升 29%。③ **三个外因假设全部被对照实验排除**：停 mock_exch 后均值 4041.0 vs 4040.9（几乎不动，L3 假设再次失败）；移除热循环里的 `[PERF-DEBUG] cout<<endl`（endl 强制 flush）与 `dynamic_pointer_cast`→`static_pointer_cast` 无改善；mock_client 用完整 Release flags 持平。**故 4.0µs 是 `process_etf_order` 的真实开销，剩余差距在业务代码（组包/序列化/字段拷贝），不在环境/测量/编译**。④ `③::send()` 实测 0，印证耗时不在内核切换而在组包+doorbell。⑤ **报数规则：波动 6.8% 下单次不可信，必须给中位数或多次范围**，不能拿最好单次当结论。",
+      "content": "GT API 性能最终基线（2026-12-14 现货口径 15 次定案）：① **当前最优 = no_boost CMake -O3 + 现货单实例 + `taskset -c 4-7` + 5000 笔，P50 中位 4090.7ns、最小 3962.2ns、波动 6.3%（3962~4213，无异常值）**。② 演进：no_boost Debug(49产物,跨架构) 5480 → boost 手工 -O2 4085 → boost CMake -O3 4052 → **no_boost CMake -O3 现货 4090（最好 3962）**，Debug→Release 提升 29%。③ **已累计排除 8 个因素**：跨架构复用产物、编译优化不足(已 -O3)、绑核位置(node0 最优)、isolcpus(无效有害)、L3 污染(停光 mock_exch 无改善)、测量工具开销(去 cout<<endl/static_pointer_cast 无改善)、ETF vs 现货口径(差 21ns)、网络配置(142 配置已生效)。④ **剩余与 142 的 3613ns 差约 480ns，只能在 `process_order` 组包业务代码**（SendMessage 异步、不含网络，4.0µs 几乎全是客户端本地组包+字段拷贝+::send）。⑤ 报数规则：波动 6% 必须给中位数/多次范围。",
       "target": "memory",
       "importance": "critical",
       "created_at": "2026-12-13T14:16:46.477Z",
-      "updated_at": "2026-12-13T14:16:46.477Z",
+      "updated_at": "2026-12-13T16:06:15.538Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-13T14:16:46.477Z"
+        "at": "2026-12-13T16:06:15.538Z"
       }
     },
     {
@@ -251,6 +251,18 @@
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
         "at": "2026-12-13T14:56:46.241Z"
+      }
+    },
+    {
+      "content": "gt_trunk 编译耗时：b2 vs CMake 全面对比（2026-12-13 定案，134 同源码全含 -g）：① **b2 debug（生产脚本 `b2 -j8` 现状）= 9286 s（2h34m）**；② **b2 release（`b2 -j32 release debug-symbols=on`，与 CMake 同参数同并发）= 4309 s（1h11m）**；③ **CMake Release -j32 = 3157 s（FW 1612 + DYS 1545）**。→ 同口径 CMake 快 **26.7%**；对生产脚本口径快 **2.94×**。**关键：b2 debug 实测是 `-O0 -fno-inline -g`，不是 CMake Release(-O3 -g) 的等价物**；与 CMake Release 对应的是 `b2 release`。CMake 更快的结构原因：b2 按组件串行调度（并发只在组件内），CMake 用全图 DAG 跨组件并行 + 巨型文件拆分 + 按大小降序派发。**CMake 侧 biz_framework 占 FW 编译量 94%（41730 s/1792 TU），优化重心必须放这里**。b2 测量必须每组件先 `rm -rf bin`（否则复用旧产物，msg_parser 只 3 s）。b2 有 4 个组件（biz_impl/agw/dxs/ors_impl）因本机 AMI 包与生产 AMI(20251017) 版本不同而链接失败（缺 azeroth/adk_3rd 符号），其耗时为下限。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-13T15:54:47.891Z",
+      "updated_at": "2026-12-13T15:54:47.891Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-13T15:54:47.891Z"
       }
     }
   ]
