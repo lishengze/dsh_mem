@@ -290,15 +290,15 @@
       }
     },
     {
-      "content": "42 服务器性能测试环境（2026-12-13 两次实测修正）：① 拓扑 node0=0-19,40-59（网卡 ens41f1np1 在此）、node1=20-39,60-79，L3=36MB 单 socket 共享，**默认无 isolcpus**。② 8 个 mock_exch_server 手工 nohup/setsid 启动（**无 systemd、无开机自启，重启即永久停服**），占 CPU 40/41/43/45/47，CPU40 常达 104%；重启前会有数百个活跃连接。启动命令存 `/tmp/restore_mockexch.sh`。③ **方案 A（isolcpus=managed_irq,domain,10-13 + nohz_full + rcu_nocbs）实测失败：4489ns 比基线 4212ns 慢 6.6%，已回滚**——说明绑核/隔离/E5 污染都不是瓶颈，且「mock_exch 污染 L3」假设被否证（无 mock_exch 时反而更慢）。④ mock_client 实测 P50 稳定在 4200~4500ns，`② 提交总耗时`=SendMessage 全程（**异步发送，不含网络往返**；49 侧 ping 往返 47µs 远大于此）。⑤ 关键环境坑：**42 是 UEFI 启动 + BLS 引导**，grub.cfg 在 `/boot/efi/EFI/centos/`，且 `/etc/default/grub` 改了不生效、必须改 `grub2-editenv` 的 `kernelopts`。备份在 `/root/isolcpus_backup_20261213_*`（含 ROLLBACK.sh）。",
+      "content": "42 服务器性能测试环境（2026-12-13 四次环境对比后定论）：① 拓扑 node0=0-19,40-59（网卡 ens41f1np1 在此）、node1=20-39,60-79，L3=36MB 单 socket，默认无 isolcpus。② 8 个 mock_exch_server 手工 nohup/setsid 启动（无 systemd、无自启，重启即停服；启动命令存 `/tmp/restore_mockexch.sh`）。③ **环境侧优化已穷尽，四种环境对比**：基线 4212ns / isolcpus v1(managed_irq,domain,10-13) 4489ns / 纯 isolcpus 10-17 时 4342.6ns / 回滚后 4345.6ns —— **isolcpus 无效甚至有害，`managed_irq,domain` 单是多加两词就差 146ns**。④ **两个假设被否证**：L3 污染（停光 mock_exch 反而更慢）、isolcpus 提速。⑤ 关键性质：`② 提交总耗时`=SendMessage 全程=4.3µs，**是异步发送**（49 侧 ping 往返 47µs 远大于它），所以是纯客户端开销，不含网络；再压缩只能改 `process_etf_order` 业务代码。⑥ **历史报告里从无 3.6~3.8µs 数据**（全是 1e18 量级未初始化内存值），该数字另有出处。⑦ 环境坑：42 是 UEFI+BLS 引导，`/etc/default/grub` 改了不生效，必须改 `grub2-editenv` 的 `kernelopts`；备份在 `/root/isolcpus*_backup_*`（含 ROLLBACK.sh）。",
       "target": "memory",
       "importance": "critical",
       "created_at": "2026-12-12T10:57:32.111Z",
-      "updated_at": "2026-12-13T09:41:07.664Z",
+      "updated_at": "2026-12-13T10:46:17.600Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-13T09:41:07.664Z"
+        "at": "2026-12-13T10:46:17.600Z"
       }
     }
   ]

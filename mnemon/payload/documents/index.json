@@ -3947,7 +3947,7 @@
       ],
       "createdAt": "2026-12-04T14:44:29.317Z",
       "updatedAt": "2026-12-04T14:44:29.317Z",
-      "lastAccessedAt": "2026-12-13T09:42:08.812Z",
+      "lastAccessedAt": "2026-12-13T10:47:18.252Z",
       "revision": 1,
       "contentHash": "1fa729a07505afd133d150e785d5cebad43c65f31fce5f79bf6052c1daba95aa",
       "sizeBytes": 6695,
@@ -4201,7 +4201,7 @@
       ],
       "createdAt": "2026-12-05T05:27:24.520Z",
       "updatedAt": "2026-12-05T05:27:24.520Z",
-      "lastAccessedAt": "2026-12-13T09:42:08.812Z",
+      "lastAccessedAt": "2026-12-13T10:47:18.252Z",
       "revision": 1,
       "contentHash": "54dcb34abb088eaefc41057ae5b19f4445353faa63a9cf93619ef287fd6928f3",
       "sizeBytes": 8737,
@@ -4439,7 +4439,7 @@
       ],
       "createdAt": "2026-12-06T08:54:41.996Z",
       "updatedAt": "2026-12-06T08:54:41.996Z",
-      "lastAccessedAt": "2026-12-06T09:43:41.698Z",
+      "lastAccessedAt": "2026-12-13T10:47:18.252Z",
       "revision": 1,
       "contentHash": "979ab668b4115afd5c0c6f298b7e06396d359b2d1cbbc2c511d5bc823337b6cd",
       "sizeBytes": 6739,
@@ -4651,10 +4651,32 @@
       ],
       "createdAt": "2026-12-13T09:42:33.368Z",
       "updatedAt": "2026-12-13T09:42:33.368Z",
-      "lastAccessedAt": "2026-12-13T09:42:33.368Z",
+      "lastAccessedAt": "2026-12-13T10:47:18.252Z",
       "revision": 1,
       "contentHash": "1b2eaf553fe7bc5eb742126ceb67a982d2a5328fbab02610bebeece101b804c8",
       "sizeBytes": 6350,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "7bb3b095-7963-4ff1-ac5b-2bd96f266c1a",
+      "title": "方案 A 二次尝试（纯 isolcpus=10-17）与四环境对比定论（2026-12-13）",
+      "description": "在 42 上对方案 A 的第二次实验：去掉 managed_irq,domain 只留纯 isolcpus=10-17，得 4342.6ns，仍慢于 4212ns 基线；四环境对比表、可复用判据「② 提交总耗时=SendMessage 异步、纯客户端开销」、以及环境侧优化已穷尽的结论。",
+      "status": "active",
+      "filename": "a-isolcpus-10-17-2026-12-13-7bb3b095.md",
+      "relativePath": "documents/active/a-isolcpus-10-17-2026-12-13-7bb3b095.md",
+      "sourcePaths": [
+        "svn_work/qfii/QFII-12_方案A二次尝试与结论收敛_20261213.md",
+        "svn_work/qfii/QFII-11_方案A_isolcpus隔离实测与回滚_20261213.md"
+      ],
+      "sessionIds": [
+        "9dfc4eca-9782-4456-94ea-df22d0dead27"
+      ],
+      "createdAt": "2026-12-13T10:47:36.602Z",
+      "updatedAt": "2026-12-13T10:47:36.602Z",
+      "lastAccessedAt": "2026-12-13T10:47:36.602Z",
+      "revision": 1,
+      "contentHash": "23b3c2770cfac384e9e1711fe9b12ee8523108f7d24518760a69da581c31c79b",
+      "sizeBytes": 4725,
       "memoryBodyIds": []
     }
   ]
