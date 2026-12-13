@@ -264,6 +264,18 @@
         "label": "lsz-nuc",
         "at": "2026-12-13T15:54:47.891Z"
       }
+    },
+    {
+      "content": "gt_trunk 编译优化：头文件前向声明改造 —— 组件级实测无收益，已回滚（2026-12-14）。做法：793 个含 boost/property_tree 的头里 527 个只当类型用，新增 tech/include/ptree_fwd_gt.h（前向声明 basic_ptree + ptree typedef，**刻意不写默认模板实参**否则与官方 ptree.hpp 冲突），替换 196 个头后全量编译 biz_framework 8 目标（1887 cpp, -j32）：**改造 1948 s vs 对照 1931 s，+0.9%（噪声内）**。归因：-O3 优化占 62% 而解析仅 25%；266 个真用 ptree 的头仍含完整头、138 个转换头仍带 xml_parser.hpp 把模板链拉回。已从备份完整恢复（ptree_fwd_gt 引用数=0）。**至此所有\"不动业务代码/不动编译参数\"的手段均实测完毕：拆巨型文件 ±0、头文件 fwd ±0、包含裁剪仅 3%、巨型函数不存在；唯一有效＝任务顺序（FW -4.4%）**。剩余空间只有降低模板内联强度（接口级重构，影响延迟，需业务评审+压测）。另：该轮构建曾因磁盘写满失败，清理 b2 源树内 bin/（约 51G）+ work_atp/b2（9.4G）后重跑。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-13T18:29:45.411Z",
+      "updated_at": "2026-12-13T18:29:45.411Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-13T18:29:45.411Z"
+      }
     }
   ]
 }
