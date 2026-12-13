@@ -264,6 +264,18 @@
         "label": "lsz-nuc",
         "at": "2026-12-13T12:49:33.852Z"
       }
+    },
+    {
+      "content": "GT API -O3 是性能关键（2026-12-14 用户纠正后实测定案）：① **我此前误判「CMakeLists 刻意剥离 -O3 不做优化」是错的**——`ute_api/CMakeLists.txt:31-34` 的 `string(REPLACE \"-O3\"/\"-O2\"/\"-DNDEBUG\" \"\")` 只是剥掉 CMake 默认值避免重复，**后面显式补回**：no_boost 在 188-201 的 Release 分支 `target_compile_options(... -ftemplate-depth-128 -g -Wall -std=c++11 -pthread -Wno-inline -finline-functions -O3 -DNDEBUG)`；boost 在 236 直接 `set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -O3 -DNDEBUG\")`（且 234 行注释明写「SendMessage 路径性能严重劣化，-O3 后应显著下降」）。**读 CMakeLists 必须看完整，不能只看第一个匹配**。② **判断 -O3 是否生效要看 `flags.make` 的 `CXX_FLAGS`，不要用 `objdump|grep ymm`**（-O3≠一定向量化，标量逻辑不产生 ymm，我因此误判）。③ **实测（42，taskset -c 4-7）**：no_boost CMake -O3 = **3914~4062ns（中位 3990，最好 3914.5）**；boost CMake -O3 = 4052；boost 手工 -O2 = 4085；no_boost Debug(49 产物) = 5480~5583。**no_boost -O3 最优，比 Debug 版提升 29%**，符合 142 文档 no_boost<boost 的结论。④ 构建要点：mock_client 加 `-DNO_BOOST_CLIENT`；42 无 python2.7 时**只注释 `add_custom_command` 的 `COMMAND` 行、保留 `OUTPUT`**（注整个 command 或 target 都会 Generate 失败）；**必须手工跑 `inject_perf_fields.py`** 注入 `api_arrive_time_ns` 等打点字段否则编译报错。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-13T13:43:29.174Z",
+      "updated_at": "2026-12-13T13:43:29.174Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-13T13:43:29.174Z"
+      }
     }
   ]
 }
