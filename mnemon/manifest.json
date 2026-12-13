@@ -2,7 +2,7 @@
   "format": "mnemonpack",
   "version": 1,
   "scope": "full",
-  "exportedAt": "2026-12-13T11:14:18.257Z",
+  "exportedAt": "2026-12-13T12:14:31.578Z",
   "source": {
     "plugin": "dsh-mnemon",
     "pluginVersion": "0.5.39"
@@ -16,14 +16,14 @@
     {
       "component": "runtime",
       "files": 3,
-      "bytes": 33238,
-      "items": 25
+      "bytes": 32552,
+      "items": 22
     },
     {
       "component": "documents",
-      "files": 184,
-      "bytes": 1522234,
-      "items": 183
+      "files": 186,
+      "bytes": 1538216,
+      "items": 185
     },
     {
       "component": "memory-spaces",
@@ -36,7 +36,7 @@
     "channel": "git",
     "branch": "mnemon-sync",
     "subdir": "mnemon/",
-    "pushedAt": "2026-12-13T11:14:18.257Z",
+    "pushedAt": "2026-12-13T12:14:31.578Z",
     "machine": {
       "id": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
       "label": "lsz-nuc",
@@ -257,6 +257,42 @@
         "target": "memory",
         "contentHash": "67d8d82741def8ed999a3b48e2bd5759b9cd9afb9c4cd19d6168b43fe6ef5017",
         "deletedAt": "2026-12-13T11:14:18.098Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "5d7b466baf202eaa2b05989fc56dce00ed86498c4a23e21dfaa97b13ea424977",
+        "deletedAt": "2026-12-13T12:14:31.410Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "d243f1e989b9f6b6b8093888ed22969e4b8acfcced77689f752e2c8e8194f49c",
+        "deletedAt": "2026-12-13T12:14:31.410Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "92e98633caf169769084e85384ebe09f1224f0560ea6380220586df24158327c",
+        "deletedAt": "2026-12-13T12:14:31.410Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "5717a352483e835e4146e11bd26d8ec0f2a249caeeba1ba5212c2832bf70cee6",
+        "deletedAt": "2026-12-13T12:14:31.410Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "fa268c139e9ca95fa68a19bf629eae700d69f2fec67258e3ef4d2e19c402d2f6",
+        "deletedAt": "2026-12-13T12:14:31.410Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "29227d6eb5dfe3c6d88d70635945fcbdd4362b6bc88bb62f83044562e5932a09",
+        "deletedAt": "2026-12-13T12:14:31.410Z",
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
       }
     ]

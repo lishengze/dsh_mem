@@ -230,75 +230,39 @@
       }
     },
     {
-      "content": "任务收尾三件套（用户强制规范）：1) 结论写入 svn_work/<编号>_<主题>_<日期>.md；2) 工作日志写入 work_log/<YYYYMMDD>.md；3) 可复用的经验教训写入 MEMORY.md（mnemon_runtime_memory target=memory）或对应知识库文档，不得遗漏。",
+      "content": "GT API 性能基线溯源（2026-12-13 定案）：① **用户所说的 3.6~3.8µs 出自 `svn_work/02-API侧性能优化/142_42_API性能测试_Onload加速对比_20261117.md`，是 `gw_api_no_boost` 变体（中位 3613ns）**；当前编译的 `gw_api_boost` 对应 3711ns。两套实现差异：no_boost 用 standalone asio 1.12.2（`api/include/asio/1_12_2/include`）+ `-DASIO_STANDALONE -DASIO_HEADER_ONLY -DNO_BOOST`，且 `ExternalMessagePtr` 是 **std::shared_ptr**（boost 版是 boost::shared_ptr）→ **库与客户端必须同变体编译，混用会 ABI 不匹配（实测慢 32%）**。② **`tcp_endpoint.h` 只有 trunk 有定时器优化**（39699B/12-02，收包热路径不再每包 2 次系统调用 timerfd_settime+epoll_ctl，改「只记录时刻」+ 独立看门狗 `handle_detect_timeout`，`deletion_timer` 按值捕获）；svn(33858B)/sit(26130B) 均未优化。**坑：svn 的 `.bak_20261208_timer` 与当前文件 diff=0，文件名误导，判断优化必须看 diff**。③ 142 号网络配置（`ethtool -C rx-usecs 0 tx-usecs 0` 拆单参数否则整条失败、32 个 IRQ 全绑 CPU4、停 irqbalance、`taskset -c 4-7`）**都是运行时设置，重启即丢**；恢复后实测中位 4085ns（此前 4345，改善约 250ns）。④ 复现 3613ns 必须用**完整 CMake 构建**（`gw_api_no_boost/ute_api/CMakeLists.txt` 同时编 ute_mock_client 与 ute_api），手工 g++ 拼装因 ABI 不匹配不可用。",
       "target": "memory",
       "importance": "critical",
-      "created_at": "2026-11-17T08:45:34.271Z",
-      "updated_at": "2026-11-17T08:45:34.271Z",
+      "created_at": "2026-12-13T11:21:03.622Z",
+      "updated_at": "2026-12-13T11:21:03.622Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-11-17T08:45:34.271Z"
+        "at": "2026-12-13T11:21:03.622Z"
       }
     },
     {
-      "content": "清理禁区补充（用户 2026-12-05 明确）：`~/.config/Code`（VS Code 配置/扩展数据，约 2.4G）与 `~/.chat`（约 4.9G）**必须保留，不得清理**——即使磁盘紧张也不动这两项。已确认二者完好未被删除。",
+      "content": "gt_trunk 编译优化实测结论（2026-12-13，134/x86，Release，参数与 b2 一致）：① **拆巨型生成文件无墙钟收益**——messages_atp_te.cpp(771 s)+messages_agw_external.cpp(430 s) 各拆 8 个等价 TU 后，FW 1686 s vs 基线 1689 s、DYS 1555 vs 1551；因为拆分不减少总工作量（44312 vs 44398 s），而墙钟≈工作量÷并发（25.5/32）。改造保留（消除单文件拖尾风险）。② **任务顺序（按文件大小降序派发）有效**：7 处 CMakeLists 注入 `_gt_sort_src_desc_by_size()`（只重排 SRC_FILES），**FW 1689→1612 s（−4.4%）**，尾部 20% 平均并发 3.6→11.2；DYS 仅 1551→1545（业务库文件大小趋同）。两仓合计 3240→3157 s（−2.6%）。③ **归因**：-ftime-report 显示最热文件 62% 在 -O3 优化+代码生成、25% 解析；空 TU 只含 1.9 MB 生成头=3 s；最热文件最大函数仅 344 行（巨型函数假设否定）；1345 个包含 messages_atp_te.h 的 TU 里仅 38 个未使用（裁剪空间 3%，多为测试）。→ 调度类红利接近用尽（上限约 13%），再提速只能减总工作量（生成头按消息拆分/逐文件改造，高业务风险）。",
       "target": "memory",
       "importance": "critical",
-      "created_at": "2026-12-05T04:06:41.362Z",
-      "updated_at": "2026-12-05T04:06:41.362Z",
+      "created_at": "2026-12-13T11:25:25.272Z",
+      "updated_at": "2026-12-13T11:25:25.272Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-05T04:06:41.362Z"
+        "at": "2026-12-13T11:25:25.272Z"
       }
     },
     {
-      "content": "gt_trunk 编译优化关键发现（2026-12-12）：把 CMake 编译选项对齐到 b2（补 -g/-Wall/-Wno-inline/-finline-functions/-ftemplate-depth-128/-std=c++11 后），**DYS clean 全量从 1285.39 s 涨到 1559.69 s（+274.3 s，+21.3%）**，其中 **-g 是主因**（每个 TU 生成完整调试信息，agw 577 个 TU、biz_impl 43 个库）。-O3/-pthread/-fPIC 两侧本来就有、不产生增量。处理方向：在 Release 选项块加 -DRELEASE_DEBUG_SYMBOL 开关（默认 ON 保持与 b2 一致），本地追速度时才关。-j32 vs -j8 对比用户已取消，不做。",
+      "content": "GT API no_boost 变体构建（2026-12-13 实测定案）：① **正确做法是给同一个 ute_mock_client 源码加 `-DNO_BOOST_CLIENT`**（`perf_runner.cpp:4-12` 有 `#if defined(NO_BOOST_CLIENT)` → `std::dynamic_pointer_cast`，否则 `boost::dynamic_pointer_cast`），**不要另找 no_boost 版 mock_client（不存在）**。② 49 的 `api/gw_api_no_boost/build/` 有现成 4 个 .so（libagwapi_no_boost 21M、libagw_external_msg 61M、libmsg_proto 2.8M、libagw_ute_api_no_boost 28M），但**是 x86-64**（49 是 aarch64）→ 必须拷到 42 链接；链接还需补 `-lboost_chrono -lboost_date_time`。③ **这些现成 .so 是 Debug 构建**（`CMAKE_BUILD_TYPE=Debug`、objdump 查 ymm/vmovdqu=0），实测 no_boost 5680ns 比 boost 4085ns 更慢；**测性能前必须确认产物是 Release**。④ **`gw_api_no_boost/api/src` 源码不完整**：`agw_client.h` 声明 5 个 `SendMessage` 重载但 `agw_client.cpp` 只实现 4 个（缺 `std::shared_ptr<mp::RootPacket>` 版），手工用「18 个 api cpp + gw_external_message.cpp」建的 .so 链接必失败；原版 28M .so 含该符号说明完整构建还经 `add_subdirectory` 带入其他子模块。⑤ **当前最优 = boost 变体 + 142 号网络配置 = 4085ns**（稳定可复现）；复现 142 的 3613ns 需在 49 的 build/ 用 `cmake -DCMAKE_BUILD_TYPE=Release .. && make -j32` 完整重建。",
       "target": "memory",
       "importance": "critical",
-      "created_at": "2026-12-11T17:24:01.895Z",
-      "updated_at": "2026-12-11T17:24:01.895Z",
+      "created_at": "2026-12-13T11:39:31.158Z",
+      "updated_at": "2026-12-13T11:39:31.158Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-11T17:24:01.895Z"
-      }
-    },
-    {
-      "content": "gt_trunk 编译优化终态约定（2026-12-12 用户两条硬约束）：① **CMake 编译/链接参数必须与 b2 完全一致**，否则优化无意义；② 优化只针对**全量编译**（生产打包不做增量），增量重编耗时不能当收益。b2 的 Jamroot 写死 `<debug-symbols>on`，故 b2 Release 自带 `-g`，**不能用\"去 -g 换速度\"当优化手段**（RELEASE_DEBUG_SYMBOL 开关已取消）。全量 Release 权威基线（排除 api/fte，-j32）：FW 1939 cpp/1689.00 s（install 18.55 s）+ DYS 1259 cpp/1551.39 s = 3198 cpp/3240.39 s。已完全一致的组件：msg_parser / gw_framework/gw / gw_external_msg/V1 / tech / gw_impl/dxs；loginserver 的 entry_wrapper+gtjautil64 不能去掉（Encode 未定义，b2 疑似经 libtest.so 间接带入）。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-11T22:55:45.940Z",
-      "updated_at": "2026-12-11T22:55:45.940Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-11T22:55:45.940Z"
-      }
-    },
-    {
-      "content": "测试 ARM 编译机 91 实测（2026-12-12，插桩全量统计）：**同并发下 ARM 单文件成本是 x86 的 1.84 倍**（-j32：ARM 42.0 s/文件、81754 s 总耗时、墙钟 3072 s；x86/134 22.9 s/文件、44398 s、1687 s）；**ARM 上堆并发反噬**——-j128 单文件涨到 163 s（×3.9，内存带宽/LLC 打满），128 核只比 32 并发快 1.6%（3122 vs 3072 s），外推最优点在 -j48~64（约 2200~2400 s，仍慢于 x86）。教训：单文件对比会被长尾样本误导（messages_atp_te_part_1 在 ARM 109 s vs x86 113 s），必须用串行总耗时/单文件均值/并发曲线判据。结论：主力编译继续用 134（x86/32 核），91 作多平台验证机。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-12T09:36:02.527Z",
-      "updated_at": "2026-12-12T10:58:28.669Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-12T10:58:28.669Z"
-      }
-    },
-    {
-      "content": "42 服务器性能测试环境（2026-12-13 四次环境对比后定论）：① 拓扑 node0=0-19,40-59（网卡 ens41f1np1 在此）、node1=20-39,60-79，L3=36MB 单 socket，默认无 isolcpus。② 8 个 mock_exch_server 手工 nohup/setsid 启动（无 systemd、无自启，重启即停服；启动命令存 `/tmp/restore_mockexch.sh`）。③ **环境侧优化已穷尽，四种环境对比**：基线 4212ns / isolcpus v1(managed_irq,domain,10-13) 4489ns / 纯 isolcpus 10-17 时 4342.6ns / 回滚后 4345.6ns —— **isolcpus 无效甚至有害，`managed_irq,domain` 单是多加两词就差 146ns**。④ **两个假设被否证**：L3 污染（停光 mock_exch 反而更慢）、isolcpus 提速。⑤ 关键性质：`② 提交总耗时`=SendMessage 全程=4.3µs，**是异步发送**（49 侧 ping 往返 47µs 远大于它），所以是纯客户端开销，不含网络；再压缩只能改 `process_etf_order` 业务代码。⑥ **历史报告里从无 3.6~3.8µs 数据**（全是 1e18 量级未初始化内存值），该数字另有出处。⑦ 环境坑：42 是 UEFI+BLS 引导，`/etc/default/grub` 改了不生效，必须改 `grub2-editenv` 的 `kernelopts`；备份在 `/root/isolcpus*_backup_*`（含 ROLLBACK.sh）。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-12T10:57:32.111Z",
-      "updated_at": "2026-12-13T10:46:17.600Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-13T10:46:17.600Z"
+        "at": "2026-12-13T11:39:31.158Z"
       }
     }
   ]
