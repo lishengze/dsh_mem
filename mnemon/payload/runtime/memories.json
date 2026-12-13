@@ -230,51 +230,27 @@
       }
     },
     {
-      "content": "gt_trunk b2 生产基线测量要点（2026-12-13）：① **`tools/script/compile_b2.sh` 构建的是 b2 debug 变体**（`b2 -j ${CPUS}` 无 release；Jamroot 只有 `<debug-symbols>on` 无 `<variant>` → b2 默认 debug，产物在 `bin/gcc-4.8.5/debug/threading-multi/`），与 CMake Release 不可直接比，需另测 `b2 -j8 release debug-symbols=on` 才可比。② **b2 会复用历史 bin 产物**，测量前必须每组件 `rm -rf bin`，否则 msg_parser 只要 3 s（假快）。③ 脚本：`/home/lsz/code/b2_run.sh <debug|release>`，组件顺序照抄生产脚本（17 个，含 api）。④ 截至 12-13 晚 debug 进度：msg_parser 3 s / tech 6 s / Common 178 s / biz_framework 进行中(>75 min)。",
+      "content": "GT API 性能最终基线（2026-12-14 定案）：① **最优 = no_boost CMake -O3，`taskset -c 4-7`，P50 中位 4050~4070ns，最好单次 3886ns**（10 次跨度 3886~4150，波动 6.8%）。② 演进：no_boost Debug(49产物) 5480 → boost 手工 -O2 4085 → boost CMake -O3 4052 → **no_boost CMake -O3 4050（最好 3886）**，提升 29%。③ **三个外因假设全部被对照实验排除**：停 mock_exch 后均值 4041.0 vs 4040.9（几乎不动，L3 假设再次失败）；移除热循环里的 `[PERF-DEBUG] cout<<endl`（endl 强制 flush）与 `dynamic_pointer_cast`→`static_pointer_cast` 无改善；mock_client 用完整 Release flags 持平。**故 4.0µs 是 `process_etf_order` 的真实开销，剩余差距在业务代码（组包/序列化/字段拷贝），不在环境/测量/编译**。④ `③::send()` 实测 0，印证耗时不在内核切换而在组包+doorbell。⑤ **报数规则：波动 6.8% 下单次不可信，必须给中位数或多次范围**，不能拿最好单次当结论。",
       "target": "memory",
       "importance": "critical",
-      "created_at": "2026-12-13T12:22:20.956Z",
-      "updated_at": "2026-12-13T12:22:20.956Z",
+      "created_at": "2026-12-13T14:16:46.477Z",
+      "updated_at": "2026-12-13T14:16:46.477Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-13T12:22:20.956Z"
+        "at": "2026-12-13T14:16:46.477Z"
       }
     },
     {
-      "content": "gt_trunk 编译优化 - 模板实例化探测（2026-12-13）：跨 1946 个 .o 统计重复 weak 符号 = 32229 种；`boost::property_tree::json_parser` 系列单符号出现在 **1170~1171** 个 TU、`mp::Factory<Message,j,FactoryClass1>::Instance()` 的 lambda 在 **1720** 个、`boost::throw_exception<lock_error>` 在 **1754** 个 → 模板跨 TU 重复实例化是真实开销。根因：`messages_atp_te.h`(1.9 MB，被 2001 个文件包含) 里 `#include \"boost/property_tree/json_parser.hpp\"`（该头第 14 行注释就写着\"华锐改造之后放到了源文件\"）。验证：生成头 0 处 ptree 成员访问（932 处均为参数类型）→ 可换 `ptree_fwd.hpp`。**但 A/B 实测仅 −2.1%（crc_engine 142→139 s）**，因为全仓有 **785 个头文件**直接包含 boost/property_tree，单点替换会被其他链路拉回。要做得批量改 785 处才有效。",
+      "content": "GT API 性能测试口径（2026-12-14 用户指正后定案）：① **api 侧性能测试必须用现货（`AgwMsgCashAuctionOrder`），不是 ETF（`AgwMsgETFRedemptionOrder`）**。配置 `test_config_sz_perf_multi10.json`（name=「深圳现货 多实例(10) SendMessage 性能测试」，`biz_type=1`）是 api 侧现货；改成单实例用 `api_instance_count=1` + `cpu_id=5` 即可。② **`test_config_sz_fill_perf.json` 的 `fill` 是 ETF 申报填充，不是\"填充委托\"** —— 它的 name 明写「FTE 深圳市场 **ETF** 成交回报性能测试」，走 `run_etf_benchmark`。同理 `test_config_sh_cpp_perf.json` 也是 ETF。**测试前必须读 name 字段和 biz_type，不能只看文件名**。③ **`test_config_sz_capture*.json` 是柜台内部抓包（包1→包2），不是 api 侧**，别混用。④ **实测对比**：现货单实例（5000 笔，taskset -c 4-7）P50 最小 3982.9、中位 4109.6；ETF（10000 笔）最小 3886.2、中位 4069.1 —— **差异 <50ns**，所以 ETF/现货不是之前 400ns 差距的主因，但口径必须改成现货。⑤ **报告文件名会自动加市场后缀**：`report_file` 配 `perf_spot_single_report.txt`，实际输出 `perf_spot_single_report_sz.txt`，取报告要用 glob 或先 ls 目录。",
       "target": "memory",
       "importance": "critical",
-      "created_at": "2026-12-13T12:22:25.875Z",
-      "updated_at": "2026-12-13T12:22:25.875Z",
+      "created_at": "2026-12-13T14:56:46.241Z",
+      "updated_at": "2026-12-13T14:56:46.241Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-13T12:22:25.875Z"
-      }
-    },
-    {
-      "content": "GT API no_boost 在 42 上 Release 完整构建（2026-12-13 定案）：① **必须 42（x86）上编，49 是 aarch64 且其 build/ 是 Debug+x86，跨机跨架构都不可用**。② mock_client 加 `-DNO_BOOST_CLIENT` 即可适配 no_boost（perf_runner.cpp:4-12 有该宏分支）。③ **42 上 CMake 完整构建已成功**（msg_proto/agw_external_msg/agw_ute_api_no_boost 全部 Built target），前置：补 `ute_api/` 目录、`mkdir -p work_atp/lib` 与 `work_atp/gw_framework/gw_fw/lib`（仅供存在性检查）、`boost-1-62_gcc-4-8-5_static_hidden` 软链到 `work_lib/boost_1_62_0_out/stage/lib`、补 `gw_external_msg/V2/buildmsg/agw_external.xml`（打包 `--exclude='build*'` 会误排 `buildmsg/`）。④ **42 无 python2.7**：注释 `gw_external_msg/V2/CMakeLists.txt` 的 `add_custom_command`（CMake 注释符是 `#`；注释 `add_custom_target` 会导致 Generate 失败），用 49 预生成的 `messages_agw_external.cpp/h`，**但必须手工补跑 `inject_perf_fields.py`** 否则缺 `api_arrive_time_ns` 编译报错。⑤ **关键：`ute_api/CMakeLists.txt:31-34` 刻意 `string(REPLACE \"-O3\"/\"-O2\"/\"-DNDEBUG\" \"\")` 剥离优化**，故 `CMAKE_BUILD_TYPE=Release` 不带 -O3（objdump ymm=0），`-DCMAKE_CXX_FLAGS=\"-O3\"` 也被清掉 → **142 的 3613ns 很可能出自 b2/Jamroot 路径，CMake 复现不了**。⑥ **当前最优 = boost + 142 网络配置 = 4085ns**（no_boost Release 自建实测 5480~5583 反而更慢）。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-13T12:49:33.852Z",
-      "updated_at": "2026-12-13T12:49:33.852Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-13T12:49:33.852Z"
-      }
-    },
-    {
-      "content": "GT API -O3 是性能关键（2026-12-14 用户纠正后实测定案）：① **我此前误判「CMakeLists 刻意剥离 -O3 不做优化」是错的**——`ute_api/CMakeLists.txt:31-34` 的 `string(REPLACE \"-O3\"/\"-O2\"/\"-DNDEBUG\" \"\")` 只是剥掉 CMake 默认值避免重复，**后面显式补回**：no_boost 在 188-201 的 Release 分支 `target_compile_options(... -ftemplate-depth-128 -g -Wall -std=c++11 -pthread -Wno-inline -finline-functions -O3 -DNDEBUG)`；boost 在 236 直接 `set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -O3 -DNDEBUG\")`（且 234 行注释明写「SendMessage 路径性能严重劣化，-O3 后应显著下降」）。**读 CMakeLists 必须看完整，不能只看第一个匹配**。② **判断 -O3 是否生效要看 `flags.make` 的 `CXX_FLAGS`，不要用 `objdump|grep ymm`**（-O3≠一定向量化，标量逻辑不产生 ymm，我因此误判）。③ **实测（42，taskset -c 4-7）**：no_boost CMake -O3 = **3914~4062ns（中位 3990，最好 3914.5）**；boost CMake -O3 = 4052；boost 手工 -O2 = 4085；no_boost Debug(49 产物) = 5480~5583。**no_boost -O3 最优，比 Debug 版提升 29%**，符合 142 文档 no_boost<boost 的结论。④ 构建要点：mock_client 加 `-DNO_BOOST_CLIENT`；42 无 python2.7 时**只注释 `add_custom_command` 的 `COMMAND` 行、保留 `OUTPUT`**（注整个 command 或 target 都会 Generate 失败）；**必须手工跑 `inject_perf_fields.py`** 注入 `api_arrive_time_ns` 等打点字段否则编译报错。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-13T13:43:29.174Z",
-      "updated_at": "2026-12-13T13:43:29.174Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-13T13:43:29.174Z"
+        "at": "2026-12-13T14:56:46.241Z"
       }
     }
   ]
