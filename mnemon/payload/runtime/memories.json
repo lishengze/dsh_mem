@@ -290,15 +290,15 @@
       }
     },
     {
-      "content": "42 服务器性能测试环境（2026-12-13 实测）：① 拓扑 node0=0-19,40-59（网卡 ens41f1np1 在此）、node1=20-39,60-79，L3=36MB 两 node 共享（单 socket），无 isolcpus。② **5 个遗留 mock_exch_server 已跑 7~11 天，占 CPU 40/41/43/45/47，其中 CPU40 达 104%（超线程超载）**，合计 240.8%；其中 2 条活跃连接来自 49（39142←:55037、39143←:55515），属 FTE 测试链路**不能贸然杀**。③ 0-19 段本身极干净（无用户进程、CPU10-16 中断<10 次/秒），绑核已到物理极限。④ 因此 mock_client 实测 P50 稳定在 4150~4308ns，比历史 3.6~3.8µs 高约 9%，**根因是 mock_exch 持续冲刷共享 L3**——绑核只能解决 CPU 抢占，解决不了缓存竞争（判据：提升 nice/chrt 优先级无效即为此）。⑤ 绑核结论：node0 空闲段 CPU10/12 最优，node1 跨 NUMA 反而 +1300ns 更差。",
+      "content": "42 服务器性能测试环境（2026-12-13 两次实测修正）：① 拓扑 node0=0-19,40-59（网卡 ens41f1np1 在此）、node1=20-39,60-79，L3=36MB 单 socket 共享，**默认无 isolcpus**。② 8 个 mock_exch_server 手工 nohup/setsid 启动（**无 systemd、无开机自启，重启即永久停服**），占 CPU 40/41/43/45/47，CPU40 常达 104%；重启前会有数百个活跃连接。启动命令存 `/tmp/restore_mockexch.sh`。③ **方案 A（isolcpus=managed_irq,domain,10-13 + nohz_full + rcu_nocbs）实测失败：4489ns 比基线 4212ns 慢 6.6%，已回滚**——说明绑核/隔离/E5 污染都不是瓶颈，且「mock_exch 污染 L3」假设被否证（无 mock_exch 时反而更慢）。④ mock_client 实测 P50 稳定在 4200~4500ns，`② 提交总耗时`=SendMessage 全程（**异步发送，不含网络往返**；49 侧 ping 往返 47µs 远大于此）。⑤ 关键环境坑：**42 是 UEFI 启动 + BLS 引导**，grub.cfg 在 `/boot/efi/EFI/centos/`，且 `/etc/default/grub` 改了不生效、必须改 `grub2-editenv` 的 `kernelopts`。备份在 `/root/isolcpus_backup_20261213_*`（含 ROLLBACK.sh）。",
       "target": "memory",
       "importance": "critical",
       "created_at": "2026-12-12T10:57:32.111Z",
-      "updated_at": "2026-12-12T10:57:32.111Z",
+      "updated_at": "2026-12-13T09:41:07.664Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-12T10:57:32.111Z"
+        "at": "2026-12-13T09:41:07.664Z"
       }
     }
   ]
