@@ -230,51 +230,15 @@
       }
     },
     {
-      "content": "GT API 性能最终基线（2026-12-14 现货口径 15 次定案）：① **当前最优 = no_boost CMake -O3 + 现货单实例 + `taskset -c 4-7` + 5000 笔，P50 中位 4090.7ns、最小 3962.2ns、波动 6.3%（3962~4213，无异常值）**。② 演进：no_boost Debug(49产物,跨架构) 5480 → boost 手工 -O2 4085 → boost CMake -O3 4052 → **no_boost CMake -O3 现货 4090（最好 3962）**，Debug→Release 提升 29%。③ **已累计排除 8 个因素**：跨架构复用产物、编译优化不足(已 -O3)、绑核位置(node0 最优)、isolcpus(无效有害)、L3 污染(停光 mock_exch 无改善)、测量工具开销(去 cout<<endl/static_pointer_cast 无改善)、ETF vs 现货口径(差 21ns)、网络配置(142 配置已生效)。④ **剩余与 142 的 3613ns 差约 480ns，只能在 `process_order` 组包业务代码**（SendMessage 异步、不含网络，4.0µs 几乎全是客户端本地组包+字段拷贝+::send）。⑤ 报数规则：波动 6% 必须给中位数/多次范围。",
+      "content": "体系文件入库两条硬约束（2026-12-14 实测踩坑）：① **`git commit -am` 的 `-a` 只 stage 已跟踪文件的修改/删除，不会 add 未跟踪的新文件** —— 我连续多轮用 `-am` 提交\"新增文档\"，结果 QFII-09~18、08-编译耗时优化/382~386、work_log/20261212~14、split_gen.py 全部一直没入库（`git status` 显示 `??`）。**新建文档必须显式 `git add`（或 `git add -A`）后再提交**，否则文档只在工作区、随时可能丢。② **bash 双引号里写 `git commit -m \"...\"` 时，消息中的反引号会被命令替换执行** —— 我写了 `git commit -am` 的反引号，导致 stderr 报 `error: switch 'm' 需要一个值` 且提交信息里那句话被吞成空白。**commit 消息用单引号包裹，或避免反引号**。",
       "target": "memory",
       "importance": "critical",
-      "created_at": "2026-12-13T14:16:46.477Z",
-      "updated_at": "2026-12-13T16:06:15.538Z",
+      "created_at": "2026-12-14T02:03:54.135Z",
+      "updated_at": "2026-12-14T02:03:54.135Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-13T16:06:15.538Z"
-      }
-    },
-    {
-      "content": "GT API 性能测试口径（2026-12-14 用户指正后定案）：① **api 侧性能测试必须用现货（`AgwMsgCashAuctionOrder`），不是 ETF（`AgwMsgETFRedemptionOrder`）**。配置 `test_config_sz_perf_multi10.json`（name=「深圳现货 多实例(10) SendMessage 性能测试」，`biz_type=1`）是 api 侧现货；改成单实例用 `api_instance_count=1` + `cpu_id=5` 即可。② **`test_config_sz_fill_perf.json` 的 `fill` 是 ETF 申报填充，不是\"填充委托\"** —— 它的 name 明写「FTE 深圳市场 **ETF** 成交回报性能测试」，走 `run_etf_benchmark`。同理 `test_config_sh_cpp_perf.json` 也是 ETF。**测试前必须读 name 字段和 biz_type，不能只看文件名**。③ **`test_config_sz_capture*.json` 是柜台内部抓包（包1→包2），不是 api 侧**，别混用。④ **实测对比**：现货单实例（5000 笔，taskset -c 4-7）P50 最小 3982.9、中位 4109.6；ETF（10000 笔）最小 3886.2、中位 4069.1 —— **差异 <50ns**，所以 ETF/现货不是之前 400ns 差距的主因，但口径必须改成现货。⑤ **报告文件名会自动加市场后缀**：`report_file` 配 `perf_spot_single_report.txt`，实际输出 `perf_spot_single_report_sz.txt`，取报告要用 glob 或先 ls 目录。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-13T14:56:46.241Z",
-      "updated_at": "2026-12-13T14:56:46.241Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-13T14:56:46.241Z"
-      }
-    },
-    {
-      "content": "gt_trunk 编译耗时：b2 vs CMake 全面对比（2026-12-13 定案，134 同源码全含 -g）：① **b2 debug（生产脚本 `b2 -j8` 现状）= 9286 s（2h34m）**；② **b2 release（`b2 -j32 release debug-symbols=on`，与 CMake 同参数同并发）= 4309 s（1h11m）**；③ **CMake Release -j32 = 3157 s（FW 1612 + DYS 1545）**。→ 同口径 CMake 快 **26.7%**；对生产脚本口径快 **2.94×**。**关键：b2 debug 实测是 `-O0 -fno-inline -g`，不是 CMake Release(-O3 -g) 的等价物**；与 CMake Release 对应的是 `b2 release`。CMake 更快的结构原因：b2 按组件串行调度（并发只在组件内），CMake 用全图 DAG 跨组件并行 + 巨型文件拆分 + 按大小降序派发。**CMake 侧 biz_framework 占 FW 编译量 94%（41730 s/1792 TU），优化重心必须放这里**。b2 测量必须每组件先 `rm -rf bin`（否则复用旧产物，msg_parser 只 3 s）。b2 有 4 个组件（biz_impl/agw/dxs/ors_impl）因本机 AMI 包与生产 AMI(20251017) 版本不同而链接失败（缺 azeroth/adk_3rd 符号），其耗时为下限。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-13T15:54:47.891Z",
-      "updated_at": "2026-12-13T15:54:47.891Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-13T15:54:47.891Z"
-      }
-    },
-    {
-      "content": "gt_trunk 编译优化：头文件前向声明改造 —— 组件级实测无收益，已回滚（2026-12-14）。做法：793 个含 boost/property_tree 的头里 527 个只当类型用，新增 tech/include/ptree_fwd_gt.h（前向声明 basic_ptree + ptree typedef，**刻意不写默认模板实参**否则与官方 ptree.hpp 冲突），替换 196 个头后全量编译 biz_framework 8 目标（1887 cpp, -j32）：**改造 1948 s vs 对照 1931 s，+0.9%（噪声内）**。归因：-O3 优化占 62% 而解析仅 25%；266 个真用 ptree 的头仍含完整头、138 个转换头仍带 xml_parser.hpp 把模板链拉回。已从备份完整恢复（ptree_fwd_gt 引用数=0）。**至此所有\"不动业务代码/不动编译参数\"的手段均实测完毕：拆巨型文件 ±0、头文件 fwd ±0、包含裁剪仅 3%、巨型函数不存在；唯一有效＝任务顺序（FW -4.4%）**。剩余空间只有降低模板内联强度（接口级重构，影响延迟，需业务评审+压测）。另：该轮构建曾因磁盘写满失败，清理 b2 源树内 bin/（约 51G）+ work_atp/b2（9.4G）后重跑。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-13T18:29:45.411Z",
-      "updated_at": "2026-12-13T18:29:45.411Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-13T18:29:45.411Z"
+        "at": "2026-12-14T02:03:54.135Z"
       }
     }
   ]
