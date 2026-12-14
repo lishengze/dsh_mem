@@ -2,7 +2,7 @@
   "format": "mnemonpack",
   "version": 1,
   "scope": "full",
-  "exportedAt": "2026-12-14T03:17:23.530Z",
+  "exportedAt": "2026-12-14T05:24:55.091Z",
   "source": {
     "plugin": "dsh-mnemon",
     "pluginVersion": "0.5.39"
@@ -36,11 +36,11 @@
     "channel": "git",
     "branch": "mnemon-sync",
     "subdir": "mnemon/",
-    "pushedAt": "2026-12-14T03:17:23.530Z",
+    "pushedAt": "2026-12-14T05:24:55.091Z",
     "machine": {
-      "id": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-      "label": "lsz-nuc",
-      "createdAt": "2026-11-03T05:22:55.603Z"
+      "id": "f7b9a25f-f408-4252-8631-7dd633082547",
+      "label": "lsz-utu",
+      "createdAt": "2026-11-03T04:52:14.040Z"
     },
     "tombstones": [
       {
@@ -195,24 +195,6 @@
       },
       {
         "target": "memory",
-        "contentHash": "fcffc803b72112ac23af2d5e39ed1dd669d7ad771dfd4c46a1f8153485621482",
-        "deletedAt": "2026-12-10T11:28:36.978Z",
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
-      },
-      {
-        "target": "memory",
-        "contentHash": "2da001856055cea1eed4e04562067f6fc9a59dffa730de97040ae3efb483bce3",
-        "deletedAt": "2026-12-10T11:28:36.978Z",
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
-      },
-      {
-        "target": "memory",
-        "contentHash": "b6975ce9fa539c864db4f707c50ab00b7efc7339bc4849fc8ed9dc4cc0401d5e",
-        "deletedAt": "2026-12-10T11:28:36.978Z",
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
-      },
-      {
-        "target": "memory",
         "contentHash": "cfdc5c5dc10dd2a3760dbe8283cbe57ed96c304125d869528eaa4389371df3e4",
         "deletedAt": "2026-12-11T17:33:25.416Z",
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
@@ -257,18 +239,6 @@
         "target": "memory",
         "contentHash": "67d8d82741def8ed999a3b48e2bd5759b9cd9afb9c4cd19d6168b43fe6ef5017",
         "deletedAt": "2026-12-13T11:14:18.098Z",
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
-      },
-      {
-        "target": "memory",
-        "contentHash": "5d7b466baf202eaa2b05989fc56dce00ed86498c4a23e21dfaa97b13ea424977",
-        "deletedAt": "2026-12-13T12:14:31.410Z",
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
-      },
-      {
-        "target": "memory",
-        "contentHash": "d243f1e989b9f6b6b8093888ed22969e4b8acfcced77689f752e2c8e8194f49c",
-        "deletedAt": "2026-12-13T12:14:31.410Z",
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
       },
       {
@@ -366,6 +336,36 @@
         "contentHash": "edf03398c0aef036f454094b5f6334471f9571191c77ae026a64a53aea8e740f",
         "deletedAt": "2026-12-14T02:17:08.396Z",
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "fcffc803b72112ac23af2d5e39ed1dd669d7ad771dfd4c46a1f8153485621482",
+        "deletedAt": "2026-12-14T05:24:55.091Z",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547"
+      },
+      {
+        "target": "memory",
+        "contentHash": "2da001856055cea1eed4e04562067f6fc9a59dffa730de97040ae3efb483bce3",
+        "deletedAt": "2026-12-14T05:24:55.091Z",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547"
+      },
+      {
+        "target": "memory",
+        "contentHash": "b6975ce9fa539c864db4f707c50ab00b7efc7339bc4849fc8ed9dc4cc0401d5e",
+        "deletedAt": "2026-12-14T05:24:55.091Z",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547"
+      },
+      {
+        "target": "memory",
+        "contentHash": "5d7b466baf202eaa2b05989fc56dce00ed86498c4a23e21dfaa97b13ea424977",
+        "deletedAt": "2026-12-14T05:24:55.091Z",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547"
+      },
+      {
+        "target": "memory",
+        "contentHash": "d243f1e989b9f6b6b8093888ed22969e4b8acfcced77689f752e2c8e8194f49c",
+        "deletedAt": "2026-12-14T05:24:55.091Z",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547"
       }
     ]
   }
