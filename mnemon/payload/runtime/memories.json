@@ -116,8 +116,8 @@
       "created_at": "2026-11-06T15:34:42.347Z",
       "updated_at": "2026-11-06T15:34:42.347Z",
       "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-06T15:34:42.347Z"
       }
     },
@@ -128,69 +128,9 @@
       "created_at": "2026-11-09T10:02:28.905Z",
       "updated_at": "2026-11-09T10:02:28.905Z",
       "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-09T10:02:28.905Z"
-      }
-    },
-    {
-      "content": "DSE 联调关键事实（2026-11-12 实测，gt_trunk/trunk）：① dse \"exit=157/170\" 根因是 fte/dse/CMakeLists.txt 的 GLOB_RECURSE 把残留 dse/build/ 下 CMake 自检 CompilerIdCXX.cpp 的假 main 链进 exe，顶掉 libaaf.so 的框架 main（自检：nm -D dse | grep -w main 应为 U）；已改为 EXCLUDE REGEX \"/build(_cmake)?/\"。② dse 必须设 ATP_CFG=<dse.xml 目录>（放 cwd 无效）；ute 必须设 RUN_DIR/UTE_LIB_PATH 指分支目录（run_trunk，env.sh 默认是 ${WORK_ROOT}/run）+ ATP_CFG=$RUN_DIR/etf_test_sh/cfg + ATP_DATA=$RUN_DIR/etf_test_sh。③ 委托被 FTE 拒绝 \"order req length 106 too short\" 的根因：API gw_head.h 的 TradeOrderReq 缺 policy_id，FTE TradeOrderReqLayout=108 而 API 组包 106；补 uint16 policy_id 后体长 108。已补法后 GW 用例 5/5 PASS。④ dse_deps 需用 ATP 现构建的 libabf_util/biz_msg/tech/msg_proto（旧库缺 26 个 Pkt* vtable），干净重链后 ldd -r 未定义符号=0。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-11-12T03:20:58.065Z",
-      "updated_at": "2026-11-12T03:20:58.065Z",
-      "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
-        "at": "2026-11-12T03:20:58.065Z"
-      }
-    },
-    {
-      "content": "本机（lsz 开发机）git 访问 GitHub 走代理的**全局**方案（2026-11-26 落地）：直连 22/443 均不通，只有 HTTP 代理 172.16.0.11:3128 可达，且该代理**只放行 CONNECT 443、拒绝 22**；HTTPS 路线无可用凭据（credential.helper=manager-core 但未安装）。故写入 `~/.ssh/config`（0600，此前无此文件）：`Host github.com` → HostName ssh.github.com / Port 443 / User git / ProxyCommand `corkscrew 172.16.0.11 3128 %h %p` / StrictHostKeyChecking accept-new / ConnectTimeout 15（另有一条同样的 `Host ssh.github.com` 块）。这样所有仓库的 `git@github.com:xxx` URL 无需仓库级配置即可 fetch/push（/home/lsz/code 下 14 个 GitHub 仓库实测可达）。先前在 otc_src 写入的仓库级 core.sshCommand 与 url.insteadOf 已撤销，避免双份配置。临时绕开代理：`ssh -F /dev/null -T git@github.com`。另注：环境变量 HTTP_PROXY 写成 127.16.0.11:3128（笔误，应为 172.16.0.11，不在 ~/.bashrc 等 profile 中，由会话注入），HTTPS_PROXY 正确。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-11-26T05:17:22.819Z",
-      "updated_at": "2026-11-26T05:27:19.685Z",
-      "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
-        "at": "2026-11-26T05:27:19.685Z"
-      }
-    },
-    {
-      "content": "git-lfs 的代理坑（2026-11-26 在 gt_trunk 实测）：git-lfs **不读** `~/.ssh/config`，它自己发 HTTPS 到 lfs.githubusercontent 的 `https://lfs.github.com/<owner>/<repo>/locks/verify`（push 时必调，因 lfs.locksverify 默认 true），因此必须配 HTTP 代理。`~/.gitconfig` 全局 `http.proxy` 会被 git-lfs 继承（实测：清空所有 *_PROXY 环境变量后仍连通）。真正的元凶是环境变量 `HTTP_PROXY=http://127.16.0.11:3128`（把 172 误打成 127，`127.16.0.11` 是回环段 → connection refused）；`HTTPS_PROXY` 是对的。已执行 `git config --global http.proxy http://172.16.0.11:3128`（原 ~/.gitconfig 备份为 .gitconfig.bak.20261126），此后环境变量对错都不影响 git/lfs。备选兜底：`git config --global lfs.locksverify false`（本机全部仓库 lfs 跟踪文件数=0，关闭无副作用）；或 `git lfs install --skip` 不装 lfs filter。代理环境变量不在 ~/.bashrc/.profile 中，是 IDE/桌面会话注入的。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-11-26T10:27:57.616Z",
-      "updated_at": "2026-11-26T10:27:57.616Z",
-      "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
-        "at": "2026-11-26T10:27:57.616Z"
-      }
-    },
-    {
-      "content": "用户要求：所有测试改动、上场数据修改前必须先做备份，再进入下一步；验证结论不被\"看似通过\"的压测结果替代（如规则未真正加载时拒单为 0 只是假象）。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-01T07:47:42.933Z",
-      "updated_at": "2026-12-01T07:47:42.933Z",
-      "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
-        "at": "2026-12-01T07:47:42.933Z"
-      }
-    },
-    {
-      "content": "GT 性能复测铁律（2026-11-17 定案）：客户端绑核必须与发包网卡同 NUMA 节点——42 上网卡 ens41f1np1 在 node0（核 0-19,40-59），绑到 node1 的 60-63 会让每笔委托多付 +1.1µs（+30%）。受控 ≠ 挑最安静的核。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-11-17T08:38:49.963Z",
-      "updated_at": "2026-11-17T08:38:49.963Z",
-      "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
-        "at": "2026-11-17T08:38:49.963Z"
       }
     },
     {
@@ -206,6 +146,66 @@
       }
     },
     {
+      "content": "DSE 联调关键事实（2026-11-12 实测，gt_trunk/trunk）：① dse \"exit=157/170\" 根因是 fte/dse/CMakeLists.txt 的 GLOB_RECURSE 把残留 dse/build/ 下 CMake 自检 CompilerIdCXX.cpp 的假 main 链进 exe，顶掉 libaaf.so 的框架 main（自检：nm -D dse | grep -w main 应为 U）；已改为 EXCLUDE REGEX \"/build(_cmake)?/\"。② dse 必须设 ATP_CFG=<dse.xml 目录>（放 cwd 无效）；ute 必须设 RUN_DIR/UTE_LIB_PATH 指分支目录（run_trunk，env.sh 默认是 ${WORK_ROOT}/run）+ ATP_CFG=$RUN_DIR/etf_test_sh/cfg + ATP_DATA=$RUN_DIR/etf_test_sh。③ 委托被 FTE 拒绝 \"order req length 106 too short\" 的根因：API gw_head.h 的 TradeOrderReq 缺 policy_id，FTE TradeOrderReqLayout=108 而 API 组包 106；补 uint16 policy_id 后体长 108。已补法后 GW 用例 5/5 PASS。④ dse_deps 需用 ATP 现构建的 libabf_util/biz_msg/tech/msg_proto（旧库缺 26 个 Pkt* vtable），干净重链后 ldd -r 未定义符号=0。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-11-12T03:20:58.065Z",
+      "updated_at": "2026-11-12T03:20:58.065Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-11-12T03:20:58.065Z"
+      }
+    },
+    {
+      "content": "本机（lsz 开发机）git 访问 GitHub 走代理的**全局**方案（2026-11-26 落地）：直连 22/443 均不通，只有 HTTP 代理 172.16.0.11:3128 可达，且该代理**只放行 CONNECT 443、拒绝 22**；HTTPS 路线无可用凭据（credential.helper=manager-core 但未安装）。故写入 `~/.ssh/config`（0600，此前无此文件）：`Host github.com` → HostName ssh.github.com / Port 443 / User git / ProxyCommand `corkscrew 172.16.0.11 3128 %h %p` / StrictHostKeyChecking accept-new / ConnectTimeout 15（另有一条同样的 `Host ssh.github.com` 块）。这样所有仓库的 `git@github.com:xxx` URL 无需仓库级配置即可 fetch/push（/home/lsz/code 下 14 个 GitHub 仓库实测可达）。先前在 otc_src 写入的仓库级 core.sshCommand 与 url.insteadOf 已撤销，避免双份配置。临时绕开代理：`ssh -F /dev/null -T git@github.com`。另注：环境变量 HTTP_PROXY 写成 127.16.0.11:3128（笔误，应为 172.16.0.11，不在 ~/.bashrc 等 profile 中，由会话注入），HTTPS_PROXY 正确。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-11-26T05:17:22.819Z",
+      "updated_at": "2026-11-26T05:27:19.685Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-11-26T05:27:19.685Z"
+      }
+    },
+    {
+      "content": "git-lfs 的代理坑（2026-11-26 在 gt_trunk 实测）：git-lfs **不读** `~/.ssh/config`，它自己发 HTTPS 到 lfs.githubusercontent 的 `https://lfs.github.com/<owner>/<repo>/locks/verify`（push 时必调，因 lfs.locksverify 默认 true），因此必须配 HTTP 代理。`~/.gitconfig` 全局 `http.proxy` 会被 git-lfs 继承（实测：清空所有 *_PROXY 环境变量后仍连通）。真正的元凶是环境变量 `HTTP_PROXY=http://127.16.0.11:3128`（把 172 误打成 127，`127.16.0.11` 是回环段 → connection refused）；`HTTPS_PROXY` 是对的。已执行 `git config --global http.proxy http://172.16.0.11:3128`（原 ~/.gitconfig 备份为 .gitconfig.bak.20261126），此后环境变量对错都不影响 git/lfs。备选兜底：`git config --global lfs.locksverify false`（本机全部仓库 lfs 跟踪文件数=0，关闭无副作用）；或 `git lfs install --skip` 不装 lfs filter。代理环境变量不在 ~/.bashrc/.profile 中，是 IDE/桌面会话注入的。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-11-26T10:27:57.616Z",
+      "updated_at": "2026-11-26T10:27:57.616Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-11-26T10:27:57.616Z"
+      }
+    },
+    {
+      "content": "用户要求：所有测试改动、上场数据修改前必须先做备份，再进入下一步；验证结论不被\"看似通过\"的压测结果替代（如规则未真正加载时拒单为 0 只是假象）。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-01T07:47:42.933Z",
+      "updated_at": "2026-12-01T07:47:42.933Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-01T07:47:42.933Z"
+      }
+    },
+    {
+      "content": "GT 性能复测铁律（2026-11-17 定案）：客户端绑核必须与发包网卡同 NUMA 节点——42 上网卡 ens41f1np1 在 node0（核 0-19,40-59），绑到 node1 的 60-63 会让每笔委托多付 +1.1µs（+30%）。受控 ≠ 挑最安静的核。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-11-17T08:38:49.963Z",
+      "updated_at": "2026-11-17T08:38:49.963Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-11-17T08:38:49.963Z"
+      }
+    },
+    {
       "content": "GT QFII 链路运行要点（2026-12-14 实测）：① **重启 QFII 链路必须清两个方向的共享内存**：`/dev/shm/ute_dse*` 和 `/dev/shm/dse_ute*`（只清一个，DSE 会以 `ute_dse share memory queue attach failed` 或 `dse_ute file open failed [File exists]` 退出），并删 `/home/lsz/recorder_data/lock/*.pid`。② **instanta（LD_PRELOAD=/lib/libinstanta.so）下不能用 `ss` 判断连接**——用户态协议栈连接不出现在内核 socket 表，要看 FTE 日志 `tcp_engine.h ... Connect ok. Endpoint [...]` 或 dmesg。③ **不能用 `env $(cat envfile)` 重放进程环境**（含空格的值会被拆开，报 `env: \"47106\": 没有那个文件或目录`），要写显式 export 的启动脚本。④ **QFII 分区号**：`partition_no` 由实例名解析（`UTE_84_842_21` → **84**，取第一段数字，见 `InstanceIDHelper::GetPartitionNo`）；QFII 两融/普通节点标记由 `biz_param.xml` 的 `UTEQfiiRzrqPartitionNo` / `UTEQfiiNormalPartitionNo`（逗号分隔）匹配本机分区号得到。⑤ **QFII 的 `gw_external_msg/V2/CMakeLists.txt` 强制 `-D_GLIBCXX_USE_CXX11_ABI=1`**（注释写\"统一新 ABI 以匹配 dse_deps\"），而 `msg_parser`/`ute_api` 是 ABI=0 → 客户端链接会报 `undefined symbol: _ZNK2mp7Message8ToStringB5cxx11Ev`；客户端侧需把 gw_external_msg 以 ABI=0 重建（或链接加 `-Wl,--allow-shlib-undefined` 只能过链接、运行时仍炸）。⑥ **mock_client 现货 perf 测试只收到 msg_type=290001（kAgwMsgOrderStatusAck 报单应答），不产生成交回报（kAgwMsgCashAuctionTradeER）**——要验证成交回报字段必须让交易所侧真正回成交（mock_exch 39143 配置 `always_fill=true`、`trade_ratio=100` 已具备能力，但链路未回成交，原因待查）。⑦ 42 上客户端连 QFII FTE：`/home/lsz/client_qfii_nb`，连接配置 `config/connection/sz.json` 指向 `10.189.111.49:33002`（另一市场 sh.json 需另一端口）；客户端日志级别用命令行 `--log-level debug`（不读 json 的 log_level）。",
       "target": "memory",
       "importance": "critical",
@@ -215,6 +215,18 @@
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
         "at": "2026-12-14T10:42:12.238Z"
+      }
+    },
+    {
+      "content": "GT QFII 资金/账户 bin 表造数与联调要点（2026-12-15 实测，端到端打通）：① **`cash_fund_ute_84.bin` 结构**：头 53 字节 `<qB32sqi`（first_row_total_bytes / partition / PartitionName32 / context_row_bytes / context_number=count），行 `context_row_bytes`=**537**；行内 `+0` fund_account_id(16) `+16` branch_id(**10**) `+26` partition(1) `+27` bank_code(5) `+32` cust_id(16) `+48` 起 int64 金额序列。**追加记录必须同步头部 `count`（偏移 49，int32）和 `first_row_total_bytes`（偏移 0，int64）= count×row_bytes**，否则记录存在但永不加载。② **`account_ute_84.bin` 结构**：`AccountStruct{ OldAccountKey(account_id 12 + market_id H) ; AccountInfo }`，AccountInfo 依次 cust_id(16) account_role(1) account_type(1) capital_attr(1) status(1) fund_account_id(16) **branch_id(10)** trade_pbu(6) offer_pbu(6)…；目标账户 branch_id 在 `account_id` 命中偏移 **+50**。③ **两表 branch_id 填充必须逐字节一致且用空格**：`BranchID_def=std::array<char,10>`，`fund_info_manager::Init` 用 tuple(fund_account_id, branch_id) 查 map 是**逐字节比较**；account 表 null 填充 vs fund 表空格填充会导致 `Cannot find data whitch AccountID …`→`account_id_` 为空→委托被 `kIDMismatch(50019)` 拒。**与客户端一致的是空格填充 `'0001 '`**（客户端登录/委托发空格）。④ **三条链路要同时满足**：Init 绑定（表间）、`DoLogOn`（客户端↔fund_map_）、`UtilityCheck`（委托↔登录态）；只改一边会被另一边挡住。⑤ **\"回报匹配 99.99%\"≠业务正常**：1 委托:1 **拒绝**回报也被算成匹配，必须查 `order_status`（**8=kReject**）和 `reject_reason_code`（`kIDMismatch=50019` 见 `fte/include/common/ute_types.h:787`）。⑥ **fund_avl 填充前提**（`uplink_biz_processor.cpp:3454 FillOrderReportAvailableAsset`）：先清零，`is_qfii_rzrq_partition_` 必须 true（`biz_param.xml` 的 `UTEQfiiRzrqPartitionNo` 匹配本机 partition_no），`fund_avl=fund_data_->T1()`；`margin_avl` 还需 `g_obj->is_credit_node()`（DSE `IsCreditNode=1`）。实测 fund_avl 初始≈fund_bal(7999500000000000)，每笔成交扣 `last_px×last_qty`。⑦ **成交需交易所 mock 真实回成交**：`mock_exch` 39143 配置 `always_fill=true`/`trade_ratio=100`；判定委托是否真发出用 **42 上 tcpdump 抓 49↔42**（FTE 带 instanta，49 侧 ss 看不到；42 侧内核 socket 能抓到），正常应有大 payload 而非仅 12 字节心跳。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-14T14:12:23.227Z",
+      "updated_at": "2026-12-14T14:12:23.227Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-14T14:12:23.227Z"
       }
     }
   ]
