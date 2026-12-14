@@ -240,6 +240,18 @@
         "label": "lsz-nuc",
         "at": "2026-12-14T02:03:54.135Z"
       }
+    },
+    {
+      "content": "134 编译机已于 2026-12-14 清理完毕（用户要求）：`/home/lsz/code` 全部 66 GB 删除，`/tmp` 下 lsz 文件清空，磁盘 309G→243G（可用 217G→282G）。**x86 编译环境不再存在**，后续编译只用 91（aarch64/128 核）。迁移落点：91 的 `/home/lsz/code/from134_20261214/`（32 MB/161 文件，MD5 校验通过，含 scripts 44 / logs 38 / b2 两变体测量结果 / cmp 比对 / 差异存档 21 / tmp 数据 / env 配置）与 `/home/lsz/code/gt_files_20261214/`（68 MB 知识库 svn_work+work_log+task+memory+study）。91 源码树已同步 **202 个构建配置**，补齐了任务顺序优化与 V2 巨型文件拆分（此前只有 Common/util 的拆分）。保留 lsz 账号及 .subversion/.bashrc/.ssh。待确认：`gw_external_msg/V2/buildmsg/agw_external.xml` 的 `etf_flag` description 文案差异（134 版 12-11 更晚，属注释文本）。文档：`svn_work/08-编译耗时优化/398_134迁移91与清理记录_20261214.md`。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-14T03:02:16.407Z",
+      "updated_at": "2026-12-14T03:02:16.407Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-14T03:02:16.407Z"
+      }
     }
   ]
 }
