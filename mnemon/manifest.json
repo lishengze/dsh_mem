@@ -2,7 +2,7 @@
   "format": "mnemonpack",
   "version": 1,
   "scope": "full",
-  "exportedAt": "2026-12-14T16:20:30.533Z",
+  "exportedAt": "2026-12-14T16:27:51.451Z",
   "source": {
     "plugin": "dsh-mnemon",
     "pluginVersion": "0.5.39"
@@ -36,11 +36,11 @@
     "channel": "git",
     "branch": "mnemon-sync",
     "subdir": "mnemon/",
-    "pushedAt": "2026-12-14T16:20:30.533Z",
+    "pushedAt": "2026-12-14T16:27:51.451Z",
     "machine": {
-      "id": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-      "label": "lsz-nuc",
-      "createdAt": "2026-11-03T05:22:55.603Z"
+      "id": "f7b9a25f-f408-4252-8631-7dd633082547",
+      "label": "lsz-utu",
+      "createdAt": "2026-11-03T04:52:14.040Z"
     },
     "tombstones": [
       {
@@ -418,14 +418,14 @@
       {
         "target": "memory",
         "contentHash": "6a85d37e84761ede055a0eadd29f633f0c62c1a6ecf73152c6b9b840a92e0d36",
-        "deletedAt": "2026-12-14T16:20:30.236Z",
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+        "deletedAt": "2026-12-14T16:27:51.451Z",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547"
       },
       {
         "target": "memory",
         "contentHash": "850c3904347a0ecd785493de3913c12a0e9ddf9ecc54fec5282b9f766f918ac1",
-        "deletedAt": "2026-12-14T16:20:30.236Z",
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+        "deletedAt": "2026-12-14T16:27:51.451Z",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547"
       }
     ]
   }
