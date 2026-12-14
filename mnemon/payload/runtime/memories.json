@@ -116,8 +116,8 @@
       "created_at": "2026-11-06T15:34:42.347Z",
       "updated_at": "2026-11-06T15:34:42.347Z",
       "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-06T15:34:42.347Z"
       }
     },
@@ -128,69 +128,9 @@
       "created_at": "2026-11-09T10:02:28.905Z",
       "updated_at": "2026-11-09T10:02:28.905Z",
       "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-09T10:02:28.905Z"
-      }
-    },
-    {
-      "content": "DSE 联调关键事实（2026-11-12 实测，gt_trunk/trunk）：① dse \"exit=157/170\" 根因是 fte/dse/CMakeLists.txt 的 GLOB_RECURSE 把残留 dse/build/ 下 CMake 自检 CompilerIdCXX.cpp 的假 main 链进 exe，顶掉 libaaf.so 的框架 main（自检：nm -D dse | grep -w main 应为 U）；已改为 EXCLUDE REGEX \"/build(_cmake)?/\"。② dse 必须设 ATP_CFG=<dse.xml 目录>（放 cwd 无效）；ute 必须设 RUN_DIR/UTE_LIB_PATH 指分支目录（run_trunk，env.sh 默认是 ${WORK_ROOT}/run）+ ATP_CFG=$RUN_DIR/etf_test_sh/cfg + ATP_DATA=$RUN_DIR/etf_test_sh。③ 委托被 FTE 拒绝 \"order req length 106 too short\" 的根因：API gw_head.h 的 TradeOrderReq 缺 policy_id，FTE TradeOrderReqLayout=108 而 API 组包 106；补 uint16 policy_id 后体长 108。已补法后 GW 用例 5/5 PASS。④ dse_deps 需用 ATP 现构建的 libabf_util/biz_msg/tech/msg_proto（旧库缺 26 个 Pkt* vtable），干净重链后 ldd -r 未定义符号=0。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-11-12T03:20:58.065Z",
-      "updated_at": "2026-11-12T03:20:58.065Z",
-      "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
-        "at": "2026-11-12T03:20:58.065Z"
-      }
-    },
-    {
-      "content": "本机（lsz 开发机）git 访问 GitHub 走代理的**全局**方案（2026-11-26 落地）：直连 22/443 均不通，只有 HTTP 代理 172.16.0.11:3128 可达，且该代理**只放行 CONNECT 443、拒绝 22**；HTTPS 路线无可用凭据（credential.helper=manager-core 但未安装）。故写入 `~/.ssh/config`（0600，此前无此文件）：`Host github.com` → HostName ssh.github.com / Port 443 / User git / ProxyCommand `corkscrew 172.16.0.11 3128 %h %p` / StrictHostKeyChecking accept-new / ConnectTimeout 15（另有一条同样的 `Host ssh.github.com` 块）。这样所有仓库的 `git@github.com:xxx` URL 无需仓库级配置即可 fetch/push（/home/lsz/code 下 14 个 GitHub 仓库实测可达）。先前在 otc_src 写入的仓库级 core.sshCommand 与 url.insteadOf 已撤销，避免双份配置。临时绕开代理：`ssh -F /dev/null -T git@github.com`。另注：环境变量 HTTP_PROXY 写成 127.16.0.11:3128（笔误，应为 172.16.0.11，不在 ~/.bashrc 等 profile 中，由会话注入），HTTPS_PROXY 正确。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-11-26T05:17:22.819Z",
-      "updated_at": "2026-11-26T05:27:19.685Z",
-      "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
-        "at": "2026-11-26T05:27:19.685Z"
-      }
-    },
-    {
-      "content": "git-lfs 的代理坑（2026-11-26 在 gt_trunk 实测）：git-lfs **不读** `~/.ssh/config`，它自己发 HTTPS 到 lfs.githubusercontent 的 `https://lfs.github.com/<owner>/<repo>/locks/verify`（push 时必调，因 lfs.locksverify 默认 true），因此必须配 HTTP 代理。`~/.gitconfig` 全局 `http.proxy` 会被 git-lfs 继承（实测：清空所有 *_PROXY 环境变量后仍连通）。真正的元凶是环境变量 `HTTP_PROXY=http://127.16.0.11:3128`（把 172 误打成 127，`127.16.0.11` 是回环段 → connection refused）；`HTTPS_PROXY` 是对的。已执行 `git config --global http.proxy http://172.16.0.11:3128`（原 ~/.gitconfig 备份为 .gitconfig.bak.20261126），此后环境变量对错都不影响 git/lfs。备选兜底：`git config --global lfs.locksverify false`（本机全部仓库 lfs 跟踪文件数=0，关闭无副作用）；或 `git lfs install --skip` 不装 lfs filter。代理环境变量不在 ~/.bashrc/.profile 中，是 IDE/桌面会话注入的。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-11-26T10:27:57.616Z",
-      "updated_at": "2026-11-26T10:27:57.616Z",
-      "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
-        "at": "2026-11-26T10:27:57.616Z"
-      }
-    },
-    {
-      "content": "用户要求：所有测试改动、上场数据修改前必须先做备份，再进入下一步；验证结论不被\"看似通过\"的压测结果替代（如规则未真正加载时拒单为 0 只是假象）。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-12-01T07:47:42.933Z",
-      "updated_at": "2026-12-01T07:47:42.933Z",
-      "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
-        "at": "2026-12-01T07:47:42.933Z"
-      }
-    },
-    {
-      "content": "GT 性能复测铁律（2026-11-17 定案）：客户端绑核必须与发包网卡同 NUMA 节点——42 上网卡 ens41f1np1 在 node0（核 0-19,40-59），绑到 node1 的 60-63 会让每笔委托多付 +1.1µs（+30%）。受控 ≠ 挑最安静的核。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-11-17T08:38:49.963Z",
-      "updated_at": "2026-11-17T08:38:49.963Z",
-      "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
-        "at": "2026-11-17T08:38:49.963Z"
       }
     },
     {
@@ -206,6 +146,66 @@
       }
     },
     {
+      "content": "DSE 联调关键事实（2026-11-12 实测，gt_trunk/trunk）：① dse \"exit=157/170\" 根因是 fte/dse/CMakeLists.txt 的 GLOB_RECURSE 把残留 dse/build/ 下 CMake 自检 CompilerIdCXX.cpp 的假 main 链进 exe，顶掉 libaaf.so 的框架 main（自检：nm -D dse | grep -w main 应为 U）；已改为 EXCLUDE REGEX \"/build(_cmake)?/\"。② dse 必须设 ATP_CFG=<dse.xml 目录>（放 cwd 无效）；ute 必须设 RUN_DIR/UTE_LIB_PATH 指分支目录（run_trunk，env.sh 默认是 ${WORK_ROOT}/run）+ ATP_CFG=$RUN_DIR/etf_test_sh/cfg + ATP_DATA=$RUN_DIR/etf_test_sh。③ 委托被 FTE 拒绝 \"order req length 106 too short\" 的根因：API gw_head.h 的 TradeOrderReq 缺 policy_id，FTE TradeOrderReqLayout=108 而 API 组包 106；补 uint16 policy_id 后体长 108。已补法后 GW 用例 5/5 PASS。④ dse_deps 需用 ATP 现构建的 libabf_util/biz_msg/tech/msg_proto（旧库缺 26 个 Pkt* vtable），干净重链后 ldd -r 未定义符号=0。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-11-12T03:20:58.065Z",
+      "updated_at": "2026-11-12T03:20:58.065Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-11-12T03:20:58.065Z"
+      }
+    },
+    {
+      "content": "本机（lsz 开发机）git 访问 GitHub 走代理的**全局**方案（2026-11-26 落地）：直连 22/443 均不通，只有 HTTP 代理 172.16.0.11:3128 可达，且该代理**只放行 CONNECT 443、拒绝 22**；HTTPS 路线无可用凭据（credential.helper=manager-core 但未安装）。故写入 `~/.ssh/config`（0600，此前无此文件）：`Host github.com` → HostName ssh.github.com / Port 443 / User git / ProxyCommand `corkscrew 172.16.0.11 3128 %h %p` / StrictHostKeyChecking accept-new / ConnectTimeout 15（另有一条同样的 `Host ssh.github.com` 块）。这样所有仓库的 `git@github.com:xxx` URL 无需仓库级配置即可 fetch/push（/home/lsz/code 下 14 个 GitHub 仓库实测可达）。先前在 otc_src 写入的仓库级 core.sshCommand 与 url.insteadOf 已撤销，避免双份配置。临时绕开代理：`ssh -F /dev/null -T git@github.com`。另注：环境变量 HTTP_PROXY 写成 127.16.0.11:3128（笔误，应为 172.16.0.11，不在 ~/.bashrc 等 profile 中，由会话注入），HTTPS_PROXY 正确。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-11-26T05:17:22.819Z",
+      "updated_at": "2026-11-26T05:27:19.685Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-11-26T05:27:19.685Z"
+      }
+    },
+    {
+      "content": "git-lfs 的代理坑（2026-11-26 在 gt_trunk 实测）：git-lfs **不读** `~/.ssh/config`，它自己发 HTTPS 到 lfs.githubusercontent 的 `https://lfs.github.com/<owner>/<repo>/locks/verify`（push 时必调，因 lfs.locksverify 默认 true），因此必须配 HTTP 代理。`~/.gitconfig` 全局 `http.proxy` 会被 git-lfs 继承（实测：清空所有 *_PROXY 环境变量后仍连通）。真正的元凶是环境变量 `HTTP_PROXY=http://127.16.0.11:3128`（把 172 误打成 127，`127.16.0.11` 是回环段 → connection refused）；`HTTPS_PROXY` 是对的。已执行 `git config --global http.proxy http://172.16.0.11:3128`（原 ~/.gitconfig 备份为 .gitconfig.bak.20261126），此后环境变量对错都不影响 git/lfs。备选兜底：`git config --global lfs.locksverify false`（本机全部仓库 lfs 跟踪文件数=0，关闭无副作用）；或 `git lfs install --skip` 不装 lfs filter。代理环境变量不在 ~/.bashrc/.profile 中，是 IDE/桌面会话注入的。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-11-26T10:27:57.616Z",
+      "updated_at": "2026-11-26T10:27:57.616Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-11-26T10:27:57.616Z"
+      }
+    },
+    {
+      "content": "用户要求：所有测试改动、上场数据修改前必须先做备份，再进入下一步；验证结论不被\"看似通过\"的压测结果替代（如规则未真正加载时拒单为 0 只是假象）。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-01T07:47:42.933Z",
+      "updated_at": "2026-12-01T07:47:42.933Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-01T07:47:42.933Z"
+      }
+    },
+    {
+      "content": "GT 性能复测铁律（2026-11-17 定案）：客户端绑核必须与发包网卡同 NUMA 节点——42 上网卡 ens41f1np1 在 node0（核 0-19,40-59），绑到 node1 的 60-63 会让每笔委托多付 +1.1µs（+30%）。受控 ≠ 挑最安静的核。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-11-17T08:38:49.963Z",
+      "updated_at": "2026-11-17T08:38:49.963Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-11-17T08:38:49.963Z"
+      }
+    },
+    {
       "content": "QFII 分支 API 隔离存储方案（2026-12-14 落地，防污染 trunk/svn/sit）：① **42 独立目录 `/home/lsz/qfii_iso/`**：`src/`(783M，QFII 客户端 API 源码树)、`build/no_boost/`(2.8G)、`client/`(723M，mock_client+库+配置)、`scripts/`(32 个)、`backups/`、`config/`、`docs/`、`evidence/`、`lib/`、`logs/`。② **49 独立**：`/home/lsz/work_repo/run_qfii/`（运行目录，3.1G，本已独立）+ `/home/lsz/qfii_iso_49/scripts/`（19 个脚本）。③ **api_test 曾被我污染（V2/fte 消息/handler），现已还原 trunk 状态并删掉 build_qfii_*；api_test 源码 4.3G 保持干净**。④ **隔离树搭建 4 个坑**：qfii_allh 只有头文件镜像(45M)需从 49 同步完整源码；生成器必须用 x86 版（49 是 ARM）；boost 库被排除要软链 api_test 的 `boost-*-hidden`；**API 源码不能用 qfii 版**（其 `agw_client_impl_auto_gen.cpp` 依赖 boost::asio 与 no_boost 冲突）→ 用 **api_test 的 api + qfii 的 V2/fte 消息/handler**。⑤ **ABI 三处必须一致=0**：`gw_external_msg/V2`、`msg_parser`、`ute_api`；QFII 原树这两处 CMakeLists 写的是 ABI=1（\"统一新 ABI 以匹配 dse_deps\"），隔离树已改 0；不一致会在运行时爆 `undefined symbol: mp::Message::ToString[abi:cxx11]`（或反向），**必须 `nm -D` 验符号**。⑥ 隔离客户端已跑通端到端：登录成功、3 笔成交、发送失败0、回报匹配133%。⑦ 全流程文档见 `svn_work/qfii/401_QFII_API全流程与隔离方案_20261214.md`（含一键复现脚本路径、判据、8 个坑）。",
       "target": "memory",
       "importance": "critical",
@@ -215,6 +215,30 @@
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
         "at": "2026-12-14T15:47:21.981Z"
+      }
+    },
+    {
+      "content": "91 并发与派发顺序四轮实测（2026-12-15，Kunpeng-920）：**-j64 + 按文件大小降序 = 3057 s 最优（FW 1683 + DYS 1374，0 error）**，比 -j32（7184）快 2.35×，比 -j128（4946）快 1.62×，比 x86/134 -j32（3157）快 3.2%。硬件根因：128 物理核**无 HT**，但 **L3 仅 128 MiB（每核 1 MiB）+ 4 NUMA** → 单 TU 成本 U 型 53.3(-j32)/43.3(-j64)/131.9 s(-j128)。**PGO 按实测耗时降序有害：FW 1912 s（+13.6%）** —— 巨型 TU 集中抢 L3/带宽，单文件涨价超过 LPT 调度收益；**编译并发的主矛盾是资源争抢而非负载均衡**（统一解释 -j128 与 PGO 双双退化）。交错 4 档仅 −1.4%（噪声内，DYS 同配置波动 1.2%），需维护 1586 行静态表 → 已回滚。**结构性瓶颈**：CMake 中 `abf_query/abf_detail/abf_md` 因 `target_link_libraries(... abf_te)` 依赖 `abf_te.dir/all`，编译被 te 阻塞 → query 11 文件（970 s）等到 +1442 s 才开工，尾巴固定 238 s；理论 −14% 但 CMake 无\"编译并行/仅链接串行\"，需换 Ninja/Meson 或两阶段构建。踩坑：①失败构建残留 cc1plus/make 导致并发叠加（首次 -j64 出现 128 并发），脚本须加前置守卫；②排序表匹配数必须看 cfg.log 的 `[gt_te_order]`（GLOB 绝对路径 vs 表相对路径曾匹配 0）。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-14T17:38:18.251Z",
+      "updated_at": "2026-12-14T17:38:18.251Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-14T17:38:18.251Z"
+      }
+    },
+    {
+      "content": "91 为什么 -j128 比 -j64 慢（2026-12-15 单TU探针定案）：**不是物理核只有64**（实测 Thread/core=1、Core/socket=64、Socket=2 → 真 128 物理核无 HT）、**不是降频**（performance governor，满载各 NUMA 首核 2600 MHz 满频）、**不是排队**（压力下探针 cpu%=98~99）。真因 = **L3 容量阈值**：真实拓扑 L3 128 MiB 分 4 片、每片 32 MB 由 32 核共享 = **每核 1 MB**（L2 每核 512 KB）；单 TU 探针（te/src/pbu.cpp 原始编译命令）实测 空载 26 s → -j64 **27.1 s（1.05×）** → -j96 29.0 s（1.12×）→ **-j128 85.1 s（3.30×）**，拐点在 96→128；换算每进程 L3 份额 -j64=2.0 MB / -j96=1.33 MB / -j128=1.0 MB，而该 TU 工作集约 1.2~1.3 MB → 前三档装得下、-j128 装不下即崩塌（非线性 U 型）。**易误判点：user time 也涨 3.2× 是 cache miss 的 stall 计入 CPU running 时间（cpu% 仍 99%），判据必须用单 TU real 对比，不能用 user/cpu%**。工程结论：理论并发上限≈L3总量/1.2MB≈106（无余量），推荐 64（每进程 2 MB 留倍余量）。复现脚本 /tmp/probe.py + mkprobe.sh（从 compile_commands.json 取原始命令、改 -o）。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-14T18:21:41.366Z",
+      "updated_at": "2026-12-14T18:21:41.366Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-14T18:21:41.366Z"
       }
     }
   ]
