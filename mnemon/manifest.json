@@ -2,7 +2,7 @@
   "format": "mnemonpack",
   "version": 1,
   "scope": "full",
-  "exportedAt": "2026-12-14T08:18:23.879Z",
+  "exportedAt": "2026-12-14T08:25:41.537Z",
   "source": {
     "plugin": "dsh-mnemon",
     "pluginVersion": "0.5.39"
@@ -36,11 +36,11 @@
     "channel": "git",
     "branch": "mnemon-sync",
     "subdir": "mnemon/",
-    "pushedAt": "2026-12-14T08:18:23.879Z",
+    "pushedAt": "2026-12-14T08:25:41.537Z",
     "machine": {
-      "id": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-      "label": "lsz-nuc",
-      "createdAt": "2026-11-03T05:22:55.603Z"
+      "id": "f7b9a25f-f408-4252-8631-7dd633082547",
+      "label": "lsz-utu",
+      "createdAt": "2026-11-03T04:52:14.040Z"
     },
     "tombstones": [
       {
@@ -370,26 +370,26 @@
       {
         "target": "memory",
         "contentHash": "8a7e5d8f77a0f20b5767d69c2ddb0a99f5bd352d77738e26335fbbf0240c6be9",
-        "deletedAt": "2026-12-14T08:18:23.649Z",
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+        "deletedAt": "2026-12-14T08:25:41.537Z",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547"
       },
       {
         "target": "memory",
         "contentHash": "0b22b2bacd6675895cd3e8e744027fc4ddfddf372cf033c1ca08ab30f73568a4",
-        "deletedAt": "2026-12-14T08:18:23.649Z",
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+        "deletedAt": "2026-12-14T08:25:41.537Z",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547"
       },
       {
         "target": "memory",
         "contentHash": "dea1f5527543fe5d06788b759b9f0ac70223239d3b0e02635df390709d62ff01",
-        "deletedAt": "2026-12-14T08:18:23.649Z",
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+        "deletedAt": "2026-12-14T08:25:41.537Z",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547"
       },
       {
         "target": "memory",
         "contentHash": "a467a5d2f2f1fe37a6a36dbba2119d27cb757041a3a5e348030cf988cc5ac4cb",
-        "deletedAt": "2026-12-14T08:18:23.649Z",
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+        "deletedAt": "2026-12-14T08:25:41.537Z",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547"
       }
     ]
   }
