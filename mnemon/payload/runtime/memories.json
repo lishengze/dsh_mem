@@ -230,15 +230,15 @@
       }
     },
     {
-      "content": "91（Kunpeng920 2×socket×2NUMA）编译 -j128 变慢真正根因（2026-12-16 root 实测，文档434，推翻433/410的“总L3容量/DRAM带宽”归因）：cc1plus 共享代码页 233页(15MB) page cache 全在 node0（libc/libstdc++也在node0；匿名页各本地，--membind只改匿名页所以无效）。原版c128：L3 552M/s hit30.2%（c64 1.5G/s hit34.1%）、DDR读20.2GB/s=6%峰值(332GB/s)、victim/retry低于c64；逐设备node0/1 L3 204/256M/s、node2/3仅17/18M/s；每进程核心PMU node0/1 instr 3.39/3.33B/5s vs node2/3 0.77/0.78B，stall_backend 92~98% cycles。→socket1 64 worker 跨socket取node0共享代码页，打爆互连/node0内存路径。因果：node2本地cc1plus副本(-B/tmp/cc1_s1/)：D全原版c128 probe 97.3s/cycles249.8e9/stallB191.6e9 → C(socket1用node2副本) 31.2~31.8s/cycles80.5e9/stallB26.4e9（instructions恒111.7e9）；C下四节点instr 10.4~11.0B/5s均衡、DDR总97GB/s。A：63 socket1远程代码worker拖CPU0本地probe到159s；B2：63本地代码+probe本地28.3s。总L3容量/DRAM带宽/匿名spill/调度/降频均排除。工程：保持-j64；>64需每socket/node cc1plus副本+本地预热+-B（待全量验证）。证据归档49 task1b_logs/j128_root_evidence.tgz。",
+      "content": "91（Kunpeng920 2×socket×2NUMA，4×32MB L3）编译 -j128 变慢根因与修复（2026-12-17 文档434/435）：根因=cc1plus 233页(15MB) page cache全在node0，128并发时socket1 64worker跨socket取共享代码页拖垮互连/node0内存路径（原版c128 L3 552M/s hit30%、DDR仅20GB/s=6%峰值；node0/1 instr 3.3B/5s vs node2/3 0.77B，stall_backend92~98%；--membind只改匿名页无效）。修复=每node(0..3)本地cc1plus副本（taskset按node首CPU cp，282页各落N0..N3）+ccwrap启动器（flock轮询node→绑该node 32核+set_mempolicy MPOL_BIND+编译加-B/opt/cc1_local/nodeN/）+tccwrap接入CMAKE_CXX/C_COMPILER_LAUNCHER；脚本已入repo svn_work/08-编译耗时优化/scripts/{ccwrap.c,tccwrap.sh,install_cc1_local.sh}。验证：127并发wrapper probe 28.19s(+8.6%)四节点IPC均衡；统一全量 -j128 MAKE_RC=0/0错误/1532s（编译墙钟1439.6s，ΣTU176,232s，均值46.1s，avg conc122.4）vs同配置j64 2787s（−45.0%，1.82×）、旧分开j128 4946s（3.25×）。注意/opt权限a+rX、/dev/shm/ccwrap.seq 666、ccwrap拓扑写死4×32需参数化、副本页需本地预热/重启重装、未改生产utest.sh默认、未在132验证。证据49 task1b_logs/j128_root_evidence.tgz + j128_wrapper_solution.tgz，文档435。",
       "target": "memory",
       "importance": "critical",
       "created_at": "2026-12-16T09:42:09.355Z",
-      "updated_at": "2026-12-16T15:26:54.274Z",
+      "updated_at": "2026-12-16T16:32:37.999Z",
       "origin": {
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
-        "at": "2026-12-16T15:26:54.274Z"
+        "at": "2026-12-16T16:32:37.999Z"
       }
     }
   ]
