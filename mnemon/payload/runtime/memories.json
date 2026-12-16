@@ -240,6 +240,18 @@
         "label": "lsz-nuc",
         "at": "2026-12-16T16:32:37.999Z"
       }
+    },
+    {
+      "content": "132（x86 Intel Xeon Gold6142×2：32物理/64逻辑HT，2 NUMA，L3 22MB/socket，gcc4.8.5，188G，无root）编译优化（2026-12-17，文档436）：同步91 24个CMakeLists（task1+task3 var-tracking+430 OBJECT分层；备份 /home/cmp/code/_backup_cmake_20261217）；132原cc1plus页本来分散N0:398/N1:727，本地副本wrapper无收益（32并发11.57→12.05s，64并发19.30→19.52s）勿部署；pbu吞吐N32 2.714/N48 3.030/N56 3.155/N64 3.223 jobs/s（+18.7%）→选j64；统一clean全量 -j64 = 2380s/0错误（3822 TU，vt_flags304，警告0，span2291.1s，sum144,557s，mean37.8s，avg_conc63.1）vs 424 j32 task3 2975s(−20.0%,1.25×)、423 j32 3216s(−26.0%)、b2 4438s(−46.4%)。构建目录51G已清，结果 /home/cmp/code/j64_sync_result，归档49 task1b_logs/132_opt_evidence.tgz；132 python3需LD_LIBRARY_PATH=/usr/local/python37/lib。",
+      "target": "memory",
+      "importance": "normal",
+      "created_at": "2026-12-16T17:50:38.055Z",
+      "updated_at": "2026-12-16T17:50:38.055Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-16T17:50:38.055Z"
+      }
     }
   ]
 }
