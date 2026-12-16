@@ -1,9 +1,9 @@
 {
   "algorithm": "sha256",
   "files": {
-    "payload/runtime/memories.json": "1dd53902c4c32427cf402f2bf786c0e1cc8922efc01c0c00625e7b25f3d0fb5f",
+    "payload/runtime/memories.json": "86838c661b53431d150d7791b23217fbaa1a91cf2042af25169e93990ab9939e",
     "payload/runtime/USER.md": "c1f24478a6fc705df5d3dd69752034797356890c58815a6d65cd14ff3d58a504",
-    "payload/runtime/MEMORY.md": "b8d8c324323d5f075a8fdca86d95321b4d5b0925cd325138589c4c11ddeeaa10",
+    "payload/runtime/MEMORY.md": "4ce1a6dc9c8936e36c71f98054592901c918729c6ef7eab5f180f1392ceaf86b",
     "payload/documents/index.json": "ea8a1226610e80017df9e866c92dbdd3c363f7b3c3951441bdef1dfa2335667a",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
