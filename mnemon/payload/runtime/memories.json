@@ -252,6 +252,18 @@
         "label": "lsz-nuc",
         "at": "2026-12-16T22:43:31.903Z"
       }
+    },
+    {
+      "content": "测试隔离铁律（2026-12-17 用户明确要求，硬性，task_rule.md 14.5 节）：任何跨分支（gt_trunk/gt_svn/gt_sit）功能或性能对比，被测链路上的每个组件（ute/FTE、DSE、API 库、mock_client 等）都必须由该分支自己的源码独立编译、独立部署，数据（etf_test 上场数据、ute.xml、配置/用例）也必须该分支独有；严禁跨分支借用二进制、运行目录或数据（如 gt_svn 测试借用 gt_trunk 的 ute/API/run 目录/数据）；配置口径可相同但必须落在本分支目录；工作日志须写明各分支的构建目录/二进制/数据路径可追溯。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-12-17T01:58:49.706Z",
+      "updated_at": "2026-12-17T01:58:49.706Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-17T01:58:49.706Z"
+      }
     }
   ]
 }
