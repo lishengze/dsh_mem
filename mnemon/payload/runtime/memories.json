@@ -264,6 +264,18 @@
         "label": "lsz-nuc",
         "at": "2026-12-17T01:58:49.706Z"
       }
+    },
+    {
+      "content": "42 Onload 现状（2026-12-17，文档 440/441）：SFC9250 Onload 8.1.3.40 可用但仅 AF_XDP 模式（未 CTPIO）；模块 onload/sfc_char/sfc_resource/sfc_driverlink 已装、/dev/onload 在、ens41f1np1 已注册（写 register 返回“操作已经在进行”）。用法：ulimit -l unlimited; LD_LIBRARY_PATH=... onload --profile=latency taskset -c 4-7 ./mock_client ...；生效验证 onload_stackdump 有 stack + /proc/pid/maps 有 libonload。实测 gt_trunk API 1000TPS：基线中位 4211ns vs Onload 4184ns（-0.6%，噪声内，含1次5749异常）→ AF_XDP 对 SendMessage 无显著收益；真收益需 CTPIO（换 Onload 版 sfc.ko，需先备管理口）。",
+      "target": "memory",
+      "importance": "normal",
+      "created_at": "2026-12-17T04:16:03.422Z",
+      "updated_at": "2026-12-17T04:16:03.422Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-17T04:16:03.422Z"
+      }
     }
   ]
 }
