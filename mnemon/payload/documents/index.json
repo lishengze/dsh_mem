@@ -411,7 +411,7 @@
       ],
       "createdAt": "2026-11-05T00:54:42.583Z",
       "updatedAt": "2026-11-05T00:54:42.583Z",
-      "lastAccessedAt": "2026-12-13T11:40:30.371Z",
+      "lastAccessedAt": "2026-12-17T04:39:56.643Z",
       "revision": 1,
       "contentHash": "bd8d39fba52772335835cad83d0936d44202c3decc6e5dd26ee40f7bea273d22",
       "sizeBytes": 7171,
@@ -437,7 +437,7 @@
       ],
       "createdAt": "2026-11-05T01:20:04.827Z",
       "updatedAt": "2026-11-05T01:20:04.827Z",
-      "lastAccessedAt": "2026-11-12T06:06:21.009Z",
+      "lastAccessedAt": "2026-12-17T04:39:56.643Z",
       "revision": 1,
       "contentHash": "3277cb296f895d291641f183b183570dc5b90dc265f6c95543e8335b1dba506b",
       "sizeBytes": 5318,
@@ -4697,7 +4697,7 @@
       ],
       "createdAt": "2026-12-13T11:26:46.403Z",
       "updatedAt": "2026-12-13T11:26:46.403Z",
-      "lastAccessedAt": "2026-12-13T12:23:28.518Z",
+      "lastAccessedAt": "2026-12-17T04:39:56.643Z",
       "revision": 1,
       "contentHash": "7981cb49ad25c3908a22460262031fb729fb8fa7d1aed18df0e19808ded4d04f",
       "sizeBytes": 5292,
@@ -4746,7 +4746,7 @@
       ],
       "createdAt": "2026-12-13T12:50:49.516Z",
       "updatedAt": "2026-12-13T12:50:49.516Z",
-      "lastAccessedAt": "2026-12-13T12:50:49.516Z",
+      "lastAccessedAt": "2026-12-17T04:39:56.643Z",
       "revision": 1,
       "contentHash": "a5662ab5474bf9a4ca0f88e2029f402deff3a68e603d7d38a94e2b6614bb8338",
       "sizeBytes": 6318,
@@ -4804,6 +4804,34 @@
       "revision": 1,
       "contentHash": "36941efd156b9aec5b2ea2ec1fef5b696209371422c473f20f68d42b60d7342d",
       "sizeBytes": 7304,
+      "memoryBodyIds": []
+    },
+    {
+      "id": "479ab12e-9c45-464d-90e7-b86bda83fe0c",
+      "title": "gt_trunk 编译优化 CMakeLists 修改范围（30 文件）与构建脚本/辅助程序清单",
+      "description": "gt_trunk 编译优化涉及的 30 个 CMakeLists 清单与四阶段改动（参数对齐/split_gen 拆分/task1 顶层修复/task3 var-tracking/task1c OBJECT 分层）、91/132 构建脚本与构建期辅助程序（msg_proto/msgpoint/msgstruct/split_gen.py/inject_perf_fields.py）清单、校验标记与证据归档路径。",
+      "status": "active",
+      "filename": "gt-trunk-cmakelists-30-479ab12e.md",
+      "relativePath": "documents/active/gt-trunk-cmakelists-30-479ab12e.md",
+      "sourcePaths": [
+        "svn_work/08-编译耗时优化/443_编译优化CMakeLists修改与构建脚本辅助程序说明_20261217.md",
+        "svn_work/08-编译耗时优化/443_编译优化结构_CMakeLists与构建脚本调用关系图_20261217.svg",
+        "svn_work/08-编译耗时优化/scripts/README_编译优化材料说明.md",
+        "DYS-FRAMEWORK/CMakeLists.txt",
+        "DYS-FRAMEWORK/Common/util/scripts/split_gen.py",
+        "DYS-FRAMEWORK/gw_external_msg/V2/inject_perf_fields.py",
+        "svn_work/00_文档导引_按序号总览.md",
+        "work_log/20261217.md"
+      ],
+      "sessionIds": [
+        "f1fbb6c3-cd88-4145-8d8b-3768b92dbc41"
+      ],
+      "createdAt": "2026-12-17T04:41:17.546Z",
+      "updatedAt": "2026-12-17T04:41:17.546Z",
+      "lastAccessedAt": "2026-12-17T04:41:17.546Z",
+      "revision": 1,
+      "contentHash": "73e0e4a41e6fb08ece6544af8705ba83047e32a292eaab6664ad8dc942ac7a65",
+      "sizeBytes": 7189,
       "memoryBodyIds": []
     }
   ]
