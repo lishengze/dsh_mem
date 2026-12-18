@@ -1,10 +1,10 @@
 {
   "algorithm": "sha256",
   "files": {
-    "payload/runtime/memories.json": "2445a2edf18444d188f8a3f4a27115d168a3aef4acf3f8c423a91ba5d5ca17dd",
+    "payload/runtime/memories.json": "cd2a0754c501c27e695a3c0bd1b93236fe83182722f738d12041e2fa225cb5e9",
     "payload/runtime/USER.md": "c1f24478a6fc705df5d3dd69752034797356890c58815a6d65cd14ff3d58a504",
-    "payload/runtime/MEMORY.md": "3201c371b9678bffeb6e40dd90e83d5513166ef5a5ab3fcd90ca74c95cdebcbd",
-    "payload/documents/index.json": "7282646eeae4707f536827b316015e786f5aff1a53646c4ea35f5fd61c9420cd",
+    "payload/runtime/MEMORY.md": "f669ebb311d1f75a06975e43d3a35e0fa9bca8b21db1cb6b3c066f65d1b1fbce",
+    "payload/documents/index.json": "538690ab48db75f1b37a6d74a6a71e3d9ea38e9b601b6669414a559c9b15a5d0",
     "payload/documents/active/otcsrc-svn-2026-11-27e439e6.md": "309afafc841c76ed07bd180a1ca0f4c457c344a8e3ea68402d64d88694559d32",
     "payload/documents/active/gt-svn-2026-11-03-ac5aee7f.md": "b75ce495900bde26a2d1ab7b265fbda815cab855491c02c5c5a013d6fcb2ca75",
     "payload/documents/active/gt-svn-etf-341-2026-11-03-9e861d20.md": "b6ae7bfe5b9aa0b1ae1a101e296335bfc74efbf7f79357c0047a58c0cf455a74",
@@ -194,6 +194,7 @@
     "payload/documents/active/qfii-fund-avl-margin-avl-2026-12-14-703b36f9.md": "c062fabe593e084ef455e09a0d96d7cedc9d96cda0c23bb01ac86cf905253b1d",
     "payload/documents/active/ub-121-122-nc-2-gb-s-cc-ownership-10-gb-s-10-14--5d7cbe0e.md": "5ce8234140871f041bc628f508f65ce1126e24915e33e42683274128093d354e",
     "payload/documents/active/gt-trunk-cmakelists-30-479ab12e.md": "9ed9c019c2f7e8656cb921af71fd5d44f390c8cb9d4b1638c6606f87fddf3627",
+    "payload/documents/active/42-onload-ctpio-2026-12-18-704d7251.md": "20adfa8d17e14363591264f6382cf58304f82b5c3744da506784561473f69708",
     "payload/data/.dsh-memory-bodies.json": "dc6020b75bab2ed6109193aea9c3427c22d9d2b6edd223c4c8c6cd87ad0c67dd"
   }
 }

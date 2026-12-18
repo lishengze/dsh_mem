@@ -2,7 +2,7 @@
   "format": "mnemonpack",
   "version": 1,
   "scope": "full",
-  "exportedAt": "2026-12-17T10:37:07.294Z",
+  "exportedAt": "2026-12-18T02:42:27.961Z",
   "source": {
     "plugin": "dsh-mnemon",
     "pluginVersion": "0.5.39"
@@ -16,14 +16,14 @@
     {
       "component": "runtime",
       "files": 3,
-      "bytes": 33968,
-      "items": 23
+      "bytes": 29366,
+      "items": 21
     },
     {
       "component": "documents",
-      "files": 190,
-      "bytes": 1574536,
-      "items": 189
+      "files": 191,
+      "bytes": 1579547,
+      "items": 190
     },
     {
       "component": "memory-spaces",
@@ -36,7 +36,7 @@
     "channel": "git",
     "branch": "mnemon-sync",
     "subdir": "mnemon/",
-    "pushedAt": "2026-12-17T10:37:07.294Z",
+    "pushedAt": "2026-12-18T02:42:27.961Z",
     "machine": {
       "id": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
       "label": "lsz-nuc",
@@ -510,6 +510,30 @@
         "contentHash": "36ae910d31af6a8934313b7a93476b5fcfcc24d963e0f809c958ab1f4f80626e",
         "deletedAt": "2026-12-17T06:02:49.950Z",
         "machine": "f7b9a25f-f408-4252-8631-7dd633082547"
+      },
+      {
+        "target": "memory",
+        "contentHash": "ab21baf5002fb917a1f3de0eb5d55cd39caaba056710a8895d1e13285c5555d8",
+        "deletedAt": "2026-12-18T02:42:27.779Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "cd25acafb4bca94da43687abe7b49f09611ad0cafc590053f1565666ae05946e",
+        "deletedAt": "2026-12-18T02:42:27.779Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "d33cdbb48d77ba272f05c1934d459cdd9bfcf87ed5317a19e6ee4db5bb7632a1",
+        "deletedAt": "2026-12-18T02:42:27.779Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
+      },
+      {
+        "target": "memory",
+        "contentHash": "5d30eb0c2e3ef41fd823fab8053d3e176d7fd15453e03b11449244a20433321a",
+        "deletedAt": "2026-12-18T02:42:27.779Z",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584"
       }
     ]
   }
