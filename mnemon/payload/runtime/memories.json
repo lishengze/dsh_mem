@@ -116,8 +116,8 @@
       "created_at": "2026-11-06T15:34:42.347Z",
       "updated_at": "2026-11-06T15:34:42.347Z",
       "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
+        "label": "lsz-utu",
         "at": "2026-11-06T15:34:42.347Z"
       }
     },
@@ -128,21 +128,9 @@
       "created_at": "2026-11-09T10:02:28.905Z",
       "updated_at": "2026-11-09T10:02:28.905Z",
       "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
+        "label": "lsz-utu",
         "at": "2026-11-09T10:02:28.905Z"
-      }
-    },
-    {
-      "content": "体系文件 git 仓库（/home/lsz/code/work/gt_trunk，存 svn_work/ work_log/ task/ memory/ study/）当前状态：远程 `origin` = server_5，工作分支 **trunk**，2026-12-08 已推送并与 origin/trunk 同步。① 超过 80 MB 的第三方安装包/运行期数据（AMI.tar.gz、报盘全量包、Boost 预编译库、zookeeper dataDir 等）一律 .gitignore 不入库；② 体系文件只走 git，不整理 SVN 提交清单；③ 提交前有 pre-commit 门禁三关：①文档归类 ②**新增编号文档必须登记到 `svn_work/00_文档导引_按序号总览.md` 对应类目表**（否则拦截）③复盘门禁（>7 天未做日报阻塞，且 `task/review/.state/pending_review.md` 存在即阻塞，做完写 `task/review/weekly_YYYY-MM-DD_report.md` 后跑 `bash task/review/auto_review_daemon.sh --clear` 清除）。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-11-11T01:34:09.797Z",
-      "updated_at": "2026-12-08T05:48:19.452Z",
-      "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
-        "at": "2026-12-08T05:48:19.452Z"
       }
     },
     {
@@ -152,8 +140,8 @@
       "created_at": "2026-11-12T03:20:58.065Z",
       "updated_at": "2026-11-12T03:20:58.065Z",
       "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
+        "label": "lsz-utu",
         "at": "2026-11-12T03:20:58.065Z"
       }
     },
@@ -164,8 +152,8 @@
       "created_at": "2026-11-26T05:17:22.819Z",
       "updated_at": "2026-11-26T05:27:19.685Z",
       "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
+        "label": "lsz-utu",
         "at": "2026-11-26T05:27:19.685Z"
       }
     },
@@ -176,8 +164,8 @@
       "created_at": "2026-11-26T10:27:57.616Z",
       "updated_at": "2026-11-26T10:27:57.616Z",
       "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
+        "label": "lsz-utu",
         "at": "2026-11-26T10:27:57.616Z"
       }
     },
@@ -188,8 +176,8 @@
       "created_at": "2026-12-01T07:47:42.933Z",
       "updated_at": "2026-12-01T07:47:42.933Z",
       "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
+        "label": "lsz-utu",
         "at": "2026-12-01T07:47:42.933Z"
       }
     },
@@ -200,9 +188,21 @@
       "created_at": "2026-11-17T08:38:49.963Z",
       "updated_at": "2026-11-17T08:38:49.963Z",
       "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
+        "label": "lsz-utu",
         "at": "2026-11-17T08:38:49.963Z"
+      }
+    },
+    {
+      "content": "体系文件 git 仓库（/home/lsz/code/work/gt_trunk，存 svn_work/ work_log/ task/ memory/ study/）当前状态：远程 `origin` = server_5，工作分支 **trunk**，2026-12-08 已推送并与 origin/trunk 同步。① 超过 80 MB 的第三方安装包/运行期数据（AMI.tar.gz、报盘全量包、Boost 预编译库、zookeeper dataDir 等）一律 .gitignore 不入库；② 体系文件只走 git，不整理 SVN 提交清单；③ 提交前有 pre-commit 门禁三关：①文档归类 ②**新增编号文档必须登记到 `svn_work/00_文档导引_按序号总览.md` 对应类目表**（否则拦截）③复盘门禁（>7 天未做日报阻塞，且 `task/review/.state/pending_review.md` 存在即阻塞，做完写 `task/review/weekly_YYYY-MM-DD_report.md` 后跑 `bash task/review/auto_review_daemon.sh --clear` 清除）。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-11-11T01:34:09.797Z",
+      "updated_at": "2026-12-08T05:48:19.452Z",
+      "origin": {
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
+        "label": "lsz-utu",
+        "at": "2026-12-08T05:48:19.452Z"
       }
     },
     {
@@ -212,8 +212,8 @@
       "created_at": "2026-12-15T06:01:47.444Z",
       "updated_at": "2026-12-15T06:01:47.444Z",
       "origin": {
-        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
-        "label": "lsz-nuc",
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
+        "label": "lsz-utu",
         "at": "2026-12-15T06:01:47.444Z"
       }
     },
@@ -239,6 +239,30 @@
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
         "at": "2026-12-21T03:22:08.795Z"
+      }
+    },
+    {
+      "content": "更正（2026-12-21 复核）：搜狗/搜狗引擎本身正常，此前用 zenity 验证的“你好”其实是 GTK4 zenity 走 IBus 的智能拼音（libpinyin）——GTK4 的 immodules 只有 libim-ibus.so，fcitx4 在 GTK4 应用（zenity、nautilus、gnome-text-editor、设置等）无模块、用不了。把 ibus 停掉后 zenity 只剩 “nihao”，而 GTK3 应用里 fcitx + 搜狗 Ctrl+Space 能出“你好”。当前同时存在：GNOME input-sources [xkb cn, ibus libpinyin]、ibus-daemon --xim、~/.config/fcitx/profile EnabledIMList 第一项 googlepinyin（fcitx-googlepinyin 引擎，时间 12-21 的 fcitx-diagnose 仍断言“第一默认输入法是 googlepinyin”）、XIM_SERVERS=@server=ibus,@server=fcitx（ibus 在前）。要只用搜狗：移掉 GNOME 里的 ibus 智能拼音/停用 ibus 服务，并禁用 fcitx 的 googlepinyin 引擎（只留 sogoupinyin + 英文键盘）；但 GTK4 应用将无中文输入（框架限制）。只卸载 fcitx-googlepinyin 解决不了。",
+      "target": "memory",
+      "importance": "normal",
+      "created_at": "2026-12-21T04:16:33.551Z",
+      "updated_at": "2026-12-21T04:16:33.551Z",
+      "origin": {
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
+        "label": "lsz-utu",
+        "at": "2026-12-21T04:16:33.551Z"
+      }
+    },
+    {
+      "content": "2026-12-21 已按用户同意执行“只留搜狗”清理（Ubuntu 24.04 GNOME Xorg）：① gsettings org.gnome.desktop.input-sources sources/mru-sources 均改为 [('xkb','cn')]；② systemctl --user mask org.freedesktop.IBus.session.GNOME.service 与 org.freedesktop.IBus.session.generic.service，并停 ibus-daemon（ibus-libpinyin 包仍在，仅停用）；③ ~/.config/fcitx/profile 里 googlepinyin:True→False，保留 fcitx-keyboard-cn（英文键盘）与 sogoupinyin，IMName=sogoupinyin；④ fcitx 以 /usr/bin/fcitx -d 起，搜狗 watchdog/service 自动被拉起。验证：fcitx-diagnose 显示默认 IM=fcitx-keyboard-cn；GTK3 测试窗口 Ctrl+Space 后打 nihao→你好；浏览器(360/Chromium)里候选项窗口已出现。代价：GTK4 应用（设置/Nautilus/文本编辑器/zenity 等）无 fcitx4 模块，失去中文输入；fcitx4 无 GTK4 后端（除非改用 fcitx5）。备份在 ~/.backup/sogou-20261221/（fcitx-profile.bak、config、input-sources.txt、ibus-service-state.txt）；回退：拷回 profile、gsettings 复原、systemctl --user unmask 两个 ibus 服务、重启 fcitx/ibus。",
+      "target": "memory",
+      "importance": "normal",
+      "created_at": "2026-12-21T04:23:17.137Z",
+      "updated_at": "2026-12-21T04:23:17.137Z",
+      "origin": {
+        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
+        "label": "lsz-utu",
+        "at": "2026-12-21T04:23:17.137Z"
       }
     }
   ]
