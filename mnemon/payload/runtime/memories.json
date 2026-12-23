@@ -116,8 +116,8 @@
       "created_at": "2026-11-06T15:34:42.347Z",
       "updated_at": "2026-11-06T15:34:42.347Z",
       "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-06T15:34:42.347Z"
       }
     },
@@ -128,9 +128,21 @@
       "created_at": "2026-11-09T10:02:28.905Z",
       "updated_at": "2026-11-09T10:02:28.905Z",
       "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-09T10:02:28.905Z"
+      }
+    },
+    {
+      "content": "体系文件 git 仓库（/home/lsz/code/work/gt_trunk，存 svn_work/ work_log/ task/ memory/ study/）当前状态：远程 `origin` = server_5，工作分支 **trunk**，2026-12-08 已推送并与 origin/trunk 同步。① 超过 80 MB 的第三方安装包/运行期数据（AMI.tar.gz、报盘全量包、Boost 预编译库、zookeeper dataDir 等）一律 .gitignore 不入库；② 体系文件只走 git，不整理 SVN 提交清单；③ 提交前有 pre-commit 门禁三关：①文档归类 ②**新增编号文档必须登记到 `svn_work/00_文档导引_按序号总览.md` 对应类目表**（否则拦截）③复盘门禁（>7 天未做日报阻塞，且 `task/review/.state/pending_review.md` 存在即阻塞，做完写 `task/review/weekly_YYYY-MM-DD_report.md` 后跑 `bash task/review/auto_review_daemon.sh --clear` 清除）。",
+      "target": "memory",
+      "importance": "critical",
+      "created_at": "2026-11-11T01:34:09.797Z",
+      "updated_at": "2026-12-08T05:48:19.452Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-08T05:48:19.452Z"
       }
     },
     {
@@ -140,8 +152,8 @@
       "created_at": "2026-11-12T03:20:58.065Z",
       "updated_at": "2026-11-12T03:20:58.065Z",
       "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-12T03:20:58.065Z"
       }
     },
@@ -152,8 +164,8 @@
       "created_at": "2026-11-26T05:17:22.819Z",
       "updated_at": "2026-11-26T05:27:19.685Z",
       "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-26T05:27:19.685Z"
       }
     },
@@ -164,8 +176,8 @@
       "created_at": "2026-11-26T10:27:57.616Z",
       "updated_at": "2026-11-26T10:27:57.616Z",
       "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-26T10:27:57.616Z"
       }
     },
@@ -176,8 +188,8 @@
       "created_at": "2026-12-01T07:47:42.933Z",
       "updated_at": "2026-12-01T07:47:42.933Z",
       "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-12-01T07:47:42.933Z"
       }
     },
@@ -188,21 +200,9 @@
       "created_at": "2026-11-17T08:38:49.963Z",
       "updated_at": "2026-11-17T08:38:49.963Z",
       "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-11-17T08:38:49.963Z"
-      }
-    },
-    {
-      "content": "体系文件 git 仓库（/home/lsz/code/work/gt_trunk，存 svn_work/ work_log/ task/ memory/ study/）当前状态：远程 `origin` = server_5，工作分支 **trunk**，2026-12-08 已推送并与 origin/trunk 同步。① 超过 80 MB 的第三方安装包/运行期数据（AMI.tar.gz、报盘全量包、Boost 预编译库、zookeeper dataDir 等）一律 .gitignore 不入库；② 体系文件只走 git，不整理 SVN 提交清单；③ 提交前有 pre-commit 门禁三关：①文档归类 ②**新增编号文档必须登记到 `svn_work/00_文档导引_按序号总览.md` 对应类目表**（否则拦截）③复盘门禁（>7 天未做日报阻塞，且 `task/review/.state/pending_review.md` 存在即阻塞，做完写 `task/review/weekly_YYYY-MM-DD_report.md` 后跑 `bash task/review/auto_review_daemon.sh --clear` 清除）。",
-      "target": "memory",
-      "importance": "critical",
-      "created_at": "2026-11-11T01:34:09.797Z",
-      "updated_at": "2026-12-08T05:48:19.452Z",
-      "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
-        "at": "2026-12-08T05:48:19.452Z"
       }
     },
     {
@@ -212,8 +212,8 @@
       "created_at": "2026-12-15T06:01:47.444Z",
       "updated_at": "2026-12-15T06:01:47.444Z",
       "origin": {
-        "machine": "f7b9a25f-f408-4252-8631-7dd633082547",
-        "label": "lsz-utu",
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
         "at": "2026-12-15T06:01:47.444Z"
       }
     },
@@ -251,6 +251,18 @@
         "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
         "label": "lsz-nuc",
         "at": "2026-12-23T07:11:50.125Z"
+      }
+    },
+    {
+      "content": "trade_trunk SVN 更新（2026-12-23，r89768→r90077）后的构建/测试要点：`LogUniCounterDataManager::SnoGenerator` 已废弃，改用 `GlobalLogSnoInfoDataManager::SnoGenerator(\"logsno\", sno)`（2 位 log_sno_part+7 位续发序号，表 global_log_sno_info）；`GeneralFundAccountInfoMemDataManager`→`GeneralFundAccountInfoDataManager`、`DrMsgMemDataManager`→`DrSynMsgInfoDataManager`、`global_cl_ord_no_info`→`cl_ord_no_info`、`sys_config` 与 `fund_market_map_item` 已删除；`CheckTrustCodeSwitch` 改为 string 比较（缺省开，测试需置 \"0\"）；MessageOrder 字段为 entrust_timestamp/ord_type/order_way_ext；r89900 新增 StocksDataManager::QueryAccountShare、UncommitClearDataManager::GetUncommitClearInfoByFundKey。34 上 19 功能号 30/30 case 与基线 0 diff（结果目录 20261224_020757），详见 dxs_migration/13_上游更新r90077待确认解答.md。",
+      "target": "memory",
+      "importance": "normal",
+      "created_at": "2026-12-23T20:06:24.316Z",
+      "updated_at": "2026-12-23T20:06:24.316Z",
+      "origin": {
+        "machine": "fcb257ea-7a82-4288-9ff7-e9c49baf4584",
+        "label": "lsz-nuc",
+        "at": "2026-12-23T20:06:24.316Z"
       }
     }
   ]
