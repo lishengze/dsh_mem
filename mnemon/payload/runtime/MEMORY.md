@@ -19,3 +19,5 @@ GT 性能复测铁律（2026-11-17 定案）：客户端绑核必须与发包网
 trade_trunk 项目规则：KGBP/CMakeLists.txt 是用户明确禁止修改的文件（保持原始旧脚本，不得重写）。VS Code CMake 应配置整个 trade_trunk 根工程（.vscode/settings.json 的 cmake.sourceDirectory 指向仓库根）；本机 GCC≥11 需设置 GTHT_WORK_DEV=/home/lsz/code/work/gt_test/work_lib/vscode_work_dev（软链补齐 include/ami、include/AMI、boost_1_62_0、odbc 及 lib），并将 ATP_RES_ROOT/CMAKE_ATP_RES_ROOT 指向 work_atp/cmake、MP_RES_ROOT/CMAKE_MP_RES_ROOT 指向 work_atp/cmake/msg_proto（旧的 work_atp/vscode 缺 dxs_tcp 生成头）。根工程 KGBP 段通过 KGBP/cmake/KGBPCommon.cmake + KGBP_COMPONENTS 的 add_subdirectory 管理，30 个组件目录各自有 CMakeLists.txt。
 §
 trade_trunk SVN r90077→r90186（2026-12-24）构建/测试要点：更新后 2 个文本冲突按“本地 GLOB CMake + account_mem 合并”解决；34 重配 4011 cpp 后除业务库外，必须重建并部署 liblbm_jstp_imp.so（建表器）——r90186 的 uncommit_clear 新哈希索引使表版本 9086961667651164→1165，旧建表器会让 123067 未清算增强由 10339 变 0；最终 30 套结果 20261224_224333 与基线 20261224_020757 业务结果 30/30 一致（仅多出框架重复回执 15018）；123067/123051 增强仍为 5089/5087/10339/65535。r90186 未关闭 19 个功能号既有待确认项，详见 dxs_migration/14_上游更新r90186待确认解答.md。
+§
+测试报告规范（2026-12-25 用户明确要求）：每个测试案例必须逐条列出①业务场景、②设计输入、③预期输出、④真实返回输出或服务端日志原始记录（保留原始时间戳/响应 JSON/result 可证明有效性）；未执行或无归档原始日志的用例须明确标注，不得伪造原始证据。
